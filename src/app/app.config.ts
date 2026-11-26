@@ -2,6 +2,7 @@ import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalE
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
+import { AuthService } from './core/auth/auth.service';
 import { AnalyticsService } from './core/consent/analytics.service';
 
 export const appConfig: ApplicationConfig = {
@@ -12,7 +13,9 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    // Start listening for consent changes as soon as the app boots
-    provideAppInitializer(() => void inject(AnalyticsService)),
+    provideAppInitializer(() => {
+      inject(AuthService);
+      inject(AnalyticsService);
+    }),
   ],
 };

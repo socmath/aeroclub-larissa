@@ -1,0 +1,145 @@
+@use '@angular/material' as mat;
+
+:host {
+  --dialog-gutter: clamp(1rem, 5vw, 1.5rem);
+  --password-form-submit-alignment: stretch;
+
+  @include mat.dialog-overrides(
+    (
+      content-padding: 1.5rem var(--dialog-gutter),
+      headline-padding: 0,
+      subhead-color: #fff,
+      subhead-size: 1.25rem,
+      subhead-line-height: 1.35,
+      subhead-weight: 600,
+      subhead-tracking: normal,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      container-height: 3.25rem,
+      container-vertical-padding: 0.875rem,
+      outlined-container-shape: 8px,
+      outlined-focus-outline-color: var(--app-primary),
+      outlined-focus-label-text-color: var(--app-primary-deep),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--app-primary-dark),
+      filled-container-height: 3rem,
+      filled-container-shape: 8px,
+      filled-label-text-weight: 600,
+      outlined-container-height: 3rem,
+      outlined-container-shape: 8px,
+      outlined-label-text-color: var(--app-primary-deep),
+      text-container-height: 2.75rem,
+      text-container-shape: 8px,
+      text-label-text-color: var(--app-primary-deep),
+      text-horizontal-padding: 0.5rem,
+    )
+  );
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0.625rem calc(var(--dialog-gutter) - 0.5rem) 0.625rem var(--dialog-gutter);
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+}
+
+h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  &::before {
+    display: none;
+  }
+}
+
+.dialog-close {
+  flex: none;
+
+  @include mat.icon-button-overrides(
+    (
+      icon-color: #fff,
+      state-layer-color: #fff,
+      state-layer-size: 2.75rem,
+    )
+  );
+}
+
+mat-dialog-content {
+  max-height: none;
+}
+
+form,
+.account-actions {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.name-fields,
+.login-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.name-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+
+.login-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.25rem 0.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--app-border);
+  padding-top: 0.75rem;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.invitation-note {
+  margin-bottom: 1.125rem;
+}
+
+.member-details {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-alt);
+}
+
+.member-name {
+  color: var(--app-primary-deep);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.member-role {
+  font-size: 0.8125rem;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.account-actions {
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.back-link {
+  width: 100%;
+  margin-top: 0.75rem;
+}

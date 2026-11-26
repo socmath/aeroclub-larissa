@@ -1,8 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
+import { AuthService } from '../../core/auth/auth.service';
 import { SECTIONS, ScrollService } from '../../core/scroll.service';
 
 @Component({
@@ -12,11 +16,32 @@ import { SECTIONS, ScrollService } from '../../core/scroll.service';
   styleUrl: './header.scss',
 })
 export class Header {
+  private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
+  protected readonly auth = inject(AuthService);
+  protected readonly authEnabled = environment.authEnabled;
   protected readonly scroll = inject(ScrollService);
   protected readonly sections = SECTIONS;
 
   protected go(event: Event, id: string): void {
     event.preventDefault();
+    if (this.router.url.split(/[?#]/)[0] !== '/') {
+      void this.router.navigate(['/'], { fragment: id });
+      return;
+    }
     this.scroll.scrollTo(id);
+  }
+
+  protected async openAccount(): Promise<void> {
+    const { LoginDialog } = await import('../../core/auth/login-dialog');
+    const id = 'member-account-dialog';
+    if (this.dialog.getDialogById(id)) return;
+    this.dialog.open(LoginDialog, {
+      id,
+      panelClass: 'member-account-panel',
+      width: '26rem',
+      maxWidth: 'calc(100vw - 2rem)',
+      maxHeight: 'calc(100dvh - 2rem)',
+    });
   }
 }

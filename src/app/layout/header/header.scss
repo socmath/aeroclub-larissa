@@ -24,6 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -54,7 +55,21 @@
 .nav-menu {
   display: flex;
   gap: 0.5rem;
-  margin-right: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.account-button {
+  --mat-toolbar-container-text-color: #374151;
+
+  &:hover {
+    --mat-toolbar-container-text-color: var(--app-primary);
+  }
 }
 
 .nav-link {
@@ -94,16 +109,41 @@
   font-weight: 600;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 920px) {
   .nav-menu {
     display: none;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
   }
 
   .menu-button {
     display: inline-flex;
   }
+}
 
+@media (max-width: 768px) {
   .logo {
     height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding-inline: 12px;
+  }
+
+  .account-button {
+    min-width: 44px;
+    padding-inline: 10px;
+
+    mat-icon {
+      margin: 0;
+    }
+
+    span {
+      display: none;
+    }
   }
 }

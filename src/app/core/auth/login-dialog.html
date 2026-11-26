@@ -1,0 +1,184 @@
+<header class="dialog-header">
+  <h2 mat-dialog-title>{{ title() }}</h2>
+  <button
+    mat-icon-button
+    mat-dialog-close
+    type="button"
+    class="dialog-close"
+    aria-label="Κλείσιμο παραθύρου"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</header>
+<mat-dialog-content>
+  @if (auth.user(); as user) {
+    @if (accountPanel() === 'password') {
+      <app-password-form [email]="user.email" (saved)="passwordSaved()" />
+      <button mat-button type="button" class="back-link" (click)="showAccountPanel('account')">
+        Πίσω στον λογαριασμό
+      </button>
+    } @else if (accountPanel() === 'invite' && user.role === 'admin') {
+      <form #inviteForm (submit)="invite($event, inviteForm)">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Email μέλους</mat-label>
+          <input
+            matInput
+            type="email"
+            name="email"
+            autocomplete="off"
+            required
+            maxlength="254"
+            [readonly]="busy()"
+          />
+        </mat-form-field>
+        <div class="name-fields">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Όνομα</mat-label>
+            <input
+              matInput
+              name="first_name"
+              autocomplete="off"
+              required
+              maxlength="100"
+              [readonly]="busy()"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Επώνυμο</mat-label>
+            <input
+              matInput
+              name="last_name"
+              autocomplete="off"
+              required
+              maxlength="100"
+              [readonly]="busy()"
+            />
+          </mat-form-field>
+        </div>
+        @if (message()) {
+          <p role="status">{{ message() }}</p>
+        }
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+        <button mat-flat-button type="submit" [disabled]="busy()">
+          {{ busy() ? 'Αποστολή…' : 'Αποστολή πρόσκλησης' }}
+        </button>
+      </form>
+      <button
+        mat-button
+        type="button"
+        class="back-link"
+        (click)="showAccountPanel('account')"
+        [disabled]="busy()"
+      >
+        Πίσω στον λογαριασμό
+      </button>
+    } @else {
+      <div class="member-details">
+        @if (user.fullName) {
+          <p class="member-name">{{ user.fullName }}</p>
+        }
+        <p>{{ user.email }}</p>
+        @if (user.role) {
+          <p class="member-role">Ρόλος · {{ roleLabels[user.role] }}</p>
+        }
+      </div>
+      @if (message()) {
+        <p role="status">{{ message() }}</p>
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      <div class="account-actions">
+        <button
+          mat-flat-button
+          type="button"
+          (click)="showAccountPanel('password')"
+          [disabled]="busy()"
+        >
+          {{ passwordAction() }}
+        </button>
+        @if (user.role === 'admin') {
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="showAccountPanel('invite')"
+            [disabled]="busy()"
+          >
+            Πρόσκληση μέλους
+          </button>
+        }
+        <button mat-button type="button" (click)="signOut()" [disabled]="busy()">
+          {{ busy() ? 'Αποσύνδεση…' : 'Αποσύνδεση' }}
+        </button>
+      </div>
+    }
+  } @else if (!auth.configured) {
+    <p>Η σύνδεση μελών δεν είναι διαθέσιμη αυτή τη στιγμή.</p>
+  } @else {
+    @if (method() === 'password') {
+      <p class="invitation-note">Η σύνδεση είναι διαθέσιμη σε μέλη που έχουν λάβει πρόσκληση.</p>
+    }
+    <form #loginForm (submit)="submit($event, loginForm)">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          #emailInput
+          type="email"
+          name="email"
+          autocomplete="username"
+          cdkFocusInitial
+          required
+          [value]="email()"
+          [readonly]="busy()"
+          (input)="email.set(emailInput.value)"
+        />
+      </mat-form-field>
+      @if (method() === 'password') {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Κωδικός πρόσβασης</mat-label>
+          <input
+            matInput
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            [readonly]="busy()"
+          />
+        </mat-form-field>
+      }
+
+      @if (message()) {
+        <p role="status">{{ message() }}</p>
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button mat-flat-button type="submit" [disabled]="busy()">
+        @if (method() === 'password') {
+          {{ busy() ? 'Σύνδεση…' : 'Σύνδεση' }}
+        } @else {
+          {{ busy() ? 'Αποστολή…' : 'Αποστολή συνδέσμου' }}
+        }
+      </button>
+    </form>
+
+    <div class="login-options">
+      @if (method() === 'password') {
+        <button mat-button type="button" (click)="selectMethod('magiclink')" [disabled]="busy()">
+          Σύνδεση με Magic Link
+        </button>
+        <button mat-button type="button" (click)="selectMethod('recovery')" [disabled]="busy()">
+          Ξεχάσατε τον κωδικό σας;
+        </button>
+      } @else {
+        <button mat-button type="button" (click)="selectMethod('password')" [disabled]="busy()">
+          Σύνδεση με κωδικό
+        </button>
+      }
+    </div>
+  }
+</mat-dialog-content>

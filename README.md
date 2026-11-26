@@ -48,6 +48,33 @@ export const GTM_CONTAINER_ID_VALUE = 'GTM-XXXXXXX';
 
 While the ID is empty, the banner and footer link are hidden and no Google script is ever requested.
 
+## Member sign-in (Supabase)
+
+Set `authEnabled: false` in [environment.ts](src/environments/environment.ts) for production or [environment.development.ts](src/environments/environment.development.ts) for local development to hide the sign-in and account button. The setting is applied at build time.
+
+Apply the [password status migration](supabase/migrations/20261201120000_current_member_has_password.sql) so the account dialog can distinguish setting a first password from changing an existing one, including after Magic Link sign-in.
+
+1. `src/app/core/auth/auth.config.ts` holds the project's URL and publishable key from **Connect** in the Supabase Dashboard. The Angular bundle is public. Use a publishable (`sb_publishable_…`) key or the legacy `anon` key.
+2. In **Authentication → Sign In / Providers**, enable the email provider and **Confirm email**. Turn off **Allow new users to sign up** and **Allow anonymous sign-ins**. Use **Authentication → Users → Add user → Send invitation** to bootstrap the first administrator, then set that account's `public.user_roles.role` to `admin` in the SQL Editor.
+3. In **Authentication → URL Configuration**, set **Site URL** to the production site origin and allow `<site origin>/auth/callback`. For local testing, also allow `http://localhost:4200/auth/callback`. Use the Supabase email templates with `{{ .ConfirmationURL }}` for invites, Magic Links and password resets. Dashboard invites without an explicit redirect use the Site URL and the app forwards them to the callback.
+4. For production email delivery, configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp). The default Supabase mailer sends only to project team addresses and has a low rate limit.
+
+The app recognizes users with a confirmed email and a Supabase invitation. `AuthService.user()` exposes `firstName`, `lastName`, `fullName` and `role` from `public.profiles` and `public.user_roles` under the existing RLS policies. The Supabase SDK keeps the session across reloads and refreshes it independently of analytics consent. Authorization for protected data belongs in Supabase RLS.
+
+Apply the profile name migration to the existing Supabase schema. The migration uses the first word of each existing `full_name` as `first_name` and keeps the rest as `last_name`. Review entries with compound given names after applying it. The original `full_name` is kept for compatibility with existing clients and the invitation trigger. The Angular app composes the display name from the separate fields and reads the legacy column until the migration is applied. [Profile name migration](supabase/migrations/20261126170000_split_profile_names.sql)
+
+### Invitations from the application
+
+Apply the Auth trigger migration after the profile name migration, then deploy `invite-member` with JWT verification enabled. The trigger copies `first_name` and `last_name` from Auth metadata into the new profile when Supabase creates the account and assigns the `viewer` role. [Auth trigger migration](supabase/migrations/20261128120000_provision_profile_names_from_auth.sql)
+
+```bash
+supabase functions deploy invite-member --project-ref <project-ref>
+```
+
+Sign in as an `admin` and open **Λογαριασμός → Πρόσκληση μέλους**. The form sends the invitee's email and `data: { first_name, last_name }`. The function verifies the caller and reads their current role using the caller's session. It sends the invitation with the server secret supplied by Supabase. The invite link uses the project's **Site URL**. [Supabase Edge Function deployment](https://supabase.com/docs/guides/functions/deploy)
+
+To check the flow, open an invitation and set a password. Sign out and try password sign-in, Magic Link and password reset. Reload after sign-in to check the restored identity and sign out to return to the public site. Try requesting a Magic Link for an unknown email and verify that no user was created in Auth. An expired invitation for an unconfirmed account needs to be renewed from Supabase. An already confirmed member can request a Magic Link and set a password from **Λογαριασμός**.
+
 ## Deploying to Fly.io
 
 The app is configured in `fly.toml` (`aeroclub-larissa`); the `Dockerfile` builds the Angular app and serves it with nginx on port 8080 (`nginx.conf` handles SPA routing and caching).

@@ -184,7 +184,18 @@ img {
   }
 }
 
-// Full-screen photo lightbox (MatDialog panels live outside component styles)
+// MatDialog panels live outside component styles.
+.member-account-panel {
+  @include mat.dialog-overrides(
+    (
+      container-color: #fff,
+      container-shape: 12px,
+      container-min-width: 0,
+    )
+  );
+}
+
+// Full-screen photo lightbox
 .lightbox-panel {
   --mat-dialog-container-color: transparent;
   --mat-dialog-container-shape: 0;
