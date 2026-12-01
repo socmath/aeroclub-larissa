@@ -22,6 +22,15 @@ npm test           # unit tests (Vitest)
 npm run build      # production build -> dist/aeroclub-larissa/browser
 ```
 
+The Angular dev server and nginx on Fly.io serve these EMY routes:
+
+- `/api/aviation/airports` for METAR and TAF
+- `/api/forecasts` for general forecasts
+- `/api/cities/<id>/measurements` for station measurements
+- `/api/cities/<id>/measurementsShip` for ship measurements
+
+Both verify HTTPS to `api.emy.gr` using their usual CA certificates plus the intermediate in `config/tls/`. Restart `npm start` after changing the proxy configuration. [DigiCert RapidSSL TLS RSA CA G1](https://cacerts.digicert.com/RapidSSLTLSRSACAG1.crt.pem)
+
 ## Project structure
 
 ```

@@ -1,10 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
+import { TERPSITHEA } from './weather-locations';
 
-// Larissa airport (LGLR)
-const LATITUDE = 39.65;
-const LONGITUDE = 22.465;
 const MS_TO_KNOTS = 1.94384;
 
 interface OpenMeteoResponse {
@@ -47,8 +45,8 @@ export class WeatherService {
   load(): Observable<Weather> {
     const params = new HttpParams({
       fromObject: {
-        latitude: LATITUDE,
-        longitude: LONGITUDE,
+        latitude: TERPSITHEA.latitude,
+        longitude: TERPSITHEA.longitude,
         current_weather: true,
         hourly: 'visibility',
         daily: 'temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum',

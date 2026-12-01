@@ -1,115 +1,87 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { catchError, debounceTime, fromEvent, map, of, switchMap, timer } from 'rxjs';
-import { LinkItem, LinkList } from '../../shared/link-list';
-import { assessVfr, describeCondition } from './weather-conditions';
-import { Weather, WeatherService } from './weather.service';
+import { catchError, of, switchMap, timer } from 'rxjs';
+import { ExternalLink } from '../../shared/external-link';
+import { LinkItem } from '../../shared/link-list';
+import { AirportReports } from './airport-reports';
+import { FieldForecast, ForecastState } from './field-forecast';
+import { LARISSA_AIRPORT, TERPSITHEA } from './weather-locations';
+import type { WeatherMapData } from './weather-map/weather-map';
+import { WeatherService } from './weather.service';
 
 const REFRESH_MS = 30 * 60 * 1000;
-const METAR_LIVE_COOLDOWN_MS = 60 * 60 * 1000;
-const METAR_LIVE_WINDOW = 'metar_live_window';
-
-const TIME_FORMAT = new Intl.DateTimeFormat('el-GR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' });
-const TIMESTAMP_FORMAT = new Intl.DateTimeFormat('el-GR', { dateStyle: 'short', timeStyle: 'medium' });
-
-type State = { status: 'loading' } | { status: 'error' } | { status: 'ok'; weather: Weather };
+const WEATHER_MAP_ID = 'weather-map-dialog';
 
 @Component({
   selector: 'app-weather',
-  imports: [MatIconModule, MatProgressSpinnerModule, LinkList],
+  imports: [MatButtonModule, MatIconModule, ExternalLink, FieldForecast, AirportReports],
   templateUrl: './weather.html',
   styleUrl: './weather.scss',
 })
 export class WeatherSection {
   private readonly weatherService = inject(WeatherService);
+  private readonly dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly state = signal<State>({ status: 'loading' });
-  private readonly now = signal(new Date());
-
-  protected readonly weather = computed(() => {
-    const s = this.state();
-    return s.status === 'ok' ? s.weather : null;
-  });
-  protected readonly condition = computed(() => {
-    const w = this.weather();
-    return w ? describeCondition(w.weatherCode) : null;
-  });
-  protected readonly vfr = computed(() => {
-    const w = this.weather();
-    return w ? assessVfr(w, this.now(), this.time) : null;
-  });
-
-  private readonly viewportWidth = signal(window.innerWidth);
-  protected readonly metarLiveUrl = computed(
-    () => `https://metar-taf.com/live/LGLR?zoom=${metarZoomLevel(this.viewportWidth())}`,
-  );
+  protected readonly field = TERPSITHEA;
+  protected readonly airport = LARISSA_AIRPORT;
+  protected readonly state = signal<ForecastState>({ status: 'loading' });
+  protected readonly openingMap = signal(false);
+  protected readonly mapError = signal(false);
 
   protected readonly meteoLinks: readonly LinkItem[] = [
-    { name: 'ΕΜΥ', url: 'https://www.emy.gr/', description: 'Εθνική Μετεωρολογική Υπηρεσία' },
-    {
-      name: 'Windy',
-      url: 'https://www.windy.com/?39.656,22.340,15,m:eLgagMp',
-      description: 'Διαδραστικός Χάρτης Καιρού',
-    },
-    { name: 'Αναφορές METAR/TAF', url: 'https://metar-taf.com/', windowName: 'metar_general_window' },
+    { name: 'ΕΜΥ', url: 'https://www.emy.gr/' },
+    { name: 'Windy', url: 'https://www.windy.com/?39.656,22.340,15,m:eLgagMp' },
   ];
 
-  private liveWindow: Window | null = null;
-  private lastLiveOpen = 0;
-
-  protected readonly time = (d: Date) => TIME_FORMAT.format(d);
-  protected readonly timestamp = (d: Date) => TIMESTAMP_FORMAT.format(d);
-
   constructor() {
-    const destroyRef = inject(DestroyRef);
-
     timer(0, REFRESH_MS)
       .pipe(
         switchMap(() => this.weatherService.load().pipe(catchError(() => of(null)))),
-        takeUntilDestroyed(destroyRef),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((weather) => {
-        this.now.set(new Date());
+        const checkedAt = new Date();
         if (weather) {
-          this.state.set({ status: 'ok', weather });
-        } else if (this.state().status !== 'ok') {
-          this.state.set({ status: 'error' });
+          this.state.set({ status: 'ok', weather, checkedAt });
+        } else {
+          this.state.update((state) =>
+            state.status === 'ok' ? { ...state, checkedAt } : { status: 'error' },
+          );
         }
       });
-
-    fromEvent(window, 'resize')
-      .pipe(debounceTime(250), map(() => window.innerWidth), takeUntilDestroyed(destroyRef))
-      .subscribe((w) => this.viewportWidth.set(w));
   }
 
-  /** Re-opening the live METAR page within an hour only refocuses the existing window. */
-  protected onMetarLiveClick(event: MouseEvent): void {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  protected async openMap(): Promise<void> {
+    if (this.openingMap() || this.dialog.getDialogById(WEATHER_MAP_ID)) return;
 
-    const now = Date.now();
-    if (this.liveWindow && !this.liveWindow.closed && now - this.lastLiveOpen < METAR_LIVE_COOLDOWN_MS) {
-      this.liveWindow.focus();
-      return;
-    }
+    this.openingMap.set(true);
+    this.mapError.set(false);
+    try {
+      const { WeatherMap } = await import('./weather-map/weather-map');
+      if (this.destroyRef.destroyed) return;
 
-    this.liveWindow = window.open(this.metarLiveUrl(), METAR_LIVE_WINDOW);
-    this.lastLiveOpen = now;
-    if (this.liveWindow) {
-      try {
-        this.liveWindow.opener = null;
-      } catch {
-        // ignore: window may already be cross-origin
-      }
+      this.dialog.open(WeatherMap, {
+        id: WEATHER_MAP_ID,
+        data: {
+          forecast: this.state.asReadonly(),
+        } satisfies WeatherMapData,
+        ariaLabelledBy: 'weather-map-title',
+        ariaModal: true,
+        panelClass: 'weather-map-panel',
+        width: '100vw',
+        maxWidth: '100vw',
+        height: '100dvh',
+        maxHeight: '100dvh',
+      });
+    } catch (error) {
+      console.error('Could not open the weather map', error);
+      this.mapError.set(true);
+    } finally {
+      this.openingMap.set(false);
     }
   }
-}
-
-function metarZoomLevel(width: number): number {
-  if (width < 480) return 50;
-  if (width < 768) return 60;
-  if (width < 1024) return 70;
-  return 79;
 }

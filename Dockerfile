@@ -11,6 +11,10 @@ RUN npm run build
 # ---- Runtime stage: serve static files with nginx ----
 FROM nginx:stable-alpine
 
+COPY config/tls/rapidssl-tls-rsa-ca-g1.pem /etc/nginx/rapidssl-tls-rsa-ca-g1.pem
+RUN apk add --no-cache ca-certificates \
+    && cat /etc/ssl/certs/ca-certificates.crt /etc/nginx/rapidssl-tls-rsa-ca-g1.pem > /etc/nginx/emy-ca-bundle.pem
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/aeroclub-larissa/browser /usr/share/nginx/html
 

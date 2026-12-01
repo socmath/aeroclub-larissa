@@ -1,0 +1,77 @@
+<header class="weather-map-header">
+  <button type="button" mat-button mat-dialog-close>
+    <mat-icon>arrow_back</mat-icon>
+    Επιστροφή <span class="return-label">στην κύρια σελίδα</span>
+  </button>
+  <h2 id="weather-map-title">Χάρτης καιρού</h2>
+</header>
+
+<div class="weather-map-layout">
+  <div class="weather-map-stage">
+    <div
+      #map
+      class="weather-map-canvas"
+      role="region"
+      aria-label="Διαδραστικός χάρτης τοποθεσιών"
+    ></div>
+    <button
+      type="button"
+      mat-mini-fab
+      class="show-locations"
+      aria-label="Προβολή όλων των τοποθεσιών"
+      title="Προβολή όλων των τοποθεσιών"
+      (click)="fitLocations()"
+    >
+      <mat-icon>filter_center_focus</mat-icon>
+    </button>
+    @if (tilesUnavailable()) {
+      <p class="map-tiles-status" role="status">Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.</p>
+    }
+  </div>
+
+  <aside class="weather-map-sidebar" aria-label="Καιρός ανά τοποθεσία">
+    <label for="weather-location">Τοποθεσία</label>
+    <select
+      #location
+      id="weather-location"
+      [value]="selected().id"
+      (change)="selectById(location.value)"
+    >
+      @for (item of locations(); track item.id) {
+        <option [value]="item.id">
+          {{ item.name }}{{ item.code ? ' (' + item.code + ')' : '' }}
+        </option>
+      }
+    </select>
+
+    @let active = selected();
+    <section class="location-weather" aria-labelledby="selected-location-title">
+      <h3 id="selected-location-title" aria-live="polite">
+        {{ active.name }}{{ active.code ? ' (' + active.code + ')' : '' }}
+      </h3>
+
+      @if (active.id === field.id) {
+        @switch (airportState().status) {
+          @case ('loading') {
+            <p class="airport-list-status" role="status">Φόρτωση αεροδρομίων ΕΜΥ…</p>
+          }
+          @case ('error') {
+            <p class="airport-list-status" role="status">Η λίστα αεροδρομίων της ΕΜΥ δεν ενημερώθηκε.</p>
+          }
+        }
+        <h4>Τοπική πρόγνωση</h4>
+        <app-field-forecast [state]="data.forecast()" />
+        <button
+          type="button"
+          class="nearby-station"
+          (click)="selectById(larissaAirport.id); location.focus()"
+        >
+          METAR/TAF κοντινού αεροδρομίου ({{ larissaAirport.id }})
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      } @else {
+        <app-airport-reports [airportId]="active.id" />
+      }
+    </section>
+  </aside>
+</div>

@@ -19,6 +19,8 @@ describe('WeatherService', () => {
     service.load().subscribe((w) => (result = w));
 
     const req = http.expectOne((r) => r.url === 'https://api.open-meteo.com/v1/forecast');
+    expect(req.request.params.get('latitude')).toBe('39.6552');
+    expect(req.request.params.get('longitude')).toBe('22.3408');
     expect(req.request.params.get('wind_speed_unit')).toBe('ms');
     expect(req.request.params.get('timeformat')).toBe('unixtime');
 

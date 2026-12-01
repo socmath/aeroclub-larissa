@@ -37,7 +37,7 @@ export class ScrollService {
 
   private update(win: Window): void {
     const y = win.scrollY;
-    this.scrolled.set(y > 100);
+    this.scrolled.set(y > 32);
 
     let current: string = SECTIONS[0].id;
     for (const { id } of SECTIONS) {

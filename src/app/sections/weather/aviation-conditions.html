@@ -1,0 +1,153 @@
+@let data = conditions();
+@let metar = observation();
+@if (data.weather ?? data.sky?.condition; as condition) {
+  <p class="weather-phenomenon">
+    <mat-icon [style.color]="condition.color">{{ condition.icon }}</mat-icon>
+    {{ condition.label }}
+  </p>
+}
+
+<div class="conditions-grid">
+  @if (data.wind; as wind) {
+    <div class="wind">
+      <span class="instrument-label">Άνεμος</span>
+      <div class="compass" aria-hidden="true">
+        <small class="north">Β</small><small class="east">Α</small> <small class="south">Ν</small
+        ><small class="west">Δ</small>
+        @if (wind.direction !== null && wind.speed > 0) {
+          <span class="bearing" [style.transform]="'rotate(' + wind.direction + 'deg)'">
+            <mat-icon>south</mat-icon>
+          </span>
+        }
+        <strong>{{ wind.speed }} {{ wind.unit }}</strong>
+      </div>
+      <div class="wind-values">
+        <span class="wind-speed">{{ wind.speed }} {{ wind.unit }}</span>
+        <span>
+          @if (wind.speed === 0) {
+            Άπνοια
+          } @else if (wind.variable) {
+            Μεταβλητός
+          } @else if (wind.direction !== null) {
+            Από {{ wind.direction }}° αληθείς
+          }
+          @if (wind.range) {
+            · {{ wind.range }}
+          }
+        </span>
+        @if (wind.gust !== null) {
+          <span>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
+        }
+      </div>
+    </div>
+  }
+
+  @if (data.sky; as sky) {
+    <div class="sky">
+      <span class="instrument-label">Νέφωση</span>
+      @if (sky.summary) {
+        <p>{{ sky.summary }}</p>
+      }
+      @if (cloudProfile(); as profile) {
+        <div class="cloud-profile" aria-hidden="true">
+          @for (tick of profile.ticks; track tick.height) {
+            <div class="profile-tick" [style.bottom.%]="tick.offset">
+              <span>{{ tick.height }} ft</span>
+            </div>
+          }
+          @for (cloud of profile.clouds; track $index) {
+            <mat-icon
+              [style.bottom.%]="cloud.offset"
+              [style.left.%]="cloud.position"
+              [title]="cloud.code + ' ' + cloud.height + ' ft AGL'"
+              >{{ cloud.code === 'VV' ? 'foggy' : 'cloud' }}</mat-icon
+            >
+          }
+        </div>
+      }
+      @if (sky.layers.length) {
+        <ul>
+          @for (layer of sky.layers; track $index) {
+            <li>
+              <span>
+                {{ layer.code === 'VV' ? 'Κατακόρυφη ορατότητα' : layer.code }}
+                @if (layer.amount) {
+                  <small>{{ layer.amount }}</small>
+                }
+                @if (layer.type) {
+                  <small>{{ layer.type }}</small>
+                }
+              </span>
+              <strong>{{
+                layer.height === null ? 'Άγνωστο ύψος' : layer.height + ' ft AGL'
+              }}</strong>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (
+    data.visibility ||
+    ceiling() !== null ||
+    metar?.temperature != null ||
+    metar?.dewPoint != null ||
+    metar?.pressure
+  ) {
+    <dl class="measurements">
+      @if (data.visibility; as visibility) {
+        <div>
+          <dt>Ορατότητα</dt>
+          <dd>
+            <strong>{{ visibility }}</strong>
+          </dd>
+        </div>
+      }
+      @if (ceiling() !== null) {
+        <div>
+          <dt>Οροφή νεφών</dt>
+          <dd>
+            <strong>{{ ceiling() }} ft AGL</strong>
+          </dd>
+        </div>
+      }
+      @if (metar?.temperature != null) {
+        <div>
+          <dt>Θερμοκρασία</dt>
+          <dd>
+            <strong>{{ metar?.temperature }} °C</strong>
+          </dd>
+        </div>
+      }
+      @if (metar?.dewPoint != null) {
+        <div>
+          <dt>Σημείο δρόσου</dt>
+          <dd>
+            <strong>{{ metar?.dewPoint }} °C</strong>
+          </dd>
+        </div>
+      }
+      @if (metar?.pressure; as pressure) {
+        <div>
+          <dt>{{ pressure.endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}</dt>
+          <dd>
+            <strong>{{ pressure }}</strong>
+          </dd>
+        </div>
+      }
+    </dl>
+  }
+</div>
+
+@if (
+  !data.wind &&
+  !data.visibility &&
+  !data.sky &&
+  !data.weather &&
+  !metar?.pressure &&
+  metar?.temperature == null &&
+  metar?.dewPoint == null
+) {
+  <p class="empty">Δεν υπάρχουν διαθέσιμα στοιχεία.</p>
+}

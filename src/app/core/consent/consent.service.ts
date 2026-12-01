@@ -28,7 +28,7 @@ export class ConsentService {
     this.save('denied');
   }
 
-  /** Lets the visitor change a previous choice (footer link). */
+  /** Lets the visitor change a previous choice from the cookie settings. */
   reopen(): void {
     this.reopened.set(true);
   }

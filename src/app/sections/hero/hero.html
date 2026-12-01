@@ -1,14 +1,82 @@
-<section id="home" class="hero">
+<section id="home" class="hero" aria-labelledby="hero-title">
   <div class="hero-background">
-    <video #heroVideo class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-      <source src="assets/hero-video.mp4" type="video/mp4">
+    <video
+      #heroVideo
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      (play)="videoPlaying.set(!heroVideo.paused)"
+      (pause)="videoPlaying.set(!heroVideo.paused)"
+    >
+      <source src="assets/hero-video.mp4" type="video/mp4" />
     </video>
   </div>
 
-  <!--
+  <svg class="hero-edge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hero-edge-blue">
+        <stop stop-color="#79cef5" />
+        <stop offset="50%" stop-color="#3f9be1" />
+        <stop offset="100%" stop-color="#1362a9" />
+      </linearGradient>
+    </defs>
+    <path d="M0 2C302 47 700 62 1000 21V60H0Z" fill="url(#hero-edge-blue)" />
+    <path d="M0 29C310 68 729 70 1000 30V60H0Z" fill="#fff" />
+  </svg>
+
   <div class="hero-content">
-    <app-hero-banner />
+    <div class="hero-brand">
+      <h1 id="hero-title">ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</h1>
+      <p class="hero-subtitle">Πτήσεις ΥΠΑΜ - Αερομοντελισμός</p>
+    </div>
+
+    <aside class="weather-card" aria-labelledby="hero-weather-title">
+      <div class="weather-summary">
+        @if (condition(); as observed) {
+          <span
+            class="weather-icon"
+            role="img"
+            [attr.aria-label]="observed.label"
+            [title]="observed.label"
+          >
+            <mat-icon [style.color]="observed.color">{{ observed.icon }}</mat-icon>
+          </span>
+        }
+        <div class="weather-reading">
+          @let degrees = temperature();
+          @if (degrees !== null) {
+            <p class="weather-temperature">{{ degrees }}°C</p>
+          }
+          <p class="weather-city">Λάρισα</p>
+        </div>
+      </div>
+      <div class="weather-metar">
+        <h2 id="hero-weather-title">METAR LGLR</h2>
+        @if (metar(); as report) {
+          <code>{{ report }}</code>
+        } @else {
+          <p role="status">
+            {{ metarStatus() === 'loading' ? 'Φόρτωση METAR…' : 'METAR προσωρινά μη διαθέσιμο' }}
+          </p>
+        }
+      </div>
+      <a class="weather-link" href="/#weather" (click)="showWeather($event)">
+        Δείτε περισσότερα <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </aside>
   </div>
-  -->
-  
+
+  <button
+    type="button"
+    class="video-toggle"
+    [attr.aria-label]="videoPlaying() ? 'Παύση βίντεο' : 'Αναπαραγωγή βίντεο'"
+    [title]="videoPlaying() ? 'Παύση βίντεο' : 'Αναπαραγωγή βίντεο'"
+    (click)="toggleVideo()"
+  >
+    <mat-icon>{{ videoPlaying() ? 'pause' : 'play_arrow' }}</mat-icon>
+  </button>
 </section>

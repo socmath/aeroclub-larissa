@@ -1,0 +1,217 @@
+.weather-map-panel {
+  --mat-dialog-container-shape: 0;
+}
+
+.cdk-overlay-container:has(.weather-map-panel) {
+  z-index: 2100;
+}
+
+app-weather-map {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--app-navy);
+  background: #f1f5fa;
+
+  .weather-map-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.625rem clamp(0.75rem, 3vw, 2rem);
+    background: #fff;
+    border-bottom: 1px solid #d5e0ec;
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    }
+  }
+
+  .weather-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(21rem, 30vw, 29rem);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .weather-map-stage {
+    position: relative;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .weather-map-canvas {
+    height: 100%;
+    background: #dae8ed;
+  }
+
+  .show-locations {
+    position: absolute;
+    z-index: 500;
+    bottom: 1.25rem;
+    left: 0.625rem;
+    --mat-fab-small-container-color: #fff;
+    --mat-fab-small-foreground-color: var(--app-navy);
+  }
+
+  .map-tiles-status {
+    position: absolute;
+    z-index: 500;
+    top: 0.625rem;
+    right: 0.625rem;
+    max-width: calc(100% - 4.5rem);
+    margin: 0;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.375rem;
+    background: #fff;
+    color: #42566f;
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  .weather-map-marker {
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #285d9f;
+    box-shadow: 0 1px 5px #0f244499;
+
+    &::before {
+      content: '';
+      width: 0.35rem;
+      height: 0.35rem;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    span {
+      position: absolute;
+      top: calc(100% + 0.3rem);
+      visibility: hidden;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid #bed3ea;
+      border-radius: 0.25rem;
+      background: #fff;
+      color: var(--app-navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    &:is(.is-selected, :hover, :focus-visible) span {
+      visibility: visible;
+    }
+
+    &.is-selected {
+      background: #0c3568;
+      box-shadow:
+        0 0 0 3px #8ec0fa,
+        0 2px 6px #0f244499;
+
+      span {
+        background: #0c3568;
+        color: #fff;
+      }
+    }
+  }
+
+  .weather-map-sidebar {
+    overflow: auto;
+    padding: clamp(0.875rem, 2.25vw, 1.5rem);
+    border-inline-start: 1px solid #d5e0ec;
+
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    select {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #aebfd2;
+      border-radius: 0.5rem;
+      background: #fff;
+      color: var(--app-navy);
+      font: inherit;
+      font-size: 0.875rem;
+    }
+  }
+
+  .location-weather {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #d5e0ec;
+    border-radius: 0.75rem;
+    background: #fff;
+
+    h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.125rem;
+    }
+
+    h4 {
+      margin: 0 0 0.5rem;
+      color: #42566f;
+      font-size: 0.875rem;
+    }
+
+    .airport-list-status {
+      margin: 0 0 0.65rem;
+      color: #42566f;
+      font-size: 0.8125rem;
+    }
+
+    .nearby-station {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--app-primary-deep);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-align: start;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      min-height: 2.75rem;
+      margin-top: 0.5rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      mat-icon {
+        flex-shrink: 0;
+        width: 1em;
+        height: 1em;
+        font-size: 1em;
+      }
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  app-weather-map {
+    .weather-map-layout {
+      display: block;
+      overflow: auto;
+    }
+
+    .weather-map-stage {
+      height: clamp(15rem, 41dvh, 26rem);
+    }
+
+    .weather-map-sidebar {
+      overflow: visible;
+      border-inline-start: 0;
+    }
+
+    .return-label {
+      display: none;
+    }
+  }
+}

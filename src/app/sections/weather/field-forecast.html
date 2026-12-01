@@ -1,0 +1,69 @@
+@let forecast = state();
+
+@if (forecast.status === 'ok') {
+  @let weather = forecast.weather;
+  <div class="forecast-summary">
+    <strong>{{ weather.temperature }}°C</strong>
+    @if (condition(); as current) {
+      <span class="condition">
+        <mat-icon [style.color]="current.color">{{ current.icon }}</mat-icon>
+        {{ current.label }}
+      </span>
+    }
+  </div>
+
+  <dl class="forecast-details">
+    <div>
+      <dt>Άνεμος</dt>
+      <dd>{{ weather.windDirection }}° · {{ weather.windKnots }} kt ({{ weather.windMs }} m/s)</dd>
+    </div>
+    @if (weather.visibilityKm !== null) {
+      <div>
+        <dt>Ορατότητα</dt>
+        <dd>{{ weather.visibilityKm >= 10 ? '10+' : weather.visibilityKm.toFixed(1) }} km</dd>
+      </div>
+    }
+    <div>
+      <dt>Θερμοκρασία ημέρας</dt>
+      <dd>{{ weather.todayMin }}° έως {{ weather.todayMax }}°</dd>
+    </div>
+    <div>
+      <dt>Βροχόπτωση ημέρας</dt>
+      <dd>{{ weather.precipitationMm }} mm</dd>
+    </div>
+    <div>
+      <dt>Ανατολή</dt>
+      <dd>{{ time(weather.sunrise) }}</dd>
+    </div>
+    <div>
+      <dt>Δύση</dt>
+      <dd>{{ time(weather.sunset) }}</dd>
+    </div>
+  </dl>
+
+  <p class="forecast-source">
+    Open-Meteo · Ενημέρωση
+    <time [attr.datetime]="weather.updatedAt.toISOString()">{{
+      timestamp(weather.updatedAt)
+    }}</time>
+    (ώρα Ελλάδας)
+  </p>
+
+  @if (vfr(); as assessment) {
+    <details class="vfr">
+      <summary>Βασική αξιολόγηση VFR</summary>
+      <strong>{{ assessment.title }}</strong>
+      <p>{{ assessment.details }}</p>
+    </details>
+  }
+} @else {
+  <div class="forecast-status" role="status">
+    @if (forecast.status === 'loading') {
+      <mat-spinner diameter="22" aria-hidden="true" />
+      <span>Φόρτωση τοπικής πρόγνωσης…</span>
+    } @else {
+      <mat-icon>cloud_off</mat-icon>
+      <span>Η τοπική πρόγνωση είναι προσωρινά μη διαθέσιμη.</span>
+    }
+  </div>
+}
