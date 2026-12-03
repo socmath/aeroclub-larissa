@@ -10,8 +10,10 @@ import {
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ScrollService } from '../../core/scroll.service';
-import { AirportWeatherService, metarTemperature } from '../weather/airport-weather.service';
-import { describeMetarCondition } from '../weather/metar-conditions';
+import { AirportWeatherService } from '../weather/airport-weather.service';
+import { describeCondition } from '../weather/weather-conditions';
+import { LARISSA_AIRPORT, TERPSITHEA } from '../weather/weather-locations';
+import { WeatherService } from '../weather/weather.service';
 
 @Component({
   selector: 'app-hero',
@@ -26,10 +28,12 @@ export class Hero {
   private pausedByUser = false;
 
   protected readonly videoPlaying = signal(false);
+  protected readonly field = TERPSITHEA;
+  protected readonly airport = LARISSA_AIRPORT;
+  protected readonly forecast = inject(WeatherService).state;
+  protected readonly describeCondition = describeCondition;
   protected readonly metarStatus = computed(() => this.airportWeather.state().status);
   protected readonly metar = computed(() => this.airportWeather.larissa()?.metar ?? null);
-  protected readonly temperature = computed(() => metarTemperature(this.metar()));
-  protected readonly condition = computed(() => describeMetarCondition(this.metar()));
 
   constructor() {
     const destroyRef = inject(DestroyRef);

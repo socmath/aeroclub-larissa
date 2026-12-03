@@ -1,9 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Observable, catchError, map, of, scan, switchMap, timer } from 'rxjs';
 import { TERPSITHEA } from './weather-locations';
 
 const MS_TO_KNOTS = 1.94384;
+const REFRESH_MS = 30 * 60 * 1000;
 
 interface OpenMeteoResponse {
   current_weather: {
@@ -38,11 +40,29 @@ export interface Weather {
   weatherCode: number;
 }
 
+export type ForecastState =
+  { status: 'loading' } | { status: 'error' } | { status: 'ok'; weather: Weather; checkedAt: Date };
+
+const INITIAL_STATE: ForecastState = { status: 'loading' };
+
 @Injectable({ providedIn: 'root' })
 export class WeatherService {
   private readonly http = inject(HttpClient);
 
-  load(): Observable<Weather> {
+  readonly state = toSignal(
+    timer(0, REFRESH_MS).pipe(
+      switchMap(() => this.load().pipe(catchError(() => of(null)))),
+      scan((state: ForecastState, weather): ForecastState => {
+        const checkedAt = new Date();
+        if (weather) return { status: 'ok', weather, checkedAt };
+
+        return state.status === 'ok' ? { ...state, checkedAt } : { status: 'error' };
+      }, INITIAL_STATE),
+    ),
+    { initialValue: INITIAL_STATE },
+  );
+
+  private load(): Observable<Weather> {
     const params = new HttpParams({
       fromObject: {
         latitude: TERPSITHEA.latitude,

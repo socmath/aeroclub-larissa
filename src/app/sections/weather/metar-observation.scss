@@ -1,0 +1,247 @@
+:host {
+  display: grid;
+  container-type: inline-size;
+  gap: 0.65rem;
+  color: var(--app-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.observed-at {
+  margin: 0;
+  color: #42566f;
+  font-size: 0.8rem;
+}
+
+.overview,
+.supporting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.supporting:empty {
+  display: none;
+}
+
+@container (min-width: 46rem) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .supporting:has(.measurements):has(.indicators) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+.summary {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(0.9rem, 2.4cqi, 1.5rem);
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #102d48, #1d4b62);
+  color: #fff;
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.temperature {
+  font-size: clamp(2.15rem, 6cqi, 3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  small {
+    font-size: 0.54em;
+  }
+}
+
+.weather-icon {
+  position: relative;
+  display: inline-flex;
+  color: #e0edf7;
+
+  &.has-sun {
+    color: #ffc669;
+  }
+
+  mat-icon {
+    width: 1em;
+    height: 1em;
+    font-size: 2.85rem;
+  }
+
+  .cloud {
+    position: absolute;
+    inset: auto -0.4rem -0.12rem auto;
+    color: #c9e2ed;
+    font-size: 1.7rem;
+  }
+}
+
+.weather-label {
+  margin: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.summary-values {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid #7795a7;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.7rem;
+  }
+
+  dt {
+    color: #c5dde7;
+    font-size: 0.78rem;
+  }
+  dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+}
+
+.category-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.22rem 0.6rem;
+  margin-block-start: 0.3rem;
+  color: #c5dde7;
+  font-size: 0.78rem;
+}
+
+.category {
+  padding: 0.14rem 0.48rem;
+  border-radius: 0.3rem;
+  color: #20583c;
+  background: #d9eee1;
+  font-size: 0.82rem;
+
+  &[data-category='MVFR'] {
+    color: #164b80;
+    background: #e0edfc;
+  }
+  &[data-category='IFR'] {
+    color: #8d2925;
+    background: #f8e1de;
+  }
+  &[data-category='LIFR'] {
+    color: #58326e;
+    background: #f0e2f5;
+  }
+}
+
+.measurements,
+.indicators,
+.metar-trend {
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid #d5e0ec;
+  border-radius: 0.65rem;
+  background: #f8fbfd;
+}
+
+.measurements,
+.indicators > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.35rem;
+}
+
+.measurements {
+  align-content: start;
+
+  > div {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 0.4rem 0.45rem;
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    color: #47647c;
+    font-size: 0.77rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 750;
+  }
+}
+
+.measurements mat-icon,
+.indicators mat-icon {
+  flex: 0 0 1em;
+  width: 1em;
+  height: 1em;
+  font-size: 1rem;
+}
+
+.indicators,
+.metar-trend {
+  h5 {
+    margin: 0 0 0.45rem;
+    font-size: 0.85rem;
+  }
+}
+
+.metar-trend p {
+  margin: 0.3rem 0;
+  color: #47647c;
+  font-size: 0.8rem;
+}
+
+.indicators {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.28rem;
+    padding: 0.34rem 0.44rem;
+    border: 1px solid #d3994c;
+    border-radius: 0.4rem;
+    background: #fff2dd;
+    color: #603b12;
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    &[data-state='vicinity'] {
+      border-color: #93b7d2;
+      background: #e9f4fd;
+      color: #234f72;
+    }
+  }
+  small {
+    flex: 1 0 100%;
+    font-size: 0.69rem;
+  }
+}

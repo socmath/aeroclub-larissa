@@ -5,6 +5,7 @@ type PeriodKind = 'prevailing' | 'from' | 'change' | 'temporary' | 'probability'
 interface Period {
   kind: PeriodKind;
   label: string;
+  indicator?: string;
   start: Date;
   end: Date;
   conditions: AviationConditions;
@@ -12,17 +13,15 @@ interface Period {
 
 export interface TafPeriod extends Period {
   id: string;
-  offset: number;
-  width: number;
 }
 
 export interface TafTimeline {
   issued: Date;
   start: Date;
   end: Date;
-  middle: Date;
   cancelled: boolean;
   periods: readonly TafPeriod[];
+  temperatures: readonly { time: Date; degrees: number; kind: 'max' | 'min' }[];
 }
 
 export function readTaf(report: string, reference: Date): TafTimeline | null {
@@ -34,7 +33,6 @@ export function readTaf(report: string, reference: Date): TafTimeline | null {
   if (!issued || !validity) return null;
 
   const { start, end } = validity;
-  const duration = +end - +start;
   const body = text.slice(header.index + header[0].length).trim();
   const cancelled = /^CNL(?:\s|$)/.test(body);
   const periods = cancelled ? [] : readPeriods(body, start, end);
@@ -42,13 +40,18 @@ export function readTaf(report: string, reference: Date): TafTimeline | null {
     issued,
     start,
     end,
-    middle: new Date(+start + duration / 2),
     cancelled,
+    temperatures: [...body.matchAll(/\bT([XN])(M?\d{2})\/(\d{2})(\d{2})Z(?=\s|$)/g)].flatMap(
+      ([, type, value, day, hour]) => {
+        const time = resolveReportTime(start, day, hour);
+        return time && time >= start && time <= end
+          ? [{ time, degrees: Number(value.replace('M', '-')), kind: type === 'X' ? 'max' : 'min' }]
+          : [];
+      },
+    ),
     periods: periods.map((period, index) => ({
       ...period,
       id: `${period.kind}-${+period.start}-${+period.end}-${index}`,
-      offset: ((+period.start - +start) / duration) * 100,
-      width: ((+period.end - +period.start) / duration) * 100,
     })),
   };
 }
@@ -63,7 +66,16 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
   let label = 'Επικρατούσα πρόγνωση';
 
   const addPrevailing = (until: Date) => {
-    if (cursor < until) prevailing.push({ kind, label, start: cursor, end: until, conditions });
+    if (cursor < until) {
+      prevailing.push({
+        kind,
+        label,
+        indicator: kind === 'from' ? 'FM' : undefined,
+        start: cursor,
+        end: until,
+        conditions,
+      });
+    }
   };
 
   for (const [index, group] of groups.entries()) {
@@ -89,7 +101,13 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
     if (type === 'BECMG') {
       if (range.start < cursor) continue;
       addPrevailing(range.start);
-      prevailing.push({ kind: 'change', label: 'Σταδιακή αλλαγή', ...range, conditions: updates });
+      prevailing.push({
+        kind: 'change',
+        label: 'Σταδιακή αλλαγή',
+        indicator: type,
+        ...range,
+        conditions: updates,
+      });
       cursor = range.end;
       conditions = { ...conditions, ...updates };
       kind = 'prevailing';
@@ -102,6 +120,7 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
       alternatives.push({
         kind: probability ? 'probability' : 'temporary',
         label: periodLabel,
+        indicator: type.replace(/\s+/g, ' '),
         ...range,
         conditions: updates,
       });

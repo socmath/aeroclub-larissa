@@ -1,0 +1,267 @@
+@let taf = forecast();
+@let columns = hours();
+@let selected = selection();
+@let format = clock();
+
+<ng-template #timeRange let-range>
+  <time [attr.datetime]="range.start.toISOString()">{{ format.dateTime.format(range.start) }}</time>
+  <span aria-hidden="true">&ngsp;–&ngsp;</span>
+  <time [attr.datetime]="range.end.toISOString()">{{ format.dateTime.format(range.end) }}</time>
+</ng-template>
+
+<ng-template #unreported>
+  <span class="unreported" title="Δεν αναφέρεται">—</span>
+</ng-template>
+
+<div class="forecast-header">
+  <div>
+    <h5>Ωριαία πρόγνωση</h5>
+    <p class="forecast-time">
+      Έκδοση
+      <time [attr.datetime]="taf.issued.toISOString()">{{
+        format.dateTime.format(taf.issued)
+      }}</time>
+      <span aria-hidden="true">&ngsp;·&ngsp;</span>Ισχύς
+      <ng-container [ngTemplateOutlet]="timeRange" [ngTemplateOutletContext]="{ $implicit: taf }" />
+    </p>
+  </div>
+  <div class="time-zones" role="group" aria-label="Ζώνη ώρας της πρόγνωσης">
+    @for (timeZone of timeZones; track timeZone.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="zone() === timeZone.id"
+        (click)="zone.set(timeZone.id)"
+      >
+        {{ timeZone.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<div
+  class="forecast-table-scroll"
+  role="region"
+  aria-label="Ωριαίος πίνακας TAF με οριζόντια κύλιση"
+  tabindex="0"
+>
+  <table class="forecast-table" aria-label="Επικρατούσες συνθήκες ανά ώρα">
+    <colgroup>
+      <col />
+      @for (hour of columns; track +hour.time) {
+        <col
+          [class.is-current]="hour.time === currentHour()"
+          [class.is-selected]="selected?.hour === +hour.time"
+        />
+      }
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Ώρα</th>
+        @for (hour of columns; track +hour.time) {
+          <th scope="col">
+            @if (hour.parts[0]; as first) {
+              <button
+                class="hour-select"
+                type="button"
+                [attr.aria-current]="hour.time === currentHour() ? 'time' : null"
+                [attr.aria-pressed]="
+                  selected?.hour === +hour.time && selected?.period?.id === first.period.id
+                "
+                (click)="select(hour.time, first.period)"
+              >
+                <span>{{ format.day.format(hour.time) }}</span>
+                <time [attr.datetime]="hour.time.toISOString()">{{
+                  format.time.format(hour.time)
+                }}</time>
+              </button>
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (metric of metrics; track metric.id) {
+        <tr [attr.data-metric]="metric.id">
+          <th scope="row">{{ metric.label }}</th>
+          @for (hour of columns; track +hour.time) {
+            <td>
+              @for (part of hour.parts; track part.period.id) {
+                @let data = part.period.conditions;
+                @let wind = data.wind;
+                <div class="hour-value">
+                  @if (hour.parts.length > 1) {
+                    <time class="split-time" [attr.datetime]="part.time.toISOString()">{{
+                      format.time.format(part.time)
+                    }}</time>
+                  }
+                  @switch (metric.id) {
+                    @case ('category') {
+                      @if (part.category; as category) {
+                        <span class="category" [attr.data-category]="category">{{ category }}</span>
+                      } @else if (part.period.kind === 'change') {
+                        <span class="indicator" data-kind="change">BECMG</span>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('weather') {
+                      @if (part.weather; as weather) {
+                        <span class="weather-icon">
+                          <mat-icon [style.color]="weather.color">{{ weather.icon }}</mat-icon>
+                          @if (weather.partlyCloudy) {
+                            <mat-icon class="cloud">cloud</mat-icon>
+                          }
+                        </span>
+                        <span>{{ weather.label }}</span>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('visibility') {
+                      @if (data.visibility) {
+                        <strong>{{ data.visibility }}</strong>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('ceiling') {
+                      @if (part.ceiling === 'unknown') {
+                        Άγνωστο
+                      } @else if (part.ceiling !== null) {
+                        <strong>{{ part.ceiling }} ft</strong>
+                      } @else if (data.sky) {
+                        <span title="Χωρίς αναφερόμενη οροφή BKN, OVC ή VV">—</span>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('direction') {
+                      @if (wind?.speed === 0) {
+                        Άπνοια
+                      } @else if (wind?.variable) {
+                        VRB
+                      } @else if (wind?.direction != null) {
+                        <mat-icon
+                          class="wind-arrow"
+                          [style.transform]="'rotate(' + wind!.direction + 'deg)'"
+                          >south</mat-icon
+                        >
+                        <span>{{ wind?.direction }}°</span>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('speed') {
+                      @if (wind) {
+                        <strong>{{ wind.speed }} {{ wind.unit }}</strong>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                    @case ('gusts') {
+                      @if (wind?.gust != null) {
+                        <strong>{{ wind?.gust }} {{ wind?.unit }}</strong>
+                      } @else {
+                        <ng-container [ngTemplateOutlet]="unreported" />
+                      }
+                    }
+                  }
+                </div>
+              }
+            </td>
+          }
+        </tr>
+      }
+      @if (hasChanges()) {
+        <tr>
+          <th scope="row">Μεταβολές</th>
+          @for (hour of columns; track +hour.time) {
+            <td>
+              @for (period of hour.changes; track period.id) {
+                <button
+                  class="indicator change-select"
+                  type="button"
+                  [attr.data-kind]="period.kind"
+                  [attr.aria-pressed]="
+                    selected?.hour === +hour.time && selected?.period?.id === period.id
+                  "
+                  [title]="period.label"
+                  (click)="select(hour.time, period)"
+                >
+                  {{ period.indicator }}
+                  @if (period.kind === 'from') {
+                    {{ format.time.format(period.start) }}
+                  }
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+      @if (hasSunOrTemperature()) {
+        <tr>
+          <th scope="row">Ήλιος / °C</th>
+          @for (hour of columns; track +hour.time) {
+            <td>
+              @for (event of hour.sunEvents; track event.kind) {
+                @let label = event.kind === 'sunrise' ? 'Ανατολή' : 'Δύση';
+                <span class="solar-event" [title]="label + ' (εκτίμηση)'">
+                  <mat-icon>{{ event.kind === 'sunrise' ? 'wb_sunny' : 'brightness_3' }}</mat-icon>
+                  <time
+                    [attr.datetime]="event.time.toISOString()"
+                    [attr.aria-label]="label + ' περίπου στις ' + format.time.format(event.time)"
+                    >{{ format.time.format(event.time) }}</time
+                  >
+                </span>
+              }
+              @for (temperature of hour.temperatures; track $index) {
+                <span
+                  class="solar-event"
+                  [title]="temperature.kind === 'max' ? 'Μέγιστη (TX)' : 'Ελάχιστη (TN)'"
+                >
+                  {{ temperature.kind === 'max' ? 'TX' : 'TN' }} {{ temperature.degrees }}°C
+                </span>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<details class="category-key">
+  <summary>Κατηγορίες καιρού</summary>
+  <p>
+    Οι ενδείξεις VFR, MVFR, IFR και LIFR υπολογίζονται από την ορατότητα και την οροφή (ft AGL) της
+    κύριας πρόγνωσης.
+    <a [href]="awcUrl" target="_blank" rel="noopener noreferrer" (click)="openAwc($event)"
+      >Κλίμακα AWC</a
+    >
+  </p>
+</details>
+
+@if (selected?.period; as period) {
+  <section class="period-details" aria-label="Λεπτομέρειες επιλεγμένης περιόδου">
+    <header class="detail-heading" aria-live="polite">
+      <h5>
+        @if (period.indicator) {
+          <span class="indicator" [attr.data-kind]="period.kind">{{ period.indicator }}</span>
+        }
+        {{ period.label }}
+      </h5>
+      <span class="forecast-time">
+        <ng-container
+          [ngTemplateOutlet]="timeRange"
+          [ngTemplateOutletContext]="{ $implicit: period }"
+        />
+      </span>
+    </header>
+    @if (period.kind === 'change') {
+      <p class="forecast-time">Η μεταβολή αναμένεται μέσα στο συγκεκριμένο διάστημα.</p>
+    } @else if (period.kind === 'temporary' || period.kind === 'probability') {
+      <p class="forecast-time">Εμφανίζονται μόνο τα στοιχεία που αναφέρονται στην ομάδα.</p>
+    }
+    <app-aviation-conditions [conditions]="period.conditions" />
+  </section>
+}

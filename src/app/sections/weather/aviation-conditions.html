@@ -1,6 +1,6 @@
 @let data = conditions();
-@let metar = observation();
-@if (data.weather ?? data.sky?.condition; as condition) {
+@let condition = data.weather ?? data.sky?.condition;
+@if (!instrumentsOnly() && condition) {
   <p class="weather-phenomenon">
     <mat-icon [style.color]="condition.color">{{ condition.icon }}</mat-icon>
     {{ condition.label }}
@@ -40,6 +40,11 @@
         }
       </div>
     </div>
+  } @else if (instrumentsOnly()) {
+    <div class="wind">
+      <span class="instrument-label">Άνεμος</span>
+      <p class="empty">Δεν αναφέρεται.</p>
+    </div>
   }
 
   @if (data.sky; as sky) {
@@ -56,12 +61,17 @@
             </div>
           }
           @for (cloud of profile.clouds; track $index) {
-            <mat-icon
+            <div
+              class="cloud-marker"
               [style.bottom.%]="cloud.offset"
               [style.left.%]="cloud.position"
               [title]="cloud.code + ' ' + cloud.height + ' ft AGL'"
-              >{{ cloud.code === 'VV' ? 'foggy' : 'cloud' }}</mat-icon
             >
+              <mat-icon>{{ cloud.code === 'VV' ? 'foggy' : 'cloud' }}</mat-icon>
+              @if (instrumentsOnly()) {
+                <span>{{ cloud.code }}{{ cloud.type ? ' ' + cloud.type : '' }}</span>
+              }
+            </div>
           }
         </div>
       }
@@ -86,15 +96,14 @@
         </ul>
       }
     </div>
+  } @else if (instrumentsOnly()) {
+    <div class="sky">
+      <span class="instrument-label">Νέφωση</span>
+      <p class="empty">Δεν αναφέρεται.</p>
+    </div>
   }
 
-  @if (
-    data.visibility ||
-    ceiling() !== null ||
-    metar?.temperature != null ||
-    metar?.dewPoint != null ||
-    metar?.pressure
-  ) {
+  @if (!instrumentsOnly() && (data.visibility || ceiling() !== null)) {
     <dl class="measurements">
       @if (data.visibility; as visibility) {
         <div>
@@ -112,42 +121,10 @@
           </dd>
         </div>
       }
-      @if (metar?.temperature != null) {
-        <div>
-          <dt>Θερμοκρασία</dt>
-          <dd>
-            <strong>{{ metar?.temperature }} °C</strong>
-          </dd>
-        </div>
-      }
-      @if (metar?.dewPoint != null) {
-        <div>
-          <dt>Σημείο δρόσου</dt>
-          <dd>
-            <strong>{{ metar?.dewPoint }} °C</strong>
-          </dd>
-        </div>
-      }
-      @if (metar?.pressure; as pressure) {
-        <div>
-          <dt>{{ pressure.endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}</dt>
-          <dd>
-            <strong>{{ pressure }}</strong>
-          </dd>
-        </div>
-      }
     </dl>
   }
 </div>
 
-@if (
-  !data.wind &&
-  !data.visibility &&
-  !data.sky &&
-  !data.weather &&
-  !metar?.pressure &&
-  metar?.temperature == null &&
-  metar?.dewPoint == null
-) {
+@if (!instrumentsOnly() && !data.wind && !data.visibility && !data.sky && !data.weather) {
   <p class="empty">Δεν υπάρχουν διαθέσιμα στοιχεία.</p>
 }

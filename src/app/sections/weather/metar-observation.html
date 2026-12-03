@@ -1,0 +1,161 @@
+@let report = observation();
+@let data = conditions();
+
+@if (report.time; as time) {
+  <p class="observed-at">
+    Παρατήρηση
+    <time [attr.datetime]="time.toISOString()">{{ time | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time>
+  </p>
+}
+
+<div class="overview">
+  <div class="summary">
+    @let condition = weather();
+    <div class="reading">
+      @if (condition) {
+        <span class="weather-icon" [class.has-sun]="condition.icon === 'wb_sunny'">
+          <mat-icon>{{ condition.icon }}</mat-icon>
+          @if (condition.partlyCloudy) {
+            <mat-icon class="cloud">cloud</mat-icon>
+          }
+        </span>
+      }
+      @if (report.temperature !== null) {
+        <strong class="temperature" aria-label="Θερμοκρασία {{ report.temperature }} °C"
+          >{{ report.temperature }} <small>°C</small></strong
+        >
+      }
+    </div>
+    @if (condition) {
+      <p class="weather-label">{{ condition.label }}</p>
+    }
+
+    <dl class="summary-values">
+      <div>
+        <dt>Ορατότητα</dt>
+        <dd>{{ data.visibility ?? 'Δεν αναφέρεται' }}</dd>
+      </div>
+      <div>
+        <dt>Οροφή νεφών</dt>
+        <dd>
+          @let base = ceiling();
+          @if (base === 'unknown') {
+            Άγνωστο ύψος
+          } @else if (base !== null) {
+            {{ base }} ft AGL
+          } @else if (data.sky) {
+            Χωρίς αναφερόμενη οροφή
+          } @else {
+            Δεν αναφέρεται
+          }
+        </dd>
+      </div>
+    </dl>
+    @if (category(); as code) {
+      <div class="category-line">
+        <span>Κατηγορία καιρού</span>
+        <strong class="category" [attr.data-category]="code">{{ code }}</strong>
+      </div>
+    }
+  </div>
+
+  <app-aviation-conditions [conditions]="data" instrumentsOnly />
+</div>
+
+<div class="supporting">
+  @if (
+    age() !== null ||
+    sunEvent() ||
+    humidity() !== null ||
+    report.dewPoint !== null ||
+    report.pressure
+  ) {
+    <dl class="measurements" aria-label="Πρόσθετα στοιχεία παρατήρησης">
+      @if (age(); as elapsed) {
+        <div>
+          <dt><mat-icon>schedule</mat-icon> Ηλικία δελτίου</dt>
+          <dd>{{ elapsed }}</dd>
+        </div>
+      }
+      @if (sunEvent(); as sun) {
+        <div title="Εκτίμηση σε ώρα Ελλάδας">
+          <dt>
+            <mat-icon>{{ sun.icon }}</mat-icon> {{ sun.label }} (ώρα Ελλάδας)
+          </dt>
+          <dd>{{ sun.text }}</dd>
+        </div>
+      }
+      @if (humidity() !== null) {
+        <div title="Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR">
+          <dt><mat-icon>water_drop</mat-icon> Σχετική υγρασία</dt>
+          <dd>≈ {{ humidity() }}%</dd>
+        </div>
+      }
+      @if (report.dewPoint !== null) {
+        <div>
+          <dt><mat-icon>opacity</mat-icon> Σημείο δρόσου</dt>
+          <dd>{{ report.dewPoint }} °C</dd>
+        </div>
+      }
+      @if (report.pressure; as pressure) {
+        <div>
+          <dt>
+            <mat-icon>speed</mat-icon> {{ pressure.endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}
+          </dt>
+          <dd>{{ pressure }}</dd>
+        </div>
+      }
+    </dl>
+  }
+
+  @let reported = indicators();
+  @if (reported.length) {
+    <section class="indicators" aria-label="Ενδείξεις φαινομένων METAR">
+      <h5>Αναφέρονται στο METAR</h5>
+      <ul>
+        @for (item of reported; track item.label) {
+          <li [attr.data-state]="item.state">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+            @if (item.state === 'vicinity') {
+              <small>Στην περιοχή</small>
+            }
+            @if (item.detail) {
+              <small>{{ item.detail }}</small>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>
+
+@if (trend(); as outlook) {
+  <section class="metar-trend" aria-label="Τάση METAR">
+    <h5>Τάση METAR</h5>
+    @if (trendEndsAt(); as until) {
+      <p>
+        {{ now() >= +until ? 'Έληξε' : 'Ισχύς έως' }}
+        <time [attr.datetime]="until.toISOString()"
+          >{{ until | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time
+        >
+      </p>
+    }
+    @if (outlook === 'NOSIG') {
+      <p><strong>NOSIG</strong> · Δεν αναμένεται σημαντική αλλαγή.</p>
+    } @else {
+      @for (change of outlook; track $index) {
+        <p>
+          <strong>{{ change.indicator }}</strong> ·
+          {{ change.indicator === 'BECMG' ? 'Σταδιακή μεταβολή' : 'Προσωρινή μεταβολή' }}
+          @for (time of change.timing; track $index) {
+            · {{ time }}
+          }
+        </p>
+        @if (change.details.length) {
+          <p>{{ change.details.join(' · ') }}</p>
+        }
+      }
+    }
+  </section>
+}

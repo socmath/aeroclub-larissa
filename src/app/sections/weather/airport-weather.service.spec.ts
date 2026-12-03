@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { AirportWeatherService, metarTemperature } from './airport-weather.service';
+import { AirportWeatherService } from './airport-weather.service';
 
 const AIRPORTS_URL = '/api/aviation/airports';
 
@@ -111,14 +111,5 @@ describe('AirportWeatherService', () => {
     http.expectOne(AIRPORTS_URL).flush(snapshot('METAR LGBL 021750Z 30008KT 9999 04/M01 Q1029='));
     expect(airportWeather.state().status).toBe('ok');
     expect(airportWeather.larissa()?.metar).toBeNull();
-  });
-});
-
-describe('metarTemperature', () => {
-  it('preserves zero and negative temperatures and ignores remarks and missing values', () => {
-    expect(metarTemperature('METAR LGLR 021750Z 30008KT CAVOK 00/M04 Q1029=')).toBe(0);
-    expect(metarTemperature('METAR LGLR 021750Z 30008KT CAVOK M03/M04 Q1029=')).toBe(-3);
-    expect(metarTemperature('METAR LGLR 021750Z 30008KT CAVOK ///// Q1029 RMK 02/03=')).toBeNull();
-    expect(metarTemperature(null)).toBeNull();
   });
 });

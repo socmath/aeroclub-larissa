@@ -1,6 +1,13 @@
-import { describeMetarCondition } from './metar-conditions';
+import { readMetar } from './aviation-report';
 
-describe('describeMetarCondition', () => {
+const reference = new Date('2026-01-02T18:20:00Z');
+
+function conditionOf(report: string) {
+  const { conditions } = readMetar(report, reference);
+  return conditions.weather ?? conditions.sky?.condition;
+}
+
+describe('METAR conditions', () => {
   it.each([
     ['9999 FEW035 01/M04 Q1029 RMK FEW080 FEW180 BLU', 'cloud_queue'],
     ['9999 FEW015 SCT025 BKN070 OVC090', 'cloud'],
@@ -11,31 +18,28 @@ describe('describeMetarCondition', () => {
     ['0300 VV///', 'foggy'],
     ['CAVOK', 'visibility'],
   ])('uses the observed conditions in %s', (body, icon) => {
-    expect(describeMetarCondition(`METAR LGLR 021750Z 30008KT ${body}=`)?.icon).toBe(icon);
+    expect(conditionOf(`METAR LGLR 021750Z 30008KT ${body}=`)?.icon).toBe(icon);
   });
 
   it.each(['TEMPO 1500 TSRA BKN008CB', 'BECMG 2000 SN', 'NOSIG RMK TSRA', 'RMK -SHRA'])(
     'keeps forecast and remarks out of the observed weather icon: %s',
     (extra) => {
-      expect(
-        describeMetarCondition(`METAR LGLR 021750Z 30008KT CAVOK 01/M04 Q1029 ${extra}=`)?.icon,
-      ).toBe('visibility');
+      expect(conditionOf(`METAR LGLR 021750Z 30008KT CAVOK 01/M04 Q1029 ${extra}=`)?.icon).toBe(
+        'visibility',
+      );
     },
   );
 
   it('distinguishes vicinity weather from weather at the airport', () => {
     const report = 'METAR LGLR 021750Z 30008KT 9999 VCTS SCT018CB 01/M04 Q1029=';
-    expect(describeMetarCondition(report)).toMatchObject({
+    expect(conditionOf(report)).toMatchObject({
       icon: 'thunderstorm',
       label: 'Καταιγίδα στην περιοχή',
     });
-    expect(describeMetarCondition(report.replace('VCTS', '-RA VCTS'))?.icon).toBe('umbrella');
+    expect(conditionOf(report.replace('VCTS', '-RA VCTS'))?.icon).toBe('umbrella');
   });
 
   it('leaves the icon unset when observations are missing', () => {
-    expect(describeMetarCondition(null)).toBeUndefined();
-    expect(
-      describeMetarCondition('METAR LGLR 021750Z AUTO /////KT //// ////// ///='),
-    ).toBeUndefined();
+    expect(conditionOf('METAR LGLR 021750Z AUTO /////KT //// ////// ///=')).toBeUndefined();
   });
 });

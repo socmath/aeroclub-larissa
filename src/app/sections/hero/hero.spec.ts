@@ -1,0 +1,93 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { AirportWeatherService } from '../weather/airport-weather.service';
+import { WeatherSection } from '../weather/weather';
+import { LARISSA_AIRPORT } from '../weather/weather-locations';
+import { Hero } from './hero';
+
+@Component({
+  imports: [Hero, WeatherSection],
+  template: '<app-hero /><app-weather />',
+})
+class WeatherPageFixture {}
+
+describe('Homepage weather', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('updates both forecast cards from one request while keeping the airport report visible', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+
+    const airport = {
+      ...LARISSA_AIRPORT,
+      metar: 'METAR LGLR 021750Z 30008KT CAVOK 01/M04 Q1029=',
+      taf: null,
+    };
+    const publishedAt = new Date('2026-01-02T18:20:00Z');
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: AirportWeatherService,
+          useValue: {
+            state: signal({ status: 'ok', airports: [airport], publishedAt }),
+            larissa: signal(airport),
+          },
+        },
+      ],
+    });
+
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(WeatherPageFixture);
+    const page: HTMLElement = fixture.nativeElement;
+    const flushForecast = (temperature: number, weathercode: number) => {
+      const time = Math.floor(publishedAt.getTime() / 3_600_000) * 3600;
+      http
+        .expectOne(({ url }) => url === 'https://api.open-meteo.com/v1/forecast')
+        .flush({
+          current_weather: { time, temperature, weathercode, winddirection: 90, windspeed: 3 },
+          hourly: { time: [time], visibility: [10_000] },
+          daily: {
+            temperature_2m_min: [12],
+            temperature_2m_max: [20],
+            precipitation_sum: [0],
+            sunrise: [time - 36_000],
+            sunset: [time - 3600],
+          },
+        });
+      fixture.detectChanges();
+    };
+
+    fixture.detectChanges();
+    expect(page.querySelector('.weather-metar code')?.textContent).toBe(airport.metar);
+    expect(page.querySelector('.weather-temperature')).toBeNull();
+
+    vi.advanceTimersByTime(0);
+    flushForecast(18.2, 3);
+    expect(page.querySelector('.weather-temperature')?.textContent).toBe('18°C');
+    expect(page.querySelector('.forecast-summary strong')?.textContent).toBe('18°C');
+    expect(page.querySelector('.weather-reading')?.textContent).toContain('Συννεφιασμένος');
+    expect(page.querySelector('.forecast-summary')?.textContent).toContain('Συννεφιασμένος');
+
+    vi.advanceTimersByTime(30 * 60 * 1000);
+    flushForecast(16, 45);
+    expect(page.querySelector('.weather-reading')?.textContent).toContain('16°C');
+    expect(page.querySelector('.forecast-summary')?.textContent).toContain('16°C');
+    expect(page.querySelector('.weather-reading')?.textContent).toContain('Ομίχλη');
+    expect(page.querySelector('.forecast-summary')?.textContent).toContain('Ομίχλη');
+    expect(page.querySelector('.weather-metar code')?.textContent).toBe(airport.metar);
+    http.verify();
+  });
+});

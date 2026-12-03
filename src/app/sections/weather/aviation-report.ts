@@ -1,4 +1,9 @@
-import { describePresentWeather, describeSky, metarObservation } from './metar-conditions';
+import {
+  describePresentWeather,
+  describeSky,
+  PresentWeatherCodes,
+  readPresentWeatherCodes,
+} from './metar-conditions';
 import type { Condition } from './weather-conditions';
 
 export interface AviationWind {
@@ -34,8 +39,13 @@ interface AviationSky {
 export interface AviationConditions {
   wind?: AviationWind;
   visibility?: string;
+  visibilityRange?: {
+    meters: number;
+    bound: 'exact' | 'at-least' | 'above' | 'below';
+  };
   sky?: AviationSky;
   weather?: Condition;
+  weatherCodes?: PresentWeatherCodes;
 }
 
 export interface MetarObservation {
@@ -44,10 +54,30 @@ export interface MetarObservation {
   temperature: number | null;
   dewPoint: number | null;
   pressure: string | null;
+  cavok: boolean;
+  snowClosure: boolean;
+  windShear: readonly string[];
+  trend: 'NOSIG' | readonly MetarTrendChange[] | null;
+}
+
+interface MetarTrendChange {
+  indicator: 'BECMG' | 'TEMPO';
+  timing: readonly string[];
+  conditions: AviationConditions;
+}
+
+export function cloudCeiling(sky: AviationConditions['sky']): number | 'unknown' | null {
+  const layers = sky?.layers.filter(({ code }) => /^(?:BKN|OVC|VV)$/.test(code));
+  if (!layers?.length) return null;
+  if (layers.some(({ height }) => height === null)) return 'unknown';
+  return Math.min(...layers.map(({ height }) => height ?? 0));
 }
 
 export function readMetar(report: string, reference: Date): MetarObservation {
-  const observation = metarObservation(report);
+  const [observation, ...trends] = report
+    .split(/\sRMK\b|=/, 1)[0]
+    .trim()
+    .split(/\s+(?=(?:BECMG|TEMPO|NOSIG)(?:\s|$))/);
   const time = /\b(\d{2})(\d{2})(\d{2})Z\b/.exec(observation);
   const temperature = observation.match(/(?:^|\s)(M?\d{2}|\/\/)\/(M?\d{2}|\/\/)?(?=\s|$)/);
   const pressure = observation.match(/(?:^|\s)([QA])(\d{4})(?=\s|$)/);
@@ -55,6 +85,14 @@ export function readMetar(report: string, reference: Date): MetarObservation {
   return {
     time: time ? resolveReportTime(reference, time[1], time[2], time[3]) : null,
     conditions: readConditions(time ? observation.slice(time.index + time[0].length) : observation),
+    cavok: /(?:^|\s)CAVOK(?=\s|$)/.test(observation),
+    snowClosure: /(?:^|\s)(?:R\/)?SNOCLO(?=\s|$)/.test(observation),
+    windShear: [
+      ...observation.matchAll(/(?:^|\s)WS\s+(ALL\s+RWY|(?:RWY\s*|R)\d{2}[LCR]?)(?=\s|$)/g),
+    ].map(([, location]) =>
+      /^ALL\b/.test(location) ? 'Όλοι οι διάδρομοι' : location.replace(/^R(?:WY)?\s*/, 'RWY '),
+    ),
+    trend: readMetarTrend(trends),
     temperature: readDegrees(temperature?.[1]),
     dewPoint: readDegrees(temperature?.[2]),
     pressure: pressure
@@ -65,6 +103,26 @@ export function readMetar(report: string, reference: Date): MetarObservation {
   };
 }
 
+function readMetarTrend(groups: readonly string[]): MetarObservation['trend'] {
+  if (!groups.length) return null;
+  if (/^NOSIG(?:\s|$)/.test(groups[0])) return 'NOSIG';
+
+  const labels = { FM: 'Από', TL: 'Έως', AT: 'Στις' };
+  return groups.flatMap((group): MetarTrendChange[] => {
+    const [indicator, ...tokens] = group.split(/\s+/);
+    if (indicator !== 'BECMG' && indicator !== 'TEMPO') return [];
+
+    const timing = tokens.flatMap((token) => {
+      const time = /^(FM|TL|AT)((?:[01]\d|2[0-3])[0-5]\d|2400)$/.exec(token);
+      if (!time) return [];
+      const clock = time[2] === '2400' ? '0000' : time[2];
+      return [
+        `${labels[time[1] as keyof typeof labels]} ${clock.slice(0, 2)}:${clock.slice(2)} UTC`,
+      ];
+    });
+    return [{ indicator, timing, conditions: readConditions(tokens.join(' ')) }];
+  });
+}
 function readDegrees(value: string | undefined): number | null {
   return value && value !== '//' ? Number(value.replace('M', '-')) : null;
 }
@@ -88,12 +146,16 @@ export function readConditions(text: string): AviationConditions {
   }
 
   const visibility = readVisibility(text, tokens);
-  if (visibility) result.visibility = visibility;
+  if (visibility) Object.assign(result, visibility);
 
-  const weather = describePresentWeather(tokens);
+  const codes = readPresentWeatherCodes(tokens);
+  const weather = describePresentWeather(codes);
+  const noSignificantWeather = tokens.includes('CAVOK') || tokens.includes('NSW');
+  if (codes.observed.size || codes.vicinity.size || noSignificantWeather)
+    result.weatherCodes = codes;
   if (weather) {
     result.weather = weather;
-  } else if (tokens.includes('CAVOK') || tokens.includes('NSW')) {
+  } else if (noSignificantWeather) {
     result.weather = { icon: 'visibility', color: '#315f7d', label: 'Χωρίς σημαντικά φαινόμενα' };
   }
 
@@ -102,23 +164,47 @@ export function readConditions(text: string): AviationConditions {
   return result;
 }
 
-function readVisibility(text: string, tokens: readonly string[]): string | undefined {
-  if (tokens.includes('CAVOK')) return '≥ 10 km';
+export const METERS_PER_STATUTE_MILE = 1609.344;
+
+function readVisibility(
+  text: string,
+  tokens: readonly string[],
+): Pick<AviationConditions, 'visibility' | 'visibilityRange'> | undefined {
+  if (tokens.includes('CAVOK')) {
+    return { visibility: '≥ 10 km', visibilityRange: { meters: 10_000, bound: 'at-least' } };
+  }
 
   const statuteMiles = text.match(
     /(?:^|\s)([MP]?)(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)SM(?=\s|$)/,
   );
   if (statuteMiles) {
-    const sign = statuteMiles[1] === 'P' ? '> ' : statuteMiles[1] === 'M' ? '< ' : '';
-    return sign + statuteMiles[2] + ' SM';
+    const [, qualifier, distance] = statuteMiles;
+    const miles = distance.split(/\s+/).reduce((total, part) => {
+      const [numerator, denominator = '1'] = part.split('/');
+      return total + Number(numerator) / Number(denominator);
+    }, 0);
+    const sign = qualifier === 'P' ? '> ' : qualifier === 'M' ? '< ' : '';
+    return {
+      visibility: sign + distance + ' SM',
+      visibilityRange: {
+        meters: miles * METERS_PER_STATUTE_MILE,
+        bound: qualifier === 'P' ? 'above' : qualifier === 'M' ? 'below' : 'exact',
+      },
+    };
   }
 
   const metric = text.match(/(?:^|\s)(\d{4})(?:NDV)?(?=\s|$)/);
   if (!metric) return;
   const meters = Number(metric[1]);
-  if (meters === 9999) return '≥ 10 km';
-  if (meters === 0) return '< 50 m';
-  return meters >= 1000 ? meters / 1000 + ' km' : meters + ' m';
+  if (meters === 9999) {
+    return { visibility: '≥ 10 km', visibilityRange: { meters: 10_000, bound: 'at-least' } };
+  }
+  if (meters === 0)
+    return { visibility: '< 50 m', visibilityRange: { meters: 50, bound: 'below' } };
+  return {
+    visibility: meters >= 1000 ? meters / 1000 + ' km' : meters + ' m',
+    visibilityRange: { meters, bound: 'exact' },
+  };
 }
 
 function readSky(tokens: readonly string[]): AviationSky | undefined {

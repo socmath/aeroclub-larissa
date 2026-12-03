@@ -93,9 +93,22 @@ h1 {
   box-shadow: 0 6px 24px #081e3d30;
   line-height: 1.4;
 
-  p {
+  :where(p) {
     margin: 0;
     color: inherit;
+  }
+
+  h2,
+  h3 {
+    margin: 0 0 0.2rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .weather-source {
+    color: #4a6684;
+    font-size: 0.8125rem;
   }
 }
 
@@ -103,25 +116,20 @@ h1 {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  margin-bottom: clamp(1.375rem, 2.5vw, 1.8rem);
+  margin-block-start: 0.85rem;
 }
 
-.weather-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 3.6rem;
-  height: 3.5rem;
-
-  mat-icon {
-    width: 1em;
-    height: 1em;
-    font-size: 3.25rem;
-  }
+mat-icon.weather-icon {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  font-size: 3.25rem;
 }
 
 .weather-reading {
   display: grid;
   gap: 0.28rem;
+  font-size: 0.875rem;
 }
 
 .weather-temperature {
@@ -131,31 +139,22 @@ h1 {
   letter-spacing: -0.045em;
 }
 
-.weather-city {
-  font-size: 1.05rem;
-  font-weight: 650;
-}
-
 .weather-metar {
-  padding-top: 1.125rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid #cbd7e3;
-
-  h2 {
-    margin-bottom: 0.45rem;
-    font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
-    font-weight: 800;
-  }
 
   code {
     display: block;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
-    font-family: inherit;
+    font-family: monospace;
     font-variant-numeric: tabular-nums;
   }
 
   code,
-  p {
+  [role='status'] {
+    margin-top: 0.4rem;
     font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
     line-height: 1.55;
   }
@@ -165,7 +164,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 1.15rem;
+  margin-top: 0.65rem;
   color: #123e70;
   font-size: 0.9375rem;
   font-weight: 700;

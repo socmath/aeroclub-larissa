@@ -69,23 +69,16 @@ const SKY: readonly (Condition & { code: RegExp })[] = [
   },
 ];
 
-export function describeMetarCondition(metar: string | null): Condition | undefined {
-  if (!metar) return;
-
-  const tokens = metarObservation(metar).split(/\s+/);
-  return describePresentWeather(tokens) ?? describeSky(tokens);
-}
-
 export function describeSky(tokens: readonly string[]): Condition | undefined {
   return SKY.find(({ code }) => tokens.some((token) => code.test(token)));
 }
 
-export function metarObservation(metar: string): string {
-  // Trends and remarks are separate from the current observation.
-  return metar.split(/\s(?:BECMG|TEMPO|NOSIG|RMK)\b|=/, 1)[0].trim();
+export interface PresentWeatherCodes {
+  observed: ReadonlySet<string>;
+  vicinity: ReadonlySet<string>;
 }
 
-export function describePresentWeather(tokens: readonly string[]): Condition | undefined {
+export function readPresentWeatherCodes(tokens: readonly string[]): PresentWeatherCodes {
   const observed = new Set<string>();
   const vicinity = new Set<string>();
 
@@ -96,9 +89,17 @@ export function describePresentWeather(tokens: readonly string[]): Condition | u
     const [, nearby, descriptor, phenomena] = group;
     const target = nearby ? vicinity : observed;
     for (const code of phenomena.match(/../g) ?? []) target.add(code);
-    if (descriptor === 'TS' || descriptor === 'SH') target.add(descriptor);
+    if (descriptor === 'TS' || descriptor === 'SH' || (descriptor === 'FZ' && phenomena)) {
+      target.add(descriptor);
+    }
   }
+  return { observed, vicinity };
+}
 
+export function describePresentWeather({
+  observed,
+  vicinity,
+}: PresentWeatherCodes): Condition | undefined {
   const present = PHENOMENA.find(({ codes }) => codes.some((code) => observed.has(code)));
   if (present) return present;
 

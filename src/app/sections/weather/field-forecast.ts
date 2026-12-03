@@ -2,10 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { assessVfr, describeCondition } from './weather-conditions';
-import { Weather } from './weather.service';
-
-export type ForecastState =
-  { status: 'loading' } | { status: 'error' } | { status: 'ok'; weather: Weather; checkedAt: Date };
+import type { ForecastState } from './weather.service';
 
 const TIME_FORMAT = new Intl.DateTimeFormat('el-GR', {
   hour: '2-digit',

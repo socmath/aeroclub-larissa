@@ -36,8 +36,26 @@
 }
 
 .wind {
+  --dial-line: #7598b1;
+  --dial-tick: #93afc4;
+  --dial-label: #bed6e8;
+  --dial-needle: #9cdeef;
+  --wind-text: #d6e7f2;
+
   background: #153654;
   color: #f3f8ff;
+}
+
+:host(.instruments-only) .wind {
+  --dial-line: #9cb8cb;
+  --dial-tick: #a4bbcc;
+  --dial-label: #496981;
+  --dial-needle: #186c87;
+  --wind-text: #385973;
+
+  border: 1px solid #d5e0ec;
+  background: #f1f7fa;
+  color: #173c58;
 }
 
 .compass {
@@ -47,7 +65,7 @@
   width: min(100% - 1rem, 11rem);
   aspect-ratio: 1;
   margin: 0.65rem auto;
-  border: 1px solid #7598b1;
+  border: 1px solid var(--dial-line);
   border-radius: 50%;
   font-variant-numeric: tabular-nums;
 
@@ -56,13 +74,13 @@
     position: absolute;
     inset: 5%;
     border-radius: 50%;
-    background: repeating-conic-gradient(#93afc4 0deg 1deg, transparent 1deg 10deg);
+    background: repeating-conic-gradient(var(--dial-tick) 0deg 1deg, transparent 1deg 10deg);
     mask: radial-gradient(circle, transparent 65%, #000 66%);
   }
 
   small {
     position: absolute;
-    color: #bed6e8;
+    color: var(--dial-label);
     font-size: 0.7rem;
     line-height: 1;
   }
@@ -96,7 +114,7 @@
     width: 1em;
     height: 1em;
     transform: translateX(-50%);
-    color: #9cdeef;
+    color: var(--dial-needle);
     font-size: 2rem;
   }
 }
@@ -106,7 +124,7 @@
   flex-wrap: wrap;
   gap: 0.15rem 0.55rem;
   justify-content: center;
-  color: #d6e7f2;
+  color: var(--wind-text);
   font-size: 0.78rem;
 
   .wind-speed {
@@ -181,14 +199,30 @@
   position: relative;
   height: 8.5rem;
   margin: 1rem 3.25rem 0.8rem 0.1rem;
+}
+
+.cloud-marker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  transform: translate(-50%, 50%);
+  color: #33729f;
+  white-space: nowrap;
 
   mat-icon {
-    position: absolute;
     width: 1em;
     height: 1em;
-    transform: translate(-50%, 50%);
-    color: #33729f;
     font-size: 1.7rem;
+  }
+
+  span {
+    padding: 0.08rem 0.2rem;
+    border-radius: 0.2rem;
+    background: #e6f1f8;
+    color: #285677;
+    font-size: 0.63rem;
+    font-weight: 700;
   }
 }
 

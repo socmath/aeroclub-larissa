@@ -10,22 +10,13 @@
   @case ('ok') {
     @let reports = airport();
     <section class="report-panel" aria-label="Παρατήρηση METAR">
-      <h4>METAR</h4>
+      <h4>METAR{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
       @if (metar(); as observed) {
         <div class="report-panel">
-          @if (observed.time; as time) {
-            <p class="report-time">
-              Παρατήρηση
-              <time [attr.datetime]="time.toISOString()"
-                >{{ time | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time
-              >
-            </p>
+          <code class="report-code">{{ reports?.metar }}</code>
+          @defer (on immediate) {
+            <app-metar-observation [observation]="observed" [location]="reports ?? null" />
           }
-          <app-aviation-conditions [conditions]="observed.conditions" [observation]="observed" />
-          <details class="raw-report">
-            <summary>Πλήρες METAR</summary>
-            <code>{{ reports?.metar }}</code>
-          </details>
         </div>
       } @else {
         <p class="status">METAR μη διαθέσιμο</p>
@@ -33,107 +24,23 @@
     </section>
 
     <section class="report-panel forecast-panel" aria-label="Πρόγνωση TAF">
-      <h4>TAF</h4>
+      <h4>TAF{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
       @if (reports?.taf; as rawTaf) {
         <div class="report-panel">
+          <code class="report-code">{{ rawTaf }}</code>
           @if (taf(); as forecast) {
-            <p class="report-time">
-              Έκδοση
-              <time [attr.datetime]="forecast.issued.toISOString()"
-                >{{ forecast.issued | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time
-              >
-            </p>
             @if (forecast.cancelled) {
               <p class="status">Η πρόγνωση έχει ακυρωθεί.</p>
             } @else {
-              <p class="report-time">
-                Ισχύς {{ forecast.start | date: 'dd/MM HH:mm' : 'UTC' }} –
-                {{ forecast.end | date: 'dd/MM HH:mm' : 'UTC' }} UTC
-              </p>
-              <div
-                class="forecast-hours"
-                role="group"
-                aria-label="Επικρατούσες συνθήκες ανά ώρα UTC"
-              >
-                @for (hour of forecastHours(); track hour.time.getTime()) {
-                  @let period = hour.period;
-                  @let condition = period.conditions.weather ?? period.conditions.sky?.condition;
-                  @let wind = period.conditions.wind;
-                  <button
-                    type="button"
-                    [attr.aria-pressed]="selectedPeriod()?.id === period.id"
-                    (click)="selectedPeriod.set(period)"
-                  >
-                    <time [attr.datetime]="hour.time.toISOString()">{{
-                      hour.time | date: 'HH:mm' : 'UTC'
-                    }}</time>
-                    @if (period.kind === 'change') {
-                      <mat-icon>swap_horiz</mat-icon>
-                      <span>Αλλαγή</span>
-                    } @else {
-                      @if (condition) {
-                        <mat-icon
-                          [style.color]="condition.color"
-                          [attr.aria-label]="condition.label"
-                          [attr.title]="condition.label"
-                          [attr.aria-hidden]="null"
-                          >{{ condition.icon }}</mat-icon
-                        >
-                      }
-                      <span>{{ wind ? wind.speed + ' ' + wind.unit : '—' }}</span>
-                    }
-                  </button>
-                }
-              </div>
-              <div class="timeline" role="group" aria-label="Χρονογραμμή TAF σε UTC">
-                <div class="timeline-axis">
-                  <time [attr.datetime]="forecast.start.toISOString()">{{
-                    forecast.start | date: 'dd/MM HH:mm' : 'UTC'
-                  }}</time>
-                  <time [attr.datetime]="forecast.middle.toISOString()">{{
-                    forecast.middle | date: 'HH:mm' : 'UTC'
-                  }}</time>
-                  <time [attr.datetime]="forecast.end.toISOString()">{{
-                    forecast.end | date: 'dd/MM HH:mm' : 'UTC'
-                  }}</time>
-                </div>
-                @for (period of forecast.periods; track period.id) {
-                  <button
-                    type="button"
-                    class="period"
-                    [attr.data-kind]="period.kind"
-                    [attr.aria-pressed]="selectedPeriod()?.id === period.id"
-                    (click)="selectedPeriod.set(period)"
-                  >
-                    <span class="period-label">{{ period.label }}</span>
-                    <span class="track" aria-hidden="true">
-                      <span
-                        class="interval"
-                        [style.left.%]="period.offset"
-                        [style.width.%]="period.width"
-                      ></span>
-                    </span>
-                    <span class="period-time">
-                      {{ period.start | date: 'dd/MM HH:mm' : 'UTC' }} –
-                      {{ period.end | date: 'dd/MM HH:mm' : 'UTC' }} UTC
-                    </span>
-                  </button>
-                }
-              </div>
-              @if (selectedPeriod(); as period) {
-                <div class="period-details">
-                  <p class="period-label">{{ period.label }}</p>
-                  <app-aviation-conditions [conditions]="period.conditions" />
-                </div>
-              }
+              <app-taf-forecast
+                [forecast]="forecast"
+                [airportId]="airportId()"
+                [location]="reports ?? null"
+              />
             }
           } @else {
             <p class="status">Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</p>
           }
-          <details class="raw-report">
-            <summary>Πλήρες TAF</summary>
-            <code>{{ rawTaf }}</code>
-          </details>
         </div>
       } @else {
         <p class="status">TAF μη διαθέσιμο</p>

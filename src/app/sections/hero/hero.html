@@ -35,27 +35,36 @@
     </div>
 
     <aside class="weather-card" aria-labelledby="hero-weather-title">
-      <div class="weather-summary">
-        @if (condition(); as observed) {
-          <span
-            class="weather-icon"
-            role="img"
-            [attr.aria-label]="observed.label"
-            [title]="observed.label"
-          >
-            <mat-icon [style.color]="observed.color">{{ observed.icon }}</mat-icon>
-          </span>
-        }
-        <div class="weather-reading">
-          @let degrees = temperature();
-          @if (degrees !== null) {
-            <p class="weather-temperature">{{ degrees }}°C</p>
-          }
-          <p class="weather-city">Λάρισα</p>
+      <h2 id="hero-weather-title">{{ field.name }}</h2>
+      <p class="weather-source">Τοπική πρόγνωση · Open-Meteo</p>
+      @let local = forecast();
+      @if (local.status === 'ok') {
+        @let condition = describeCondition(local.weather.weatherCode);
+        <div class="weather-summary">
+          <mat-icon class="weather-icon" [style.color]="condition.color">{{
+            condition.icon
+          }}</mat-icon>
+          <div class="weather-reading">
+            <p class="weather-temperature">{{ local.weather.temperature }}°C</p>
+            <p>{{ condition.label }}</p>
+          </div>
         </div>
-      </div>
+      } @else {
+        <p class="weather-summary" role="status">
+          {{
+            local.status === 'loading' ? 'Φόρτωση πρόγνωσης…' : 'Πρόγνωση προσωρινά μη διαθέσιμη'
+          }}
+        </p>
+      }
+      
+      <!--
+      <a class="weather-link" href="/#weather" (click)="showWeather($event)">
+        Αναλυτική πρόγνωση <mat-icon>arrow_forward</mat-icon>
+      </a>
+      -->
       <div class="weather-metar">
-        <h2 id="hero-weather-title">METAR LGLR</h2>
+        <h3>METAR {{ airport.id }}</h3>
+        <p class="weather-source">{{ airport.name }} · ΕΜΥ</p>
         @if (metar(); as report) {
           <code>{{ report }}</code>
         } @else {
@@ -64,9 +73,6 @@
           </p>
         }
       </div>
-      <a class="weather-link" href="/#weather" (click)="showWeather($event)">
-        Δείτε περισσότερα <mat-icon>arrow_forward</mat-icon>
-      </a>
     </aside>
   </div>
 

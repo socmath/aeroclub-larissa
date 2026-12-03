@@ -55,7 +55,12 @@ describe('TAF timeline', () => {
     expect(result?.start.toISOString()).toBe('2026-12-31T23:00:00.000Z');
     expect(result?.end.toISOString()).toBe('2027-01-01T12:00:00.000Z');
     expect(result?.periods).toMatchObject([
-      { kind: 'prevailing', offset: 0, width: 100, conditions: { visibility: '≥ 10 km' } },
+      {
+        kind: 'prevailing',
+        start: result?.start,
+        end: result?.end,
+        conditions: { visibility: '≥ 10 km' },
+      },
       { kind: 'temporary', conditions: { visibility: '5 km', weather: { icon: 'umbrella' } } },
       {
         kind: 'probability',

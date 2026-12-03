@@ -115,9 +115,3 @@ function availableReport(report: string | null): string | null {
   const text = report?.trim();
   return text && !/\bNIL\s*=?$/.test(text) ? text : null;
 }
-
-export function metarTemperature(metar: string | null): number | null {
-  const mainReport = metar?.split(/\sRMK\b/, 1)[0];
-  const temperature = mainReport?.match(/(?:^|\s)(M?\d{2})\/(?:M?\d{2}|\/\/)?(?=\s|=|$)/)?.[1];
-  return temperature ? Number(temperature.replace(/^M/, '-')) : null;
-}

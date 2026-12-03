@@ -2,7 +2,6 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  Signal,
   ViewEncapsulation,
   afterNextRender,
   computed,
@@ -13,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import {
   Map as LeafletMap,
@@ -27,14 +26,11 @@ import {
 } from 'leaflet';
 import { AirportReports } from '../airport-reports';
 import { AirportWeatherService } from '../airport-weather.service';
-import { FieldForecast, ForecastState } from '../field-forecast';
+import { FieldForecast } from '../field-forecast';
 import { LARISSA_AIRPORT, TERPSITHEA, WeatherLocation } from '../weather-locations';
+import { WeatherService } from '../weather.service';
 
 const LOCATION_ORDER = new Intl.Collator('el');
-
-export interface WeatherMapData {
-  forecast: Signal<ForecastState>;
-}
 
 @Component({
   selector: 'app-weather-map',
@@ -49,7 +45,7 @@ export class WeatherMap {
   private readonly map = signal<LeafletMap | null>(null);
   private loadedCatalog = false;
 
-  protected readonly data = inject<WeatherMapData>(MAT_DIALOG_DATA);
+  protected readonly forecast = inject(WeatherService).state;
   protected readonly airportState = inject(AirportWeatherService).state;
   protected readonly locations = computed<readonly WeatherLocation[]>(() => {
     const { airports } = this.airportState();
