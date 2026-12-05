@@ -1,0 +1,3078 @@
+{
+  "datasetName": "Greek Aviation Fields",
+  "version": "0.3.0",
+  "generatedAt": "2026-12-03",
+  "currentAip": {
+    "edition": "AIRAC AMDT 10/26",
+    "effectiveDate": "2026-11-26",
+    "publicationDate": "2026-10-15",
+    "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eamdt/LG_Amdt_A_2026_10_en.pdf",
+    "verifiedAgainstOfficialSource": true
+  },
+  "scopeWarning": "Working reference dataset, not a complete or operationally validated aerodrome database. Detailed records are source-attributed; index membership does not imply public access or current availability. Check current AIP, SUPs, NOTAM and operator permission before operational use.",
+  "records": [
+    {
+      "id": "LGAD",
+      "icaoCode": "LGAD",
+      "name": "Andravida",
+      "nameLocal": "Ανδραβίδα",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 37.92055555555555,
+        "longitude": 21.292222222222225,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "375514N",
+          "longitude": "0211732E"
+        },
+        "sourceRecordId": "LGAD"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 56,
+      "runways": [
+        {
+          "designator": "16L/34R",
+          "lengthM": 3148,
+          "widthM": 45,
+          "surface": "Asphalt / concrete",
+          "surfaceAlternatives": [],
+          "thresholds": [
+            {
+              "end": "16L",
+              "coordinate": {
+                "latitude": 37.93425,
+                "longitude": 21.287722222222225,
+                "raw": {
+                  "latitude": "375603.30N",
+                  "longitude": "0211715.80E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 30.7
+            },
+            {
+              "end": "34R",
+              "coordinate": {
+                "latitude": 37.90699166666666,
+                "longitude": 21.297241666666668,
+                "raw": {
+                  "latitude": "375425.17N",
+                  "longitude": "0211750.07E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 55.5
+            }
+          ],
+          "declaredDistances": [
+            {
+              "end": null,
+              "TORA": 3148,
+              "TODA": 3148,
+              "ASDA": 3148,
+              "LDA": 3148
+            }
+          ],
+          "notes": "Net barrier at RWY 16L",
+          "sourceRecordIds": ["LGAD"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "APP",
+          "callsign": "ANDRAVIDA APPROACH",
+          "frequencyMHz": 121.125,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "service": "APP",
+          "callsign": "ANDRAVIDA APPROACH",
+          "frequencyMHz": 120.65,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "service": "TWR",
+          "callsign": "ANDRAVIDA TOWER",
+          "frequencyMHz": 120.65,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "service": "TWR",
+          "callsign": "ANDRAVIDA TOWER",
+          "frequencyMHz": 122.1,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "service": "EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 121.5,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "service": "MIL_EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 243.0,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGAD"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "HASP services temporarily unavailable (AIP AD 2.2 remark)",
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "text": "Private flights not permitted",
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "text": "Night operation: 30 minutes prior notice",
+          "sourceRecordId": "LGAD"
+        },
+        {
+          "text": "MIL CTR SFC–5000 FT ALT; MIL ATZ SFC–3000 FT ALT; Class D",
+          "sourceRecordId": "LGAD"
+        }
+      ],
+      "access": {
+        "traffic": "IFR/VFR",
+        "privateFlights": "NOT_PERMITTED",
+        "privateUse": null,
+        "permission": null,
+        "availability": null,
+        "dayVmcOnly": null
+      },
+      "contact": {
+        "operator": null,
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "LGAD",
+          "kind": "AIP",
+          "name": "Andravida",
+          "icaoCode": "LGAD",
+          "recordType": "AERODROME",
+          "dataStatus": "EXTRACTED_FROM_AIP_08_26_BASELINE_NOT_DIFF_CHECKED_AGAINST_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_0826_wef_03sep2026/cd/ais/eaip/pdf/AD%202/AD2-LGAD/LG_AD_2_LGAD_en.pdf",
+          "publisher": "HASP AIS Greece",
+          "document": "AIP AD 2 LGAD",
+          "pageDates": ["2025-11-27", "2025-07-10"],
+          "baselineAip": "AIRAC AMDT 08/26 effective 2026-09-03",
+          "latestAmendment": "AIRAC AMDT 10/26 effective 2026-11-26",
+          "currentPageDiffChecked": false
+        }
+      ]
+    },
+    {
+      "id": "LGBL",
+      "icaoCode": "LGBL",
+      "name": "Almiros / Nea Anchialos",
+      "nameLocal": "Νέα Αγχίαλος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 39.21944444444445,
+        "longitude": 22.794444444444448,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "391310N",
+          "longitude": "0224740E"
+        },
+        "sourceRecordId": "LGBL"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 82.75,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 2759,
+          "widthM": 45,
+          "surface": "Concrete and asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [
+            {
+              "end": "08",
+              "coordinate": {
+                "latitude": 39.217644444444446,
+                "longitude": 22.778669444444443,
+                "raw": {
+                  "latitude": "391303.52N",
+                  "longitude": "0224643.21E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 82.75
+            },
+            {
+              "end": "26",
+              "coordinate": {
+                "latitude": 39.22132777777778,
+                "longitude": 22.81026388888889,
+                "raw": {
+                  "latitude": "391316.78N",
+                  "longitude": "0224836.95E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 18.6
+            }
+          ],
+          "declaredDistances": [
+            {
+              "end": "08",
+              "TORA": 2639,
+              "TODA": 2639,
+              "ASDA": 2639,
+              "LDA": 2759
+            },
+            {
+              "end": "26",
+              "TORA": 2639,
+              "TODA": 2639,
+              "ASDA": 2639,
+              "LDA": 2759
+            }
+          ],
+          "notes": "AIP runway length 2759 m; take-off distances modified to 2639 m due to arresting-system protection.",
+          "sourceRecordIds": ["LGBL"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "APP",
+          "callsign": "ALMIROS APPROACH",
+          "frequencyMHz": 120.35,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "service": "TWR",
+          "callsign": "ALMIROS TOWER",
+          "frequencyMHz": 122.1,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "service": "EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 121.5,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "service": "G_A_G",
+          "callsign": "ALMIROS RADIO",
+          "frequencyMHz": null,
+          "frequencyKHz": 5637,
+          "hours": "HO 0400-1700",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "service": "G_A_G",
+          "callsign": "ALMIROS RADIO",
+          "frequencyMHz": null,
+          "frequencyKHz": 2989,
+          "hours": "HO 1700-0400",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGBL"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Civil aircraft: PPR by HASP during night O/R",
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "text": "Private flights require special permission (GEN 1.2.5)",
+          "sourceRecordId": "LGBL"
+        },
+        {
+          "text": "MIL CTR SFC–5000 FT ALT; MIL ATZ SFC–2000 FT ALT; Class D",
+          "sourceRecordId": "LGBL"
+        }
+      ],
+      "access": {
+        "traffic": "IFR/VFR",
+        "privateFlights": "SPECIAL_PERMISSION_REQUIRED",
+        "privateUse": null,
+        "permission": null,
+        "availability": null,
+        "dayVmcOnly": null
+      },
+      "contact": {
+        "operator": null,
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "LGBL",
+          "kind": "AIP",
+          "name": "Almiros / Nea Anchialos",
+          "icaoCode": "LGBL",
+          "recordType": "AERODROME",
+          "dataStatus": "EXTRACTED_FROM_AIP_08_26_BASELINE_NOT_DIFF_CHECKED_AGAINST_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_0826_wef_03sep2026/cd/ais/eaip/pdf/AD%202/AD2-LGBL/LG_AD_2_LGBL_en.pdf",
+          "publisher": "HASP AIS Greece",
+          "document": "AIP AD 2 LGBL",
+          "pageDates": ["2026-03-19", "2019-06-20"],
+          "baselineAip": "AIRAC AMDT 08/26 effective 2026-09-03",
+          "latestAmendment": "AIRAC AMDT 10/26 effective 2026-11-26",
+          "currentPageDiffChecked": false
+        }
+      ]
+    },
+    {
+      "id": "LGHI",
+      "icaoCode": "LGHI",
+      "name": "Chios / Omiros",
+      "nameLocal": "Χίος / Όμηρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 38.343333333333334,
+        "longitude": 26.140555555555554,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "382036N",
+          "longitude": "0260826E"
+        },
+        "sourceRecordId": "LGHI"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 14.5,
+      "runways": [
+        {
+          "designator": "01/19",
+          "lengthM": 1511,
+          "widthM": 30,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [
+            {
+              "end": "01",
+              "coordinate": {
+                "latitude": 38.3378,
+                "longitude": 26.139369444444444,
+                "raw": {
+                  "latitude": "382016.08N",
+                  "longitude": "0260821.73E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 8.4
+            },
+            {
+              "end": "19",
+              "coordinate": {
+                "latitude": 38.34936388888889,
+                "longitude": 26.14184722222222,
+                "raw": {
+                  "latitude": "382057.71N",
+                  "longitude": "0260830.65E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 9.22
+            }
+          ],
+          "declaredDistances": [
+            {
+              "end": "01",
+              "TORA": 1511,
+              "TODA": 1511,
+              "ASDA": 1511,
+              "LDA": 1371
+            },
+            {
+              "end": "19",
+              "TORA": 1511,
+              "TODA": 1511,
+              "ASDA": 1511,
+              "LDA": 1442
+            }
+          ],
+          "notes": "Displaced thresholds: RWY 01 140.20 m; RWY 19 69.15 m",
+          "sourceRecordIds": ["LGHI"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "APP",
+          "callsign": "CHIOS APPROACH",
+          "frequencyMHz": 124.0,
+          "frequencyKHz": null,
+          "hours": "HO",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGHI"
+        },
+        {
+          "service": "TWR",
+          "callsign": "CHIOS TOWER",
+          "frequencyMHz": 122.7,
+          "frequencyKHz": null,
+          "hours": "HO",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGHI"
+        },
+        {
+          "service": "EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 121.5,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGHI"
+        },
+        {
+          "service": "MIL_EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 243.0,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGHI"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "CTR 10 NM radius SFC–5000 FT ALT; ATZ 5 NM radius SFC–2000 FT ALT; Class D",
+          "sourceRecordId": "LGHI"
+        },
+        {
+          "text": "Part of RWY 01 between 1150 m and 1300 m not visible from Tower",
+          "sourceRecordId": "LGHI"
+        }
+      ],
+      "access": {
+        "traffic": "IFR/VFR",
+        "privateFlights": null,
+        "privateUse": null,
+        "permission": null,
+        "availability": null,
+        "dayVmcOnly": null
+      },
+      "contact": {
+        "operator": null,
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "LGHI",
+          "kind": "AIP",
+          "name": "Chios / Omiros",
+          "icaoCode": "LGHI",
+          "recordType": "AERODROME",
+          "dataStatus": "EXTRACTED_FROM_AIP_08_26_BASELINE_NOT_DIFF_CHECKED_AGAINST_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_0826_wef_03sep2026/cd/ais/eaip/pdf/AD%202/AD2-LGHI/LG_AD_2_LGHI_en.pdf",
+          "publisher": "HASP AIS Greece",
+          "document": "AIP AD 2 LGHI",
+          "pageDates": ["2025-07-10", "2025-11-27"],
+          "baselineAip": "AIRAC AMDT 08/26 effective 2026-09-03",
+          "latestAmendment": "AIRAC AMDT 10/26 effective 2026-11-26",
+          "currentPageDiffChecked": false
+        }
+      ]
+    },
+    {
+      "id": "LGLR",
+      "icaoCode": "LGLR",
+      "name": "Larissa Military Aerodrome",
+      "nameLocal": "Λάρισα",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.15",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 39.650277777777774,
+        "longitude": 22.46527777777778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "393901N",
+          "longitude": "0222755E"
+        },
+        "sourceRecordId": "LGLR"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 243,
+      "runways": [
+        {
+          "designator": "08R/26L",
+          "lengthM": 3600,
+          "widthM": 30,
+          "surface": "Asphalt; first and last 150 m concrete",
+          "surfaceAlternatives": [],
+          "thresholds": [
+            {
+              "end": "08R",
+              "coordinate": {
+                "latitude": 39.64606944444444,
+                "longitude": 22.44857777777778,
+                "raw": {
+                  "latitude": "393845.85N",
+                  "longitude": "0222654.88E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 242.9
+            },
+            {
+              "end": "26L",
+              "coordinate": {
+                "latitude": 39.65111666666667,
+                "longitude": 22.482438888888886,
+                "raw": {
+                  "latitude": "393904.02N",
+                  "longitude": "0222856.78E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 228.2
+            }
+          ],
+          "declaredDistances": [
+            {
+              "end": "08R",
+              "TORA": 3600,
+              "TODA": 3600,
+              "ASDA": 3600,
+              "LDA": 3332
+            },
+            {
+              "end": "26L",
+              "TORA": 3600,
+              "TODA": 3600,
+              "ASDA": 3600,
+              "LDA": 3220
+            }
+          ],
+          "notes": null,
+          "sourceRecordIds": ["LGLR"]
+        },
+        {
+          "designator": "08C/26C",
+          "lengthM": 3639,
+          "widthM": 45,
+          "surface": "Asphalt with partial concrete",
+          "surfaceAlternatives": [],
+          "thresholds": [
+            {
+              "end": "08C",
+              "coordinate": {
+                "latitude": 39.64749166666667,
+                "longitude": 22.44646388888889,
+                "raw": {
+                  "latitude": "393850.97N",
+                  "longitude": "0222647.27E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 240.6
+            },
+            {
+              "end": "26C",
+              "coordinate": {
+                "latitude": 39.653166666666664,
+                "longitude": 22.484466666666666,
+                "raw": {
+                  "latitude": "393911.40N",
+                  "longitude": "0222904.08E"
+                },
+                "datum": "WGS84"
+              },
+              "elevationFtAmsl": 224.9
+            }
+          ],
+          "declaredDistances": [
+            {
+              "end": "08C",
+              "TORA": 3639,
+              "TODA": 3639,
+              "ASDA": 3639,
+              "LDA": 3489
+            },
+            {
+              "end": "26C",
+              "TORA": 3639,
+              "TODA": 3639,
+              "ASDA": 3639,
+              "LDA": 3489
+            }
+          ],
+          "notes": null,
+          "sourceRecordIds": ["LGLR"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "APP",
+          "callsign": "LARISSA APPROACH",
+          "frequencyMHz": 120.55,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "service": "TWR",
+          "callsign": "LARISSA TOWER",
+          "frequencyMHz": 120.55,
+          "frequencyKHz": null,
+          "hours": "HJ",
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "service": "EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 121.5,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "service": "MIL_EMERGENCY",
+          "callsign": null,
+          "frequencyMHz": 243.0,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": null,
+          "sourceRecordId": "LGLR"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "PPR for civil aircraft; HASP services not provided",
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "text": "AIP states military use only for handling/fuel",
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "text": "MIL CTR 10 NM radius SFC–5000 FT ALT; MIL ATZ 7 NM radius SFC–2000 FT ALT; Class D",
+          "sourceRecordId": "LGLR"
+        },
+        {
+          "text": "Bird concentration caution",
+          "sourceRecordId": "LGLR"
+        }
+      ],
+      "access": {
+        "traffic": "IFR/VFR",
+        "privateFlights": "PPR_REQUIRED",
+        "privateUse": null,
+        "permission": null,
+        "availability": null,
+        "dayVmcOnly": null
+      },
+      "contact": {
+        "operator": null,
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "LGLR",
+          "kind": "AIP",
+          "name": "Larissa Military Aerodrome",
+          "icaoCode": "LGLR",
+          "recordType": "MILITARY_AERODROME",
+          "dataStatus": "EXTRACTED_FROM_AIP_08_26_BASELINE_NOT_DIFF_CHECKED_AGAINST_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_0826_wef_03sep2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_15_LGLR_en.pdf",
+          "publisher": "HASP AIS Greece",
+          "document": "AIP AD 1.6.15 LARISSA",
+          "pageDates": ["2026-01-22", "2026-05-14"],
+          "baselineAip": "AIRAC AMDT 08/26 effective 2026-09-03",
+          "latestAmendment": "AIRAC AMDT 10/26 effective 2026-11-26",
+          "currentPageDiffChecked": false
+        }
+      ]
+    },
+    {
+      "id": "TERPSITHEA",
+      "icaoCode": null,
+      "name": "Larissa / Terpsithea",
+      "nameLocal": "Τερψιθέα Λάρισας",
+      "recordType": "PRIVATE_AIRFIELD",
+      "aipSection": "AD 1.6.16",
+      "aipIndexStatus": null,
+      "municipality": "Λάρισα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.6550689053318,
+        "longitude": 22.340685504025075,
+        "datum": "NOT_WGS84",
+        "raw": {
+          "latitude": "393942N",
+          "longitude": "0222030E"
+        },
+        "sourceRecordId": "TERPSITHEA"
+      },
+      "alternateCoordinates": [
+        {
+          "latitude": 39.655228324071864,
+          "longitude": 22.34059961725594,
+          "datum": null,
+          "raw": {
+            "latitude": "393970N",
+            "longitude": "222050E"
+          },
+          "sourceRecordId": "TERP"
+        }
+      ],
+      "elevationM": null,
+      "elevationFtAmsl": 250,
+      "runways": [
+        {
+          "designator": "17/35",
+          "lengthM": 800,
+          "widthM": 30,
+          "surface": "Earth",
+          "surfaceAlternatives": [
+            {
+              "surface": "Soil",
+              "sourceRecordId": "TERP"
+            }
+          ],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["TERPSITHEA", "TERP"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "TERP"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Private airfield; PPR by owner",
+          "sourceRecordId": "TERPSITHEA"
+        },
+        {
+          "text": "Prior coordination with LGLR ATS required",
+          "sourceRecordId": "TERPSITHEA"
+        },
+        {
+          "text": "ATS services not provided",
+          "sourceRecordId": "TERPSITHEA"
+        },
+        {
+          "text": "AIP explicitly says coordinates are NOT WGS 84; do not map as WGS84",
+          "sourceRecordId": "TERPSITHEA"
+        },
+        {
+          "text": "Within LGLR MTMA; coordinate string as published is malformed",
+          "sourceRecordId": "TERP"
+        }
+      ],
+      "access": {
+        "traffic": "VFR",
+        "privateFlights": "PPR_REQUIRED",
+        "privateUse": null,
+        "permission": null,
+        "availability": null,
+        "dayVmcOnly": null
+      },
+      "contact": {
+        "operator": "Αερολέσχη Λάρισας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "TERPSITHEA",
+          "kind": "AIP",
+          "name": "Larissa / Terpsithea",
+          "icaoCode": null,
+          "recordType": "PRIVATE_AIRFIELD",
+          "dataStatus": "LEGACY_AIP_COORDINATE_DATUM_WARNING_OPERATOR_VERIFICATION_REQUIRED",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_0826_wef_03sep2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_16_LARISSA-TERPSITHEA_en.pdf",
+          "publisher": "HASP AIS Greece",
+          "document": "AIP AD 1.6.16 LARISSA/TERPSITHEA",
+          "pageDates": ["2012-06-28", "2020-11-05"],
+          "baselineAip": "AIRAC AMDT 08/26 effective 2026-09-03",
+          "latestAmendment": "AIRAC AMDT 10/26 effective 2026-11-26",
+          "currentPageDiffChecked": false
+        },
+        {
+          "id": "TERP",
+          "kind": "ELAO",
+          "name": "Τερψιθέα",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "COORDINATE_REVIEW",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "AD3.81",
+      "icaoCode": null,
+      "name": "Mykonos / Myconian Elia",
+      "nameLocal": null,
+      "recordType": "HELIPORT",
+      "aipSection": "AD 3.81",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 37.42409444444445,
+        "longitude": 25.395725,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "372526.74N",
+          "longitude": "0252344.61E"
+        },
+        "sourceRecordId": "AD3.81"
+      },
+      "alternateCoordinates": [],
+      "elevationM": 132.2,
+      "elevationFtAmsl": 433.72,
+      "runways": [],
+      "frequencies": [],
+      "operationalNotes": [
+        {
+          "text": "PPR by owner; supervised by CAA.",
+          "sourceRecordId": "AD3.81"
+        },
+        {
+          "text": "Private use: owner and persons authorized by owner only.",
+          "sourceRecordId": "AD3.81"
+        },
+        {
+          "text": "Coordinate with MIKONOS TWR before every arrival or departure.",
+          "sourceRecordId": "AD3.81"
+        },
+        {
+          "text": "Daytime and VMC only.",
+          "sourceRecordId": "AD3.81"
+        },
+        {
+          "text": "All flights follow AIP Greece ENR provisions and ENR 1.2 VFR rules.",
+          "sourceRecordId": "AD3.81"
+        }
+      ],
+      "access": {
+        "traffic": "VFR",
+        "privateFlights": null,
+        "privateUse": true,
+        "permission": "PPR by owner",
+        "availability": "HX; daily hours O/R",
+        "dayVmcOnly": true
+      },
+      "contact": {
+        "operator": "ATLANTIDA S.A.",
+        "address": "GR 84600 ELIA MYKONOS",
+        "telephone": ["+30 6944575417", "+30 2289072000"],
+        "email": "accounting7@myconiancollection.gr"
+      },
+      "heliportData": {
+        "type": "SURFACE_LEVEL",
+        "TLOF": {
+          "diameterM": 10.79,
+          "surface": "Concrete"
+        },
+        "FATO": {
+          "diameterM": 19.5,
+          "surface": "Concrete",
+          "outboundGeographicBearingsDeg": [170, 245]
+        },
+        "safetyAreaWidthM": 3.25,
+        "maximumHelicopterLengthM": 13,
+        "fireCategory": "H2",
+        "windDirectionIndicator": "East of FATO",
+        "approachAndFATOLighting": "NIL",
+        "declaredDistances": "NIL"
+      },
+      "sources": [
+        {
+          "id": "AD3.81",
+          "kind": "AIP",
+          "name": "Mykonos / Myconian Elia",
+          "icaoCode": null,
+          "recordType": "HELIPORT",
+          "dataStatus": "VERIFIED_FROM_AIP_AIRAC_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eamdt/LG_Amdt_A_2026_10_en.pdf#page=82",
+          "publisher": "Hellenic Aviation Service Provider (HASP), AIS Greece",
+          "document": "AIP Greece AD 3.81",
+          "publicationDate": "2026-10-15",
+          "effectiveDate": "2026-11-26",
+          "airac": "AIRAC AMDT 10/26",
+          "pageDates": ["2026-11-26"],
+          "verifiedFromOfficialAip": true
+        }
+      ]
+    },
+    {
+      "id": "AD3.82",
+      "icaoCode": null,
+      "name": "Attiki / Keratea Helidream",
+      "nameLocal": null,
+      "recordType": "HELIPORT",
+      "aipSection": "AD 3.82",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "country": null,
+      "coordinates": {
+        "latitude": 37.806111111111115,
+        "longitude": 24.009444444444444,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "374822N",
+          "longitude": "0240034E"
+        },
+        "sourceRecordId": "AD3.82"
+      },
+      "alternateCoordinates": [],
+      "elevationM": 139,
+      "elevationFtAmsl": 456.04,
+      "runways": [],
+      "frequencies": [
+        {
+          "service": "ATH TMA INFO",
+          "callsign": "ATH TMA INFO",
+          "frequencyMHz": 124.025,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": "ATHINAI TMA FIS coordination; also published frequency 131.75 MHz; telephone +30 2109972283.",
+          "sourceNote": null,
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "service": "ATH TMA INFO",
+          "callsign": "ATH TMA INFO",
+          "frequencyMHz": 131.75,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": "ATHINAI TMA FIS coordination; also published frequency 124.025 MHz; telephone +30 2109972283.",
+          "sourceNote": null,
+          "sourceRecordId": "AD3.82"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "PPR by owner; supervised by CAA.",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "Private use: owner and persons authorized by owner only.",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "Coordinate with ATHINAI TMA FIS / ATH TMA INFO before every arrival or departure (telephone +30 2109972283 or 124.025 / 131.75 MHz).",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "Daytime and VMC only.",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "Follow ATHINAI TMA VFR routes and altitudes. Use eastern route AVLAKI–MAKROS without affecting LGR63.",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "After take-off and until full ATS radio communication is restored, do not climb above 800 ft; then maintain the cleared altitude of the approved route.",
+          "sourceRecordId": "AD3.82"
+        },
+        {
+          "text": "ATH TMA INFO may temporarily suspend operations for operational reasons.",
+          "sourceRecordId": "AD3.82"
+        }
+      ],
+      "access": {
+        "traffic": "VFR",
+        "privateFlights": null,
+        "privateUse": true,
+        "permission": "PPR by owner",
+        "availability": "HX; daily hours O/R",
+        "dayVmcOnly": true
+      },
+      "contact": {
+        "operator": "HELIDREAM I.K.E. (O.T.1028)",
+        "address": "Veniza - Zapani of V.E.PE – VIO.PA KERATEA, GR 19001 – Keratea Attica",
+        "telephone": ["+30 6937105040", "+30 6944444446"],
+        "email": "helidream.gr@gmail.com"
+      },
+      "heliportData": {
+        "type": "SURFACE_LEVEL",
+        "TLOF": {
+          "diameterM": 10.79,
+          "surface": "Concrete"
+        },
+        "FATO": {
+          "diameterM": 19.5,
+          "surface": "Concrete",
+          "outboundGeographicBearingsDeg": [20, 145]
+        },
+        "safetyAreaWidthM": 3.25,
+        "maximumHelicopterLengthM": 13,
+        "fireCategory": "H1",
+        "windDirectionIndicator": "West of FATO",
+        "approachAndFATOLighting": "NIL",
+        "declaredDistances": "NIL"
+      },
+      "sources": [
+        {
+          "id": "AD3.82",
+          "kind": "AIP",
+          "name": "Attiki / Keratea Helidream",
+          "icaoCode": null,
+          "recordType": "HELIPORT",
+          "dataStatus": "VERIFIED_FROM_AIP_AIRAC_10_26",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eamdt/LG_Amdt_A_2026_10_en.pdf#page=85",
+          "publisher": "Hellenic Aviation Service Provider (HASP), AIS Greece",
+          "document": "AIP Greece AD 3.82",
+          "publicationDate": "2026-10-15",
+          "effectiveDate": "2026-11-26",
+          "airac": "AIRAC AMDT 10/26",
+          "pageDates": ["2026-11-26"],
+          "verifiedFromOfficialAip": true
+        }
+      ]
+    },
+    {
+      "id": "AGRI",
+      "icaoCode": "ZZZZ",
+      "name": "Αγρίνιο",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.2",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Αγρίνιο",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.61437034258296,
+        "longitude": 21.392309215420653,
+        "datum": null,
+        "raw": {
+          "latitude": "383683N",
+          "longitude": "212300E"
+        },
+        "sourceRecordId": "AGRI"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 154,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 1200,
+          "widthM": 50,
+          "surface": "Asphalt/concrete",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["AGRI"]
+        }
+      ],
+      "frequencies": [],
+      "operationalNotes": [],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Αγρινίου",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "AGRI",
+          "kind": "ELAO",
+          "name": "Αγρίνιο",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "Open in ELAO directory",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ARAX",
+      "icaoCode": "ZZZZ",
+      "name": "Άραχθος – Σμηναγός (Ι) Αναστ. Μπαλατσούκας",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.41",
+      "aipIndexStatus": "CLOSED",
+      "municipality": "Άρτα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.08722222222222,
+        "longitude": 20.97138888888889,
+        "datum": null,
+        "raw": {
+          "latitude": "390514N",
+          "longitude": "205817E"
+        },
+        "sourceRecordId": "ARAX"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 3,
+      "runways": [
+        {
+          "designator": "17/35",
+          "lengthM": 440,
+          "widthM": 25,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["ARAX"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "Arachthos Radio",
+          "sourceRecordId": "ARAX"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "ELAO lists the field; the AIP AD 1.6 index lists Arachthos as CLOSED. Verify current status with AIS/operator before use.",
+          "sourceRecordId": "ARAX"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Δυτικής Ελλάδας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "ARAX",
+          "kind": "ELAO",
+          "name": "Άραχθος – Σμηναγός (Ι) Αναστ. Μπαλατσούκας",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "AIP_LISTED_CLOSED_CONFLICT",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "EPIT",
+      "icaoCode": "ZZZZ",
+      "name": "Επιτάλιο",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.7",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Ηλεία",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 37.61361111111111,
+        "longitude": 21.496111111111112,
+        "datum": null,
+        "raw": {
+          "latitude": "373649N",
+          "longitude": "0212946E"
+        },
+        "sourceRecordId": "EPIT"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 3,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 900,
+          "widthM": 26,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["EPIT"]
+        }
+      ],
+      "frequencies": [],
+      "operationalNotes": [],
+      "access": null,
+      "contact": {
+        "operator": "Περιφέρεια Δυτικής Ελλάδας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "EPIT",
+          "kind": "ELAO",
+          "name": "Επιτάλιο",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ARNI",
+      "icaoCode": "ZZZZ",
+      "name": "Άρνισσα (Παναγίτσα)",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.6",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Έδεσσα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.84101514670729,
+        "longitude": 21.825970298464753,
+        "datum": null,
+        "raw": {
+          "latitude": "405117N",
+          "longitude": "214967E"
+        },
+        "sourceRecordId": "ARNI"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 2120,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 750,
+          "widthM": 20,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["ARNI"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 123.4,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "ARNI"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Glider/hang-glider activity; circuit south of field",
+          "sourceRecordId": "ARNI"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Έδεσσας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "ARNI",
+          "kind": "ELAO",
+          "name": "Άρνισσα (Παναγίτσα)",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ZALO",
+      "icaoCode": "ZZZZ",
+      "name": "Αεροδρόμιο Ζαλόγγου",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.42",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Πρέβεζα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.12444444444444,
+        "longitude": 20.69611111111111,
+        "datum": null,
+        "raw": {
+          "latitude": "390728N",
+          "longitude": "204146E"
+        },
+        "sourceRecordId": "ZALO"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 285,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 317,
+          "widthM": 20,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["ZALO"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "ZALO"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGPZ TMA",
+          "sourceRecordId": "ZALO"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Πρέβεζας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "ZALO",
+          "kind": "ELAO",
+          "name": "Αεροδρόμιο Ζαλόγγου",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "MARG",
+      "icaoCode": "ZZZZ",
+      "name": "Μαργαρίτι",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.37",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Ηγουμενίτσα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.37277777777778,
+        "longitude": 20.41361111111111,
+        "datum": null,
+        "raw": {
+          "latitude": "392222N",
+          "longitude": "202449E"
+        },
+        "sourceRecordId": "MARG"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 360,
+      "runways": [
+        {
+          "designator": "16/34",
+          "lengthM": 270,
+          "widthM": 18,
+          "surface": "Grass",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["MARG"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "MARG"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGKR TMA, near LGPZ TMA",
+          "sourceRecordId": "MARG"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Ιδιοκτησία Γιαννέλου Αθανασίου",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "MARG",
+          "kind": "ELAO",
+          "name": "Μαργαρίτι",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "KOLX",
+      "icaoCode": "ZZZZ",
+      "name": "Κολχικό",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.34",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Θεσσαλονίκη",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.733333333333334,
+        "longitude": 23.116666666666667,
+        "datum": null,
+        "raw": {
+          "latitude": "404400N",
+          "longitude": "230700E"
+        },
+        "sourceRecordId": "KOLX"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 377,
+      "runways": [
+        {
+          "designator": "03/21",
+          "lengthM": 990,
+          "widthM": 60,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["KOLX"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "KOLX"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGTS TMA",
+          "sourceRecordId": "KOLX"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Θεσσαλονίκης",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "KOLX",
+          "kind": "ELAO",
+          "name": "Κολχικό",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "DIME",
+      "icaoCode": "ZZZZ",
+      "name": "Κωπαΐδα – Δήμητρα",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.22",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Θήβα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.45648496882427,
+        "longitude": 23.13485395163616,
+        "datum": null,
+        "raw": {
+          "latitude": "382763N",
+          "longitude": "230830E"
+        },
+        "sourceRecordId": "DIME"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 302,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 530,
+          "widthM": 25,
+          "surface": "Grass",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["DIME"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "DIME"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGTG MTMA",
+          "sourceRecordId": "DIME"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "ΔΗΜΗΤΡΑ Α.Ε.",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "DIME",
+          "kind": "ELAO",
+          "name": "Κωπαΐδα – Δήμητρα",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "IKAR",
+      "icaoCode": "ZZZZ",
+      "name": "Κωπαΐδα – Μοσχώνης (Ίκαρος)",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.23",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Θήβα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.4315963723758,
+        "longitude": 23.135434139480235,
+        "datum": null,
+        "raw": {
+          "latitude": "382588N",
+          "longitude": "230812E"
+        },
+        "sourceRecordId": "IKAR"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 320,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 840,
+          "widthM": 23,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["IKAR"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "IKAR"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Marked out of operation in ELAO listing",
+          "sourceRecordId": "IKAR"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Μοσχώνης Απόστολος",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "IKAR",
+          "kind": "ELAO",
+          "name": "Κωπαΐδα – Μοσχώνης (Ίκαρος)",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "OUT_OF_OPERATION",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "PERN",
+      "icaoCode": "ZZZZ",
+      "name": "Περνέρη (91ο χλμ)",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.31",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Θήβα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.37555555555556,
+        "longitude": 23.2575,
+        "datum": null,
+        "raw": {
+          "latitude": "382232N",
+          "longitude": "231527E"
+        },
+        "sourceRecordId": "PERN"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 354,
+      "runways": [
+        {
+          "designator": "12/30",
+          "lengthM": 350,
+          "widthM": 20,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["PERN"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "PERN"
+        }
+      ],
+      "operationalNotes": [],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Θήβας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "PERN",
+          "kind": "ELAO",
+          "name": "Περνέρη (91ο χλμ)",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "LGKM",
+      "icaoCode": "LGKM",
+      "name": "Αμυγδαλεών – Λυδία (LGKM)",
+      "nameLocal": null,
+      "recordType": "AERODROME",
+      "aipSection": "AD 1.6.12",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Καβάλα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.97277777777778,
+        "longitude": 24.341666666666665,
+        "datum": null,
+        "raw": {
+          "latitude": "405822N",
+          "longitude": "0242030E"
+        },
+        "sourceRecordId": "LGKM"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 199,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 1330,
+          "widthM": null,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["LGKM"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 135.505,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "LGKM"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGKV TMA",
+          "sourceRecordId": "LGKM"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Egnatia Aviation Ltd",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "LGKM",
+          "kind": "ELAO",
+          "name": "Αμυγδαλεών – Λυδία (LGKM)",
+          "icaoCode": "LGKM",
+          "recordType": "AERODROME",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "MYRI",
+      "icaoCode": "ZZZZ",
+      "name": "Μυρίνη",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.35",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Καρδίτσα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.4075,
+        "longitude": 21.994722222222222,
+        "datum": null,
+        "raw": {
+          "latitude": "392427N",
+          "longitude": "215941E"
+        },
+        "sourceRecordId": "MYRI"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 315,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 680,
+          "widthM": 20,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["MYRI"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "LGLR Tower 120.550 MHz must be contacted first (per ELAO note)",
+          "sourceRecordId": "MYRI"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGLR MTMA; contact LGLR Tower first",
+          "sourceRecordId": "MYRI"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Δήμος Καρδίτσας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "MYRI",
+          "kind": "ELAO",
+          "name": "Μυρίνη",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "NEKA",
+      "icaoCode": "ZZZZ",
+      "name": "Νέα Καβάλα – Πολύκαστρο",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.13",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Κιλκίς",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.986666666666665,
+        "longitude": 22.627222222222223,
+        "datum": null,
+        "raw": {
+          "latitude": "405912N",
+          "longitude": "223738E"
+        },
+        "sourceRecordId": "NEKA"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 80,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 860,
+          "widthM": 50,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["NEKA"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "NEKA"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Marked out of operation in ELAO listing",
+          "sourceRecordId": "NEKA"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Κιλκίς",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "NEKA",
+          "kind": "ELAO",
+          "name": "Νέα Καβάλα – Πολύκαστρο",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "OUT_OF_OPERATION",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "FLAM",
+      "icaoCode": "ZZZZ",
+      "name": "Φλάμπουρο",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.32",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Λάρισα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 39.96555555555556,
+        "longitude": 22.262777777777778,
+        "datum": null,
+        "raw": {
+          "latitude": "395756N",
+          "longitude": "221546E"
+        },
+        "sourceRecordId": "FLAM"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 1750,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 300,
+          "widthM": 18,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["FLAM"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "FLAM"
+        }
+      ],
+      "operationalNotes": [],
+      "access": null,
+      "contact": {
+        "operator": "Ντέρκος Θεόκλης",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "FLAM",
+          "kind": "ELAO",
+          "name": "Φλάμπουρο",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "MESS",
+      "icaoCode": "ZZZZ",
+      "name": "Μεσολόγγι",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.19",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Μεσολόγγι",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.35677685583091,
+        "longitude": 21.48007253736279,
+        "datum": null,
+        "raw": {
+          "latitude": "382167N",
+          "longitude": "212878E"
+        },
+        "sourceRecordId": "MESS"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 5,
+      "runways": [
+        {
+          "designator": "07/25",
+          "lengthM": 770,
+          "widthM": 40,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["MESS"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "MESS"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGAD MTMA",
+          "sourceRecordId": "MESS"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Μεσολογγίου",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "MESS",
+          "kind": "ELAO",
+          "name": "Μεσολόγγι",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "DOUN",
+      "icaoCode": "ZZZZ",
+      "name": "Ντούνης",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.36",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Μέγαρα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 38.024145305853736,
+        "longitude": 23.30358909890419,
+        "datum": null,
+        "raw": {
+          "latitude": "380127.00N",
+          "longitude": "231813.00E"
+        },
+        "sourceRecordId": "DOUN"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 475,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 170,
+          "widthM": null,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["DOUN"]
+        }
+      ],
+      "frequencies": [],
+      "operationalNotes": [
+        {
+          "text": "PPR required",
+          "sourceRecordId": "DOUN"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Ιδιωτικό πεδίο",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "DOUN",
+          "kind": "ELAO",
+          "name": "Ντούνης",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "XANT",
+      "icaoCode": "ZZZZ",
+      "name": "Νέος Ζυγός",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.27",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Ξάνθη",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 41.1175,
+        "longitude": 24.925,
+        "datum": null,
+        "raw": {
+          "latitude": "410703N",
+          "longitude": "245530E"
+        },
+        "sourceRecordId": "XANT"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 150,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 679,
+          "widthM": 30,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["XANT"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "XANT"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGKV TMA",
+          "sourceRecordId": "XANT"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Ξάνθης",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "XANT",
+          "kind": "ELAO",
+          "name": "Νέος Ζυγός",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "PIER",
+      "icaoCode": "ZZZZ",
+      "name": "Πεδίο Αερολέσχης Πιερίας",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.40",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Πιερία",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.21944444444445,
+        "longitude": 22.459444444444443,
+        "datum": null,
+        "raw": {
+          "latitude": "401310N",
+          "longitude": "222734E"
+        },
+        "sourceRecordId": "PIER"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 190,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 250,
+          "widthM": 16,
+          "surface": "Grass",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["PIER"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "PIER"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Operating Sundays/holidays after telephone contact (ELAO listing)",
+          "sourceRecordId": "PIER"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Πιερίας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "PIER",
+          "kind": "ELAO",
+          "name": "Πεδίο Αερολέσχης Πιερίας",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "PTOLE",
+      "icaoCode": "ZZZZ",
+      "name": "Πτολεμαΐδα / Ολυμπιάδα",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.30",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Πτολεμαΐδα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.58721380192852,
+        "longitude": 21.60027777777778,
+        "datum": null,
+        "raw": {
+          "latitude": "4403515N",
+          "longitude": "213601E"
+        },
+        "sourceRecordId": "PTOLE"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 2329,
+      "runways": [
+        {
+          "designator": "01/19",
+          "lengthM": 200,
+          "widthM": 18,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["PTOLE"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "PTOLE"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Coordinate string as published is malformed",
+          "sourceRecordId": "PTOLE"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Matkaris Aerosports",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "PTOLE",
+          "kind": "ELAO",
+          "name": "Πτολεμαΐδα / Ολυμπιάδα",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "COORDINATE_REVIEW",
+          "dataQuality": {
+            "coordinateReviewRequired": true,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "HORT",
+      "icaoCode": "ZZZZ",
+      "name": "Χορτερό",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.33",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Σέρρες",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 41.2275,
+        "longitude": 23.36388888888889,
+        "datum": null,
+        "raw": {
+          "latitude": "411339N",
+          "longitude": "232150E"
+        },
+        "sourceRecordId": "HORT"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 187,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 650,
+          "widthM": 20,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["HORT"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "HORT"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "ELAO notes flight plan mandatory even for local flights",
+          "sourceRecordId": "HORT"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Δήμος Σιντικής",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "HORT",
+          "kind": "ELAO",
+          "name": "Χορτερό",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "EMPA",
+      "icaoCode": "ZZZZ",
+      "name": "Εμ. Παππάς",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.39",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Σέρρες",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 41.08305555555556,
+        "longitude": 23.58972222222222,
+        "datum": null,
+        "raw": {
+          "latitude": "410459N",
+          "longitude": "233523E"
+        },
+        "sourceRecordId": "EMPA"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 122,
+      "runways": [
+        {
+          "designator": "10/28",
+          "lengthM": 440,
+          "widthM": 20,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["EMPA"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 119.7,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "EMPA"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "ELAO notes flight plan mandatory even for local flights",
+          "sourceRecordId": "EMPA"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Σερρών",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "EMPA",
+          "kind": "ELAO",
+          "name": "Εμ. Παππάς",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "FLOR",
+      "icaoCode": "ZZZZ",
+      "name": "Φλώρινα",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.8",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Φλώρινα",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.80916666666666,
+        "longitude": 21.435555555555556,
+        "datum": null,
+        "raw": {
+          "latitude": "404833N",
+          "longitude": "212608E"
+        },
+        "sourceRecordId": "FLOR"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 2100,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 1000,
+          "widthM": 30,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["FLOR"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "FLOR"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "High terrain; displaced RWY 05 threshold and power pylon hazard noted by ELAO",
+          "sourceRecordId": "FLOR"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Αερολέσχη Φλώρινας",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "FLOR",
+          "kind": "ELAO",
+          "name": "Φλώρινα",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "KALL",
+      "icaoCode": "ZZZZ",
+      "name": "Νέα Καλλικράτεια (PREL)",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.4",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Χαλκιδική",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.3675,
+        "longitude": 23.051944444444445,
+        "datum": null,
+        "raw": {
+          "latitude": "402203N",
+          "longitude": "230307E"
+        },
+        "sourceRecordId": "KALL"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 180,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 380,
+          "widthM": 25,
+          "surface": "Asphalt",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["KALL"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "KALL"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGTS TMA; ELAO states max 500 ft AMSL locally",
+          "sourceRecordId": "KALL"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Σκυλίτσης Παναγιώτης",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "KALL",
+          "kind": "ELAO",
+          "name": "Νέα Καλλικράτεια (PREL)",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "SYLL",
+      "icaoCode": "ZZZZ",
+      "name": "Νέα Σύλλατα",
+      "nameLocal": null,
+      "recordType": "ULM_AIRFIELD",
+      "aipSection": "AD 1.6.38",
+      "aipIndexStatus": "SEE_DETAIL_PAGE",
+      "municipality": "Χαλκιδική",
+      "country": "GR",
+      "coordinates": {
+        "latitude": 40.33083333333334,
+        "longitude": 23.15083333333333,
+        "datum": null,
+        "raw": {
+          "latitude": "401951N",
+          "longitude": "230903E"
+        },
+        "sourceRecordId": "SYLL"
+      },
+      "alternateCoordinates": [],
+      "elevationM": null,
+      "elevationFtAmsl": 370,
+      "runways": [
+        {
+          "designator": "15/33",
+          "lengthM": 132,
+          "widthM": 18,
+          "surface": "Soil",
+          "surfaceAlternatives": [],
+          "thresholds": [],
+          "declaredDistances": [],
+          "notes": null,
+          "sourceRecordIds": ["SYLL"]
+        }
+      ],
+      "frequencies": [
+        {
+          "service": "FIELD/LOCAL (as published)",
+          "callsign": null,
+          "frequencyMHz": 129.975,
+          "frequencyKHz": null,
+          "hours": null,
+          "remarks": null,
+          "sourceNote": "",
+          "sourceRecordId": "SYLL"
+        }
+      ],
+      "operationalNotes": [
+        {
+          "text": "Within LGTS TMA; ELAO states max 1,000 ft AMSL locally",
+          "sourceRecordId": "SYLL"
+        }
+      ],
+      "access": null,
+      "contact": {
+        "operator": "Ευφραιμίδης Απόστολος",
+        "address": null,
+        "telephone": [],
+        "email": null
+      },
+      "heliportData": null,
+      "sources": [
+        {
+          "id": "SYLL",
+          "kind": "ELAO",
+          "name": "Νέα Σύλλατα",
+          "icaoCode": "ZZZZ",
+          "recordType": "ULM_AIRFIELD",
+          "dataStatus": "ELAO_2023_SEED_NOT_CURRENTLY_VERIFIED",
+          "statusFlag": "NOT_VERIFIED",
+          "dataQuality": {
+            "coordinateReviewRequired": false,
+            "operationalStatusVerified": false,
+            "frequencyVerifiedAgainstCurrentAipOrOperator": false
+          },
+          "url": "https://microlights.elao.gr/zzzz.htm",
+          "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
+          "lastUpdateStated": "2023-08-08",
+          "retrieved": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

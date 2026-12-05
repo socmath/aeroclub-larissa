@@ -9,43 +9,51 @@
   }
   @case ('ok') {
     @let reports = airport();
-    <section class="report-panel" aria-label="Παρατήρηση METAR">
-      <h4>METAR{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
-      @if (metar(); as observed) {
-        <div class="report-panel">
-          <code class="report-code">{{ reports?.metar }}</code>
-          @defer (on immediate) {
-            <app-metar-observation [observation]="observed" [location]="reports ?? null" />
-          }
-        </div>
-      } @else {
-        <p class="status">METAR μη διαθέσιμο</p>
-      }
-    </section>
-
-    <section class="report-panel forecast-panel" aria-label="Πρόγνωση TAF">
-      <h4>TAF{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
-      @if (reports?.taf; as rawTaf) {
-        <div class="report-panel">
-          <code class="report-code">{{ rawTaf }}</code>
-          @if (taf(); as forecast) {
-            @if (forecast.cancelled) {
-              <p class="status">Η πρόγνωση έχει ακυρωθεί.</p>
-            } @else {
-              <app-taf-forecast
-                [forecast]="forecast"
-                [airportId]="airportId()"
-                [location]="reports ?? null"
-              />
+    @if (!availableOnly() || reports?.metar) {
+      <section class="report-panel" aria-label="Παρατήρηση METAR">
+        <h4>METAR{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
+        @if (metar(); as observed) {
+          <div class="report-panel">
+            <code class="report-code">{{ reports?.metar }}</code>
+            @defer (on immediate) {
+              <app-metar-observation [observation]="observed" [location]="reports ?? null" />
             }
-          } @else {
-            <p class="status">Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</p>
-          }
-        </div>
-      } @else {
-        <p class="status">TAF μη διαθέσιμο</p>
-      }
-    </section>
+          </div>
+        } @else {
+          <p class="status">METAR μη διαθέσιμο</p>
+        }
+      </section>
+    }
+
+    @if (!availableOnly() || reports?.taf) {
+      <section
+        class="report-panel"
+        [class.forecast-panel]="!availableOnly() || reports?.metar"
+        aria-label="Πρόγνωση TAF"
+      >
+        <h4>TAF{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
+        @if (reports?.taf; as rawTaf) {
+          <div class="report-panel">
+            <code class="report-code">{{ rawTaf }}</code>
+            @if (taf(); as forecast) {
+              @if (forecast.cancelled) {
+                <p class="status">Η πρόγνωση έχει ακυρωθεί.</p>
+              } @else {
+                <app-taf-forecast
+                  [forecast]="forecast"
+                  [airportId]="airportId()"
+                  [location]="reports ?? null"
+                />
+              }
+            } @else {
+              <p class="status">Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</p>
+            }
+          </div>
+        } @else {
+          <p class="status">TAF μη διαθέσιμο</p>
+        }
+      </section>
+    }
     <p class="source">
       ΕΜΥ
       @if (snapshot.publishedAt; as publishedAt) {

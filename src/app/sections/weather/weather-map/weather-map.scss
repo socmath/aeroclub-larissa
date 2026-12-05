@@ -141,6 +141,10 @@ app-weather-map {
       font: inherit;
       font-size: 0.875rem;
     }
+
+    select + label {
+      margin-top: 0.75rem;
+    }
   }
 
   .location-weather {
@@ -160,37 +164,22 @@ app-weather-map {
       color: #42566f;
       font-size: 0.875rem;
     }
+  }
 
-    .airport-list-status {
-      margin: 0 0 0.65rem;
-      color: #42566f;
-      font-size: 0.8125rem;
-    }
+  .location-reports {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #d5e0ec;
+  }
 
-    .nearby-station {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--app-primary-deep);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      text-align: start;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-      min-height: 2.75rem;
-      margin-top: 0.5rem;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
+  .station-status {
+    margin: 0;
+    color: #42566f;
+    font-size: 0.8125rem;
+  }
 
-      mat-icon {
-        flex-shrink: 0;
-        width: 1em;
-        height: 1em;
-        font-size: 1em;
-      }
-    }
+  app-field-forecast + .station-status {
+    margin-top: 0.85rem;
   }
 }
 

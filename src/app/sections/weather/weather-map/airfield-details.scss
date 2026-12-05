@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+
+  dt {
+    color: #42566f;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.coordinates-source {
+  display: block;
+  color: #42566f;
+  font-size: 0.75rem;
+}
+
+.runways,
+.frequencies {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.runways {
+  display: grid;
+  gap: 0.5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem;
+    border: 1px solid #d5e0ec;
+    border-radius: 0.5rem;
+    background: #f5f8fc;
+  }
+}
+
+.runway-compass {
+  position: relative;
+  display: grid;
+  flex: 0 0 3rem;
+  place-items: center;
+  height: 3rem;
+  border: 1px solid #bed3ea;
+  border-radius: 50%;
+  background: #fff;
+
+  span {
+    position: absolute;
+    top: 0.1rem;
+    color: #42566f;
+    font-size: 0.625rem;
+    font-weight: 700;
+  }
+
+  i {
+    width: 0.25rem;
+    height: 1.6rem;
+    border-radius: 0.0625rem;
+    background: #285d9f;
+  }
+}
+
+.runway-bearings,
+.runway-surface {
+  display: block;
+  color: #42566f;
+  font-size: 0.75rem;
+}
+
+.frequencies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.catalog-source {
+  margin: 0;
+  color: #42566f;
+  font-size: 0.75rem;
+
+  a {
+    color: var(--app-primary-deep);
+  }
+
+  span {
+    display: block;
+    margin-top: 0.2rem;
+  }
+}

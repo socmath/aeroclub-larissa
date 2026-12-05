@@ -1,0 +1,99 @@
+@let field = airfield();
+<dl class="details">
+  <dt>Κατηγορία</dt>
+  <dd>{{ categories[field.category] }}</dd>
+  @if (field.aipReference) {
+    <dt>Αναφορά AIP</dt>
+    <dd>{{ field.aipReference }}</dd>
+  }
+  @if (field.municipality) {
+    <dt>Περιοχή</dt>
+    <dd>{{ field.municipality }}</dd>
+  }
+  @let location = field.position;
+  <dt>Συντεταγμένες</dt>
+  <dd>
+    {{ location.latitude | number: '1.4-4' }}°, {{ location.longitude | number: '1.4-4' }}°
+    <span class="coordinates-source">
+      {{ location.source }}{{ location.reviewRequired ? ' · θέση προς επαλήθευση' : '' }}
+    </span>
+  </dd>
+  @if (field.elevationFt != null) {
+    <dt>Υψόμετρο</dt>
+    <dd>{{ field.elevationFt | number: '1.0-2' }} ft AMSL</dd>
+  }
+  @if (field.operator) {
+    <dt>Φορέας</dt>
+    <dd>{{ field.operator }}</dd>
+  }
+  @if (field.tlofDiameterM != null) {
+    <dt>Διάμετρος TLOF</dt>
+    <dd>{{ field.tlofDiameterM }} m</dd>
+  }
+  @if (field.fatoDiameterM != null) {
+    <dt>Διάμετρος FATO</dt>
+    <dd>{{ field.fatoDiameterM }} m</dd>
+  }
+</dl>
+
+@if (runways().length) {
+  <h4>Διάδρομοι</h4>
+  <ul class="runways">
+    @for (runway of runways(); track runway.designator) {
+      <li>
+        @if (runway.bearings.length) {
+          <div class="runway-compass" aria-hidden="true">
+            <span>Β</span>
+            <i [style.rotate.deg]="runway.bearings[0]"></i>
+          </div>
+        }
+        <div>
+          <strong>{{ runway.designator }}</strong>
+          @if (runway.bearings.length) {
+            <span class="runway-bearings">
+              {{ runway.bearings.join('° / ') }}° · κατά προσέγγιση μαγνητικός προσανατολισμός
+            </span>
+          }
+          @if (runway.lengthM != null || runway.widthM != null || runway.surface) {
+            <div class="runway-surface">
+              @if (runway.lengthM != null) {
+                {{ runway.lengthM }}{{ runway.widthM != null ? ' × ' + runway.widthM : '' }} m
+              } @else if (runway.widthM != null) {
+                Πλάτος {{ runway.widthM }} m
+              }
+              @if (runway.surface) {
+                {{ runway.lengthM != null || runway.widthM != null ? ' · ' : ''
+                }}{{ runway.surface }}
+              }
+            </div>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}
+
+@if (field.frequencies.length) {
+  <h4>Συχνότητες</h4>
+  <ul class="frequencies">
+    @for (frequency of field.frequencies; track $index) {
+      <li>{{ frequency.service }} · {{ frequency.value }}</li>
+    }
+  </ul>
+}
+
+<p class="catalog-source">
+  @for (source of field.sources; track source.label) {
+    @if (!$first) {
+      ·
+    }
+    @if (source.url; as url) {
+      <a [href]="url" appExternalLink>{{ source.label }}</a>
+    } @else {
+      {{ source.label }}
+    }
+  }
+  @if (field.statusNote) {
+    <span>{{ field.statusNote }}</span>
+  }
+</p>
