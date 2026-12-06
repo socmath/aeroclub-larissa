@@ -40,9 +40,10 @@
   --dial-tick: #93afc4;
   --dial-label: #bed6e8;
   --dial-needle: #9cdeef;
+  --dial-background: #153654;
   --wind-text: #d6e7f2;
 
-  background: #153654;
+  background: var(--dial-background);
   color: #f3f8ff;
 }
 
@@ -51,10 +52,10 @@
   --dial-tick: #a4bbcc;
   --dial-label: #496981;
   --dial-needle: #186c87;
+  --dial-background: #f1f7fa;
   --wind-text: #385973;
 
   border: 1px solid #d5e0ec;
-  background: #f1f7fa;
   color: #173c58;
 }
 
@@ -67,7 +68,6 @@
   margin: 0.65rem auto;
   border: 1px solid var(--dial-line);
   border-radius: 50%;
-  font-variant-numeric: tabular-nums;
 
   &::before {
     content: '';
@@ -85,38 +85,96 @@
     line-height: 1;
   }
 
-  .north {
-    top: 14%;
-  }
-  .east {
-    right: 14%;
-  }
-  .south {
-    bottom: 14%;
-  }
-  .west {
-    left: 14%;
-  }
-
   strong {
+    position: relative;
+    padding-inline: 0.3em;
+    background: var(--dial-background);
     font-size: clamp(1.2rem, 2vw, 1.65rem);
   }
 }
 
-.bearing {
+.north {
+  top: 14%;
+}
+
+.east {
+  right: 14%;
+}
+
+.south {
+  bottom: 14%;
+}
+
+.west {
+  left: 14%;
+}
+
+.bearing,
+.runway-axis-end {
   position: absolute;
   inset: 0;
+}
 
-  mat-icon {
-    position: absolute;
-    top: 11%;
-    left: 50%;
-    width: 1em;
-    height: 1em;
-    transform: translateX(-50%);
-    color: var(--dial-needle);
-    font-size: 2rem;
+.runway-axis-end {
+  color: var(--dial-label);
+  background: linear-gradient(currentColor, currentColor) center 9% / 2px 46% no-repeat;
+}
+
+.runway-end-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  background: var(--dial-background);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.runway-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.4rem 0 0.85rem;
+
+  button {
+    padding: 0.25rem 0.4rem;
+    border: 1px solid var(--dial-line);
+    border-radius: 0.35rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: #235b77;
+      color: #fff;
+    }
   }
+}
+
+.runway-components {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--dial-tick);
+  list-style: none;
+}
+
+.bearing mat-icon {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 1em;
+  height: 1em;
+  transform: translateX(-50%);
+  color: var(--dial-needle);
+  font-size: 2rem;
+}
+
+.wind-values,
+.runway-components {
+  color: var(--wind-text);
+  font-size: 0.78rem;
 }
 
 .wind-values {
@@ -124,17 +182,11 @@
   flex-wrap: wrap;
   gap: 0.15rem 0.55rem;
   justify-content: center;
-  color: var(--wind-text);
-  font-size: 0.78rem;
+}
 
-  .wind-speed {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+.wind-speed {
+  position: absolute;
+  clip-path: inset(50%);
 }
 
 .measurements {

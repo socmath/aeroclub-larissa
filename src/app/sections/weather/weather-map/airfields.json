@@ -10,6 +10,22 @@
     "verifiedAgainstOfficialSource": true
   },
   "scopeWarning": "Working reference dataset, not a complete or operationally validated aerodrome database. Detailed records are source-attributed; index membership does not imply public access or current availability. Check current AIP, SUPs, NOTAM and operator permission before operational use.",
+  "civilMilitaryAerodromes": {
+    "source": {
+      "label": "AIP Ελλάδας 10/26 · Ομαδοποίηση I/MIL",
+      "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eamdt/LG_Amdt_A_2026_10_en.pdf#page=39"
+    },
+    "airports": [
+      { "icaoCode": "LGAD", "name": "Ανδραβίδα" },
+      { "icaoCode": "LGBL", "name": "Νέα Αγχίαλος" },
+      { "icaoCode": "LGEL", "name": "Ελευσίνα" },
+      { "icaoCode": "LGKL", "name": "Καλαμάτα" },
+      { "icaoCode": "LGPZ", "name": "Άκτιο / Πρέβεζα" },
+      { "icaoCode": "LGRX", "name": "Άραξος" },
+      { "icaoCode": "LGSA", "name": "Χανιά" },
+      { "icaoCode": "LGSY", "name": "Σκύρος" }
+    ]
+  },
   "records": [
     {
       "id": "LGAD",
@@ -79,7 +95,13 @@
             }
           ],
           "notes": "Net barrier at RWY 16L",
-          "sourceRecordIds": ["LGAD"]
+          "sourceRecordIds": [
+            "LGAD"
+          ],
+          "trueBearings": {
+            "16L": 165.0,
+            "34R": 345.0
+          }
         }
       ],
       "frequencies": [
@@ -272,7 +294,13 @@
             }
           ],
           "notes": "AIP runway length 2759 m; take-off distances modified to 2639 m due to arresting-system protection.",
-          "sourceRecordIds": ["LGBL"]
+          "sourceRecordIds": [
+            "LGBL"
+          ],
+          "trueBearings": {
+            "08": 81.0,
+            "26": 261.0
+          }
         }
       ],
       "frequencies": [
@@ -451,7 +479,13 @@
             }
           ],
           "notes": "Displaced thresholds: RWY 01 140.20 m; RWY 19 69.15 m",
-          "sourceRecordIds": ["LGHI"]
+          "sourceRecordIds": [
+            "LGHI"
+          ],
+          "trueBearings": {
+            "01": 10.0,
+            "19": 190.0
+          }
         }
       ],
       "frequencies": [
@@ -616,7 +650,13 @@
             }
           ],
           "notes": null,
-          "sourceRecordIds": ["LGLR"]
+          "sourceRecordIds": [
+            "LGLR"
+          ],
+          "trueBearings": {
+            "08R": 82,
+            "26L": 262
+          }
         },
         {
           "designator": "08C/26C",
@@ -669,7 +709,13 @@
             }
           ],
           "notes": null,
-          "sourceRecordIds": ["LGLR"]
+          "sourceRecordIds": [
+            "LGLR"
+          ],
+          "trueBearings": {
+            "08C": 82,
+            "26C": 262
+          }
         }
       ],
       "frequencies": [
@@ -1612,8 +1658,8 @@
       "municipality": "Θεσσαλονίκη",
       "country": "GR",
       "coordinates": {
-        "latitude": 40.733333333333334,
-        "longitude": 23.116666666666667,
+        "latitude": 40.74538710890442,
+        "longitude": 23.122611392810878,
         "datum": null,
         "raw": {
           "latitude": "404400N",
@@ -1931,7 +1977,7 @@
     {
       "id": "LGKM",
       "icaoCode": "LGKM",
-      "name": "Αμυγδαλεών – Λυδία (LGKM)",
+      "name": "Αμυγδαλεών – Λυδία",
       "nameLocal": null,
       "recordType": "AERODROME",
       "aipSection": "AD 1.6.12",
@@ -2188,8 +2234,8 @@
       "municipality": "Λάρισα",
       "country": "GR",
       "coordinates": {
-        "latitude": 39.96555555555556,
-        "longitude": 22.262777777777778,
+        "latitude": 39.96655884252739,
+        "longitude": 22.261108366585038,
         "datum": null,
         "raw": {
           "latitude": "395756N",
@@ -2421,8 +2467,8 @@
       "municipality": "Ξάνθη",
       "country": "GR",
       "coordinates": {
-        "latitude": 41.1175,
-        "longitude": 24.925,
+        "latitude": 41.116415532273166,
+        "longitude": 24.92066140331898, 
         "datum": null,
         "raw": {
           "latitude": "410703N",
@@ -2836,8 +2882,8 @@
       "municipality": "Φλώρινα",
       "country": "GR",
       "coordinates": {
-        "latitude": 40.80916666666666,
-        "longitude": 21.435555555555556,
+        "latitude": 40.805077919222086,
+        "longitude": 21.434544124740516,
         "datum": null,
         "raw": {
           "latitude": "404833N",
@@ -3071,6 +3117,2211 @@
           "publisher": "Ελληνική Αεραθλητική Ομοσπονδία (ΕΛΑΟ)",
           "lastUpdateStated": "2023-08-08",
           "retrieved": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "LGAL",
+      "icaoCode": "LGAL",
+      "name": "Alexandroupolis / Dimokritos",
+      "nameLocal": "Αλεξανδρούπολη / Δημόκριτος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGAL",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.85583333,
+        "longitude": 25.95611111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "405121N",
+          "longitude": "0255722E"
+        }
+      },
+      "elevationFtAmsl": 24.08,
+      "runways": [
+        {
+          "designator": "07/25",
+          "lengthM": 2582,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "07": 73.0,
+            "25": 253.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGAL",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGAL/LG_AD_2_LGAL_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGAV",
+      "icaoCode": "LGAV",
+      "name": "Athinai / Eleftherios Venizelos",
+      "nameLocal": "Αθήνα / Ελευθέριος Βενιζέλος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGAV",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.9367,
+        "longitude": 23.9445,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "375612.12N",
+          "longitude": "0235640.20E"
+        }
+      },
+      "elevationFtAmsl": 308.39,
+      "runways": [
+        {
+          "designator": "03R/21L",
+          "lengthM": 4000,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "03R": 37.0,
+            "21L": 217.0
+          }
+        },
+        {
+          "designator": "03L/21R",
+          "lengthM": 3800,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "03L": 37.0,
+            "21R": 217.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGAV",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGAV/LG_AD_2_LGAV_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGEL",
+      "icaoCode": "LGEL",
+      "name": "Elefsis",
+      "nameLocal": "Ελευσίνα",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGEL",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.06361111,
+        "longitude": 23.55583333,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "380349N",
+          "longitude": "0233321E"
+        }
+      },
+      "elevationFtAmsl": 144.0,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 3000,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "18": 180.0,
+            "36": 360.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGEL",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGEL/LG_AD_2_LGEL_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGIK",
+      "icaoCode": "LGIK",
+      "name": "Ikaria / Ikaros",
+      "nameLocal": "Ικαρία / Ίκαρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGIK",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.68361111,
+        "longitude": 26.34777778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "374101N",
+          "longitude": "0262052E"
+        }
+      },
+      "elevationFtAmsl": 79.56,
+      "runways": [
+        {
+          "designator": "15/33",
+          "lengthM": 1387,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "15": 152.0,
+            "33": 332.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGIK",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGIK/LG_AD_2_LGIK_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGIO",
+      "icaoCode": "LGIO",
+      "name": "Ioannina / King Pyrros",
+      "nameLocal": "Ιωάννινα / Βασιλεύς Πύρρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGIO",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.69722222,
+        "longitude": 20.82194444,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "394150N",
+          "longitude": "0204919E"
+        }
+      },
+      "elevationFtAmsl": 1557.54,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 2402,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 141.69,
+            "32": 321.7
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGIO",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGIO/LG_AD_2_LGIO_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGIR",
+      "icaoCode": "LGIR",
+      "name": "Iraklion / Nikos Kazantzakis",
+      "nameLocal": "Ηράκλειο / Νίκος Καζαντζάκης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGIR",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.33972222,
+        "longitude": 25.18027778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "352023N",
+          "longitude": "0251049E"
+        }
+      },
+      "elevationFtAmsl": 115.09,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 2714,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "09": 95.0,
+            "27": 275.0
+          }
+        },
+        {
+          "designator": "12/30",
+          "lengthM": 1566,
+          "widthM": 50.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "12": 126.0,
+            "30": 306.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGIR",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGIR/LG_AD_2_LGIR_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKA",
+      "icaoCode": "LGKA",
+      "name": "Kastoria / Aristotelis",
+      "nameLocal": "Καστοριά / Αριστοτέλης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKA",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.44638889,
+        "longitude": 21.28111111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "402647N",
+          "longitude": "0211652E"
+        }
+      },
+      "elevationFtAmsl": 2166.63,
+      "runways": [
+        {
+          "designator": "12/30",
+          "lengthM": 2698,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "12": 125.0,
+            "30": 305.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKA",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKA/LG_AD_2_LGKA_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKC",
+      "icaoCode": "LGKC",
+      "name": "Kithira / Alexandros Aristotelous Onassis",
+      "nameLocal": "Κύθηρα / Αλέξανδρος Αριστοτέλους Ωνάσης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKC",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.27416667,
+        "longitude": 23.01666667,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "361627N",
+          "longitude": "0230100E"
+        }
+      },
+      "elevationFtAmsl": 1044.85,
+      "runways": [
+        {
+          "designator": "02/20",
+          "lengthM": 1461,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "02": 25.8,
+            "20": 205.8
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKC",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKC/LG_AD_2_LGKC_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKF",
+      "icaoCode": "LGKF",
+      "name": "Kefallinia / Anna Pollatou",
+      "nameLocal": "Κεφαλονιά / Άννα Πολλάτου",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKF",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.12,
+        "longitude": 20.50055556,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "380712N",
+          "longitude": "0203002E"
+        }
+      },
+      "elevationFtAmsl": 59.0,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 2436,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 146.0,
+            "32": 326.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKF",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKF/LG_AD_2_LGKF_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKJ",
+      "icaoCode": "LGKJ",
+      "name": "Kastelorizo",
+      "nameLocal": "Καστελλόριζο",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKJ",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.14166667,
+        "longitude": 29.57638889,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "360830N",
+          "longitude": "0293435E"
+        }
+      },
+      "elevationFtAmsl": 487.96,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 798,
+          "widthM": 25,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "13": 137.6333,
+            "31": 317.6333
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKJ",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKJ/LG_AD_2_LGKJ_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKL",
+      "icaoCode": "LGKL",
+      "name": "Kalamata",
+      "nameLocal": "Καλαμάτα",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKL",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.06833333,
+        "longitude": 22.02527778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "370406N",
+          "longitude": "0220131E"
+        }
+      },
+      "elevationFtAmsl": 25.72,
+      "runways": [
+        {
+          "designator": "17R/35L",
+          "lengthM": 2703,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "17R": 169.0,
+            "35L": 349.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKL",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKL/LG_AD_2_LGKL_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKO",
+      "icaoCode": "LGKO",
+      "name": "Kos / Ippokratis",
+      "nameLocal": "Κως / Ιπποκράτης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKO",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.79472222,
+        "longitude": 27.09111111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "364741N",
+          "longitude": "0270528E"
+        }
+      },
+      "elevationFtAmsl": 412.3,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 2390,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 147.96,
+            "32": 327.96
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKO",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKO/LG_AD_2_LGKO_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKP",
+      "icaoCode": "LGKP",
+      "name": "Karpathos",
+      "nameLocal": "Κάρπαθος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKP",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.42111111,
+        "longitude": 27.14583333,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "352516N",
+          "longitude": "0270845E"
+        }
+      },
+      "elevationFtAmsl": 66.27,
+      "runways": [
+        {
+          "designator": "12/30",
+          "lengthM": 2399,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "12": 124.58,
+            "30": 304.59
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKP",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKP/LG_AD_2_LGKP_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKR",
+      "icaoCode": "LGKR",
+      "name": "Kerkira / Ioannis Kapodistrias",
+      "nameLocal": "Κέρκυρα / Ιωάννης Καποδίστριας",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKR",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.60194444,
+        "longitude": 19.91222222,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "393607N",
+          "longitude": "0195444E"
+        }
+      },
+      "elevationFtAmsl": 6.3,
+      "runways": [
+        {
+          "designator": "16/34",
+          "lengthM": 2373,
+          "widthM": 45,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "16": 169.0,
+            "34": 349.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKR",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKR/LG_AD_2_LGKR_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKS",
+      "icaoCode": "LGKS",
+      "name": "Kassos",
+      "nameLocal": "Κάσος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKS",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.42138889,
+        "longitude": 26.91,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "352517N",
+          "longitude": "0265436E"
+        }
+      },
+      "elevationFtAmsl": 35.2,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 983,
+          "widthM": 25.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "09": 92.0,
+            "27": 272.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKS",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKS/LG_AD_2_LGKS_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKV",
+      "icaoCode": "LGKV",
+      "name": "Kavala / Megas Alexandros",
+      "nameLocal": "Καβάλα / Μέγας Αλέξανδρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKV",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.91388889,
+        "longitude": 24.61972222,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "405450N",
+          "longitude": "0243711E"
+        }
+      },
+      "elevationFtAmsl": 17.7,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 3000,
+          "widthM": 45,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "05": 55.0,
+            "23": 235.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKV",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKV/LG_AD_2_LGKV_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKY",
+      "icaoCode": "LGKY",
+      "name": "Kalymnos",
+      "nameLocal": "Κάλυμνος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKY",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.96333333,
+        "longitude": 26.94055556,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "365748N",
+          "longitude": "0265626E"
+        }
+      },
+      "elevationFtAmsl": 770.67,
+      "runways": [
+        {
+          "designator": "10/28",
+          "lengthM": 1015,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "10": 102.0,
+            "28": 282.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKY",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKY/LG_AD_2_LGKY_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKZ",
+      "icaoCode": "LGKZ",
+      "name": "Kozani / Filippos",
+      "nameLocal": "Κοζάνη / Φίλιππος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGKZ",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.28583333,
+        "longitude": 21.84166667,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "401709N",
+          "longitude": "0215030E"
+        }
+      },
+      "elevationFtAmsl": 2058.6,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 1822,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 143.0,
+            "32": 323.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGKZ",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGKZ/LG_AD_2_LGKZ_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGLE",
+      "icaoCode": "LGLE",
+      "name": "Leros",
+      "nameLocal": "Λέρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGLE",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.185,
+        "longitude": 26.8,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "371106N",
+          "longitude": "0264800E"
+        }
+      },
+      "elevationFtAmsl": 39.34,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 1012,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 144.0,
+            "32": 324.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGLE",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGLE/LG_AD_2_LGLE_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGLM",
+      "icaoCode": "LGLM",
+      "name": "Limnos / Ifaistos",
+      "nameLocal": "Λήμνος / Ήφαιστος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGLM",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.91722222,
+        "longitude": 25.23638889,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "395502N",
+          "longitude": "0251411E"
+        }
+      },
+      "elevationFtAmsl": 14.34,
+      "runways": [
+        {
+          "designator": "04R/22L",
+          "lengthM": 3016,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "04R": 43.16,
+            "22L": 223.17
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGLM",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGLM/LG_AD_2_LGLM_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGMK",
+      "icaoCode": "LGMK",
+      "name": "Mikonos",
+      "nameLocal": "Μύκονος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGMK",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.43722222,
+        "longitude": 25.34722222,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "372614N",
+          "longitude": "0252050E"
+        }
+      },
+      "elevationFtAmsl": 405.02,
+      "runways": [
+        {
+          "designator": "16/34",
+          "lengthM": 1902,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "16": 161.0,
+            "34": 341.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGMK",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGMK/LG_AD_2_LGMK_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGML",
+      "icaoCode": "LGML",
+      "name": "Milos",
+      "nameLocal": "Μήλος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGML",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.69694444,
+        "longitude": 24.47694444,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "364149N",
+          "longitude": "0242837E"
+        }
+      },
+      "elevationFtAmsl": 16.93,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 1075,
+          "widthM": 25.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "08": 84.0,
+            "26": 264.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGML",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGML/LG_AD_2_LGML_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGMT",
+      "icaoCode": "LGMT",
+      "name": "Mitilini / Odysseas Elytis",
+      "nameLocal": "Μυτιλήνη / Οδυσσέας Ελύτης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGMT",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.05777778,
+        "longitude": 26.59861111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "390328N",
+          "longitude": "0263555E"
+        }
+      },
+      "elevationFtAmsl": 60.4,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 2406,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "14": 148.0,
+            "32": 328.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGMT",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGMT/LG_AD_2_LGMT_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGNX",
+      "icaoCode": "LGNX",
+      "name": "Naxos",
+      "nameLocal": "Νάξος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGNX",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.08111111,
+        "longitude": 25.36805556,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "370452N",
+          "longitude": "0252205E"
+        }
+      },
+      "elevationFtAmsl": 10.8,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 900,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "18": 181.0,
+            "36": 1.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGNX",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGNX/LG_AD_2_LGNX_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGPA",
+      "icaoCode": "LGPA",
+      "name": "Paros",
+      "nameLocal": "Πάρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGPA",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.02083333,
+        "longitude": 25.11305556,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "370115N",
+          "longitude": "0250647E"
+        }
+      },
+      "elevationFtAmsl": 125.0,
+      "runways": [
+        {
+          "designator": "17/35",
+          "lengthM": 1400,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "17": 169.2,
+            "35": 349.2
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGPA",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGPA/LG_AD_2_LGPA_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGPL",
+      "icaoCode": "LGPL",
+      "name": "Astypalaia",
+      "nameLocal": "Αστυπάλαια",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGPL",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.58,
+        "longitude": 26.37527778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "363448N",
+          "longitude": "0262231E"
+        }
+      },
+      "elevationFtAmsl": 165.25,
+      "runways": [
+        {
+          "designator": "15/33",
+          "lengthM": 989,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "15": 150.0,
+            "33": 330.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGPL",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGPL/LG_AD_2_LGPL_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGPZ",
+      "icaoCode": "LGPZ",
+      "name": "Preveza / Aktion",
+      "nameLocal": "Άκτιο / Πρέβεζα",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGPZ",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.92555556,
+        "longitude": 20.765,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "385532N",
+          "longitude": "0204554E"
+        }
+      },
+      "elevationFtAmsl": 10.89,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 2871,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "06": 68.0,
+            "24": 248.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGPZ",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGPZ/LG_AD_2_LGPZ_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGRP",
+      "icaoCode": "LGRP",
+      "name": "Rodos / Diagoras",
+      "nameLocal": "Ρόδος / Διαγόρας",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGRP",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.40527778,
+        "longitude": 28.08611111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "362419N",
+          "longitude": "0280510E"
+        }
+      },
+      "elevationFtAmsl": 18.8,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 3305,
+          "widthM": 45.0,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "06": 70.0,
+            "24": 250.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGRP",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGRP/LG_AD_2_LGRP_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGRX",
+      "icaoCode": "LGRX",
+      "name": "Araxos",
+      "nameLocal": "Άραξος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGRX",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.15111111,
+        "longitude": 21.42555556,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "380904N",
+          "longitude": "0212532E"
+        }
+      },
+      "elevationFtAmsl": 46.0,
+      "runways": [
+        {
+          "designator": "18R/36L",
+          "lengthM": 3352,
+          "widthM": 45.0,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "18R": 183.0,
+            "36L": 3.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGRX",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGRX/LG_AD_2_LGRX_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSA",
+      "icaoCode": "LGSA",
+      "name": "Chania / Ioannis Daskalogiannis",
+      "nameLocal": "Χανιά / Ιωάννης Δασκαλογιάννης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSA",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.53138889,
+        "longitude": 24.15111111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "353153N",
+          "longitude": "0240904E"
+        }
+      },
+      "elevationFtAmsl": 490.16,
+      "runways": [
+        {
+          "designator": "11L/29R",
+          "lengthM": 3348,
+          "widthM": 45.0,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "11L": 112.0,
+            "29R": 292.0
+          }
+        },
+        {
+          "designator": "11R/29L",
+          "lengthM": 3356,
+          "widthM": 28.2,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "11R": 112.0,
+            "29L": 292.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSA",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSA/LG_AD_2_LGSA_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSK",
+      "icaoCode": "LGSK",
+      "name": "Skiathos / Alexandros Papadiamandis",
+      "nameLocal": "Σκιάθος / Αλέξανδρος Παπαδιαμάντης",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSK",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.1775,
+        "longitude": 23.50361111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "391039N",
+          "longitude": "0233013E"
+        }
+      },
+      "elevationFtAmsl": 53.9,
+      "runways": [
+        {
+          "designator": "01/19",
+          "lengthM": 1628,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "01": 19.0,
+            "19": 199.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSK",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSK/LG_AD_2_LGSK_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSM",
+      "icaoCode": "LGSM",
+      "name": "Samos / Aristarchos Of Samos",
+      "nameLocal": "Σάμος / Αρίσταρχος ο Σάμιος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSM",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.68916667,
+        "longitude": 26.91222222,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "374121N",
+          "longitude": "0265444E"
+        }
+      },
+      "elevationFtAmsl": 18.83,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 2044,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "09": 94.0,
+            "27": 274.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSM",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSM/LG_AD_2_LGSM_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSO",
+      "icaoCode": "LGSO",
+      "name": "Syros / Dimitrios Vikelas",
+      "nameLocal": "Σύρος / Δημήτριος Βικέλας",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSO",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.42305556,
+        "longitude": 24.95,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "372523N",
+          "longitude": "0245700E"
+        }
+      },
+      "elevationFtAmsl": 236.16,
+      "runways": [
+        {
+          "designator": "18/36",
+          "lengthM": 1100,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "18": 181.0,
+            "36": 1.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSO",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSO/LG_AD_2_LGSO_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSR",
+      "icaoCode": "LGSR",
+      "name": "Santorini",
+      "nameLocal": "Σαντορίνη",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSR",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 36.39916667,
+        "longitude": 25.47916667,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "362357N",
+          "longitude": "0252845E"
+        }
+      },
+      "elevationFtAmsl": 129.82,
+      "runways": [
+        {
+          "designator": "15/33",
+          "lengthM": 2340,
+          "widthM": 30.0,
+          "surface": "Asphalt / concrete",
+          "trueBearings": {
+            "15": 159.0,
+            "33": 339.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSR",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSR/LG_AD_2_LGSR_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGST",
+      "icaoCode": "LGST",
+      "name": "Sitia / Vitsentzos Kornaros",
+      "nameLocal": "Σητεία / Βιτσέντζος Κορνάρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGST",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.21611111,
+        "longitude": 26.10111111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "351258N",
+          "longitude": "0260604E"
+        }
+      },
+      "elevationFtAmsl": 376.4,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 2074,
+          "widthM": 45.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "05": 50.46,
+            "23": 230.47
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGST",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGST/LG_AD_2_LGST_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSY",
+      "icaoCode": "LGSY",
+      "name": "Skiros",
+      "nameLocal": "Σκύρος",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGSY",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.9675,
+        "longitude": 24.4875,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "385803N",
+          "longitude": "0242915E"
+        }
+      },
+      "elevationFtAmsl": 44.0,
+      "runways": [
+        {
+          "designator": "17/35",
+          "lengthM": 3002,
+          "widthM": 30.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "17": 176.0,
+            "35": 356.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGSY",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGSY/LG_AD_2_LGSY_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGTS",
+      "icaoCode": "LGTS",
+      "name": "Thessaloniki / Makedonia",
+      "nameLocal": "Θεσσαλονίκη / Μακεδονία",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGTS",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.51972222,
+        "longitude": 22.97091667,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "403111.0N",
+          "longitude": "0225815.3E"
+        }
+      },
+      "elevationFtAmsl": 22.0,
+      "runways": [
+        {
+          "designator": "10/28",
+          "lengthM": 3440,
+          "widthM": 50.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "10": 103.93,
+            "28": 283.95
+          }
+        },
+        {
+          "designator": "16/34",
+          "lengthM": 2424,
+          "widthM": 60.0,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "16": 166.37,
+            "34": 346.37
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGTS",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGTS/LG_AD_2_LGTS_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGZA",
+      "icaoCode": "LGZA",
+      "name": "Zakinthos / Dionisios Solomos",
+      "nameLocal": "Ζάκυνθος / Διονύσιος Σολωμός",
+      "recordType": "AERODROME",
+      "aipSection": "AD 2 LGZA",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.75111111,
+        "longitude": 20.88416667,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "374504N",
+          "longitude": "0205303E"
+        }
+      },
+      "elevationFtAmsl": 15.68,
+      "runways": [
+        {
+          "designator": "16/34",
+          "lengthM": 2228,
+          "widthM": 45,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "16": 163.0,
+            "34": 343.0
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": "Fraport Greece SA"
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 2 LGZA",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/AD%202/AD2-LGZA/LG_AD_2_LGZA_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGAX",
+      "icaoCode": "LGAX",
+      "name": "Alexandria",
+      "nameLocal": "Αλεξάνδρεια",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.3",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.64633333,
+        "longitude": 22.49283333,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "403846.80N",
+          "longitude": "0222934.20E"
+        }
+      },
+      "elevationFtAmsl": 27.0,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 1800,
+          "widthM": 30,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.3",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_3_LGAX_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGTT",
+      "icaoCode": "LGTT",
+      "name": "Dekelia / Tatoi",
+      "nameLocal": "Δεκέλεια / Τατόι",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.5",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.10861111,
+        "longitude": 23.78333333,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "380631N",
+          "longitude": "0234700E"
+        }
+      },
+      "elevationFtAmsl": 861.0,
+      "runways": [
+        {
+          "designator": "03/21",
+          "lengthM": 1868,
+          "widthM": 45,
+          "surface": "Asphalt",
+          "trueBearings": {
+            "03": 27.46,
+            "21": 207.46
+          }
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.5",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_5_LGTT_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "TRIODON",
+      "icaoCode": null,
+      "name": "Kalamata / Triodon",
+      "nameLocal": "Καλαμάτα / Τρίοδος",
+      "recordType": "PRIVATE_AIRFIELD",
+      "aipSection": "AD 1.6.10",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.09444444,
+        "longitude": 21.99027778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "370540N",
+          "longitude": "0215925E"
+        }
+      },
+      "elevationFtAmsl": 36.0,
+      "runways": [],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.10",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_10_KALAMATA-TRIODHON_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGTL",
+      "icaoCode": "LGTL",
+      "name": "Kasteli",
+      "nameLocal": "Καστέλλι",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.11",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.19194444,
+        "longitude": 25.32694444,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "351131N",
+          "longitude": "0251937E"
+        }
+      },
+      "elevationFtAmsl": 1155.0,
+      "runways": [
+        {
+          "designator": "02/20",
+          "lengthM": 2762,
+          "widthM": 50,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.11",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_11_LGTL_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGKN",
+      "icaoCode": "LGKN",
+      "name": "Marathon / Kotroni",
+      "nameLocal": "Μαραθώνας / Κοτρώνι",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.17",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.13861111,
+        "longitude": 23.95277778,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "380819N",
+          "longitude": "0235710E"
+        }
+      },
+      "elevationFtAmsl": 713.0,
+      "runways": [
+        {
+          "designator": "12/30",
+          "lengthM": 600,
+          "widthM": 50,
+          "surface": "Asphalt"
+        },
+        {
+          "designator": "03/21",
+          "lengthM": 300,
+          "widthM": 50,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.17",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_17_LGKN_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGMG",
+      "icaoCode": "LGMG",
+      "name": "Megara",
+      "nameLocal": "Μέγαρα",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.18",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.98138889,
+        "longitude": 23.36611111,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "375853N",
+          "longitude": "0232158E"
+        }
+      },
+      "elevationFtAmsl": 12.0,
+      "runways": [
+        {
+          "designator": "08R/26L",
+          "lengthM": 1205,
+          "widthM": 38,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.18",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_18_LGMG_en.pdf"
+        }
+      ],
+      "categories": [
+        "AERODROME",
+        "MILITARY_AERODROME"
+      ]
+    },
+    {
+      "id": "LGSD",
+      "icaoCode": "LGSD",
+      "name": "Sedes",
+      "nameLocal": "Σέδες",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.20",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 40.53342870873101,
+        "longitude": 23.024757868923107,
+        "datum": "NOT_WGS84",
+        "raw": {
+          "latitude": "403200N",
+          "longitude": "0230200E"
+        }
+      },
+      "elevationFtAmsl": 110.0,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 1280,
+          "widthM": 80,
+          "surface": "PSP"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.20",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_20_LGSD_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGSV",
+      "icaoCode": "LGSV",
+      "name": "Stefanovikion",
+      "nameLocal": "Στεφανοβίκειο",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.21",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 39.47963002353056,
+        "longitude": 22.768865742901284,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "392830N",
+          "longitude": "0224700E"
+        }
+      },
+      "elevationFtAmsl": 146.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 1600,
+          "widthM": 30,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.21",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_21_LGSV_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "TIMBAKION",
+      "icaoCode": null,
+      "name": "Timbakion",
+      "nameLocal": "Τυμπάκι",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.24",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 35.06222222,
+        "longitude": 24.76722222,
+        "datum": "NOT_WGS84",
+        "raw": {
+          "latitude": "350344N",
+          "longitude": "0244602E"
+        }
+      },
+      "elevationFtAmsl": 7.0,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 2740,
+          "widthM": 30,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.24",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_24_TIMBAKION_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGTP",
+      "icaoCode": "LGTP",
+      "name": "Tripolis",
+      "nameLocal": "Τρίπολη",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.25",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 37.53055556,
+        "longitude": 22.40333333,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "373150N",
+          "longitude": "0222412E"
+        }
+      },
+      "elevationFtAmsl": 2129.0,
+      "runways": [],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.25",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_25_LGTP_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "LGTG",
+      "icaoCode": "LGTG",
+      "name": "Tanagra",
+      "nameLocal": "Τανάγρα",
+      "recordType": "MILITARY_AERODROME",
+      "aipSection": "AD 1.6.29",
+      "aipIndexStatus": null,
+      "municipality": null,
+      "coordinates": {
+        "latitude": 38.33972222,
+        "longitude": 23.56472222,
+        "datum": "WGS84",
+        "raw": {
+          "latitude": "382023N",
+          "longitude": "0233353E"
+        }
+      },
+      "elevationFtAmsl": 486.0,
+      "runways": [
+        {
+          "designator": "10C/28C",
+          "trueBearings": {
+            "10C": 101.6,
+            "28C": 281.6
+          },
+          "lengthM": 2992,
+          "widthM": 45,
+          "surface": "Asphalt"
+        }
+      ],
+      "frequencies": [],
+      "contact": {
+        "operator": null
+      },
+      "sources": [
+        {
+          "kind": "AIP",
+          "document": "AIP AD 1.6.29",
+          "statusFlag": null,
+          "dataQuality": null,
+          "url": "https://aisgr.hasp.gov.gr/aipgr_incl_amdt_1026_wef_26nov2026/cd/ais/eaip/pdf/ad%201/AD%201.6%20CAT%20B%20AERODROMES/catb/LG_AD_1_6_29_LGTG_en.pdf"
         }
       ]
     }

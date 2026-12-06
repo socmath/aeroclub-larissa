@@ -6,7 +6,7 @@
     <strong>{{ weather.temperature }}°C</strong>
     @if (condition(); as current) {
       <span class="condition">
-        <mat-icon [style.color]="current.color">{{ current.icon }}</mat-icon>
+        <mat-icon [style.color]="current.color" [fontIcon]="current.icon" />
         {{ current.label }}
       </span>
     }

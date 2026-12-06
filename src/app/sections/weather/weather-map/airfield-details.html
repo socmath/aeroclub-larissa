@@ -1,7 +1,7 @@
 @let field = airfield();
 <dl class="details">
-  <dt>Κατηγορία</dt>
-  <dd>{{ categories[field.category] }}</dd>
+  <dt>{{ field.categories.length > 1 ? 'Κατηγορίες' : 'Κατηγορία' }}</dt>
+  <dd>{{ categoryLabels() }}</dd>
   @if (field.aipReference) {
     <dt>Αναφορά AIP</dt>
     <dd>{{ field.aipReference }}</dd>
@@ -26,14 +26,6 @@
     <dt>Φορέας</dt>
     <dd>{{ field.operator }}</dd>
   }
-  @if (field.tlofDiameterM != null) {
-    <dt>Διάμετρος TLOF</dt>
-    <dd>{{ field.tlofDiameterM }} m</dd>
-  }
-  @if (field.fatoDiameterM != null) {
-    <dt>Διάμετρος FATO</dt>
-    <dd>{{ field.fatoDiameterM }} m</dd>
-  }
 </dl>
 
 @if (runways().length) {
@@ -51,7 +43,12 @@
           <strong>{{ runway.designator }}</strong>
           @if (runway.bearings.length) {
             <span class="runway-bearings">
-              {{ runway.bearings.join('° / ') }}° · κατά προσέγγιση μαγνητικός προσανατολισμός
+              {{ runway.bearings.join('° / ') }}° ·
+              {{
+                runway.isTrue
+                  ? 'αληθής προσανατολισμός'
+                  : 'κατά προσέγγιση μαγνητικός προσανατολισμός'
+              }}
             </span>
           }
           @if (runway.lengthM != null || runway.widthM != null || runway.surface) {

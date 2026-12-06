@@ -107,7 +107,7 @@
                     @case ('weather') {
                       @if (part.weather; as weather) {
                         <span class="weather-icon">
-                          <mat-icon [style.color]="weather.color">{{ weather.icon }}</mat-icon>
+                          <mat-icon [style.color]="weather.color" [fontIcon]="weather.icon" />
                           @if (weather.partlyCloudy) {
                             <mat-icon class="cloud">cloud</mat-icon>
                           }

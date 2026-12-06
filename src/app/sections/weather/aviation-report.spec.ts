@@ -14,7 +14,7 @@ describe('METAR observation', () => {
     expect(result.conditions).toMatchObject({
       wind: { direction: 300, speed: 8, gust: 20, range: '270°–330°', unit: 'kt' },
       visibility: '800 m',
-      weather: { icon: 'umbrella' },
+      weather: { icon: 'rainy' },
       sky: {
         layers: [
           { code: 'BKN', height: 1200, type: 'CB' },
@@ -61,7 +61,7 @@ describe('TAF timeline', () => {
         end: result?.end,
         conditions: { visibility: '≥ 10 km' },
       },
-      { kind: 'temporary', conditions: { visibility: '5 km', weather: { icon: 'umbrella' } } },
+      { kind: 'temporary', conditions: { visibility: '5 km', weather: { icon: 'rainy' } } },
       {
         kind: 'probability',
         label: 'Προσωρινά · Πιθανότητα 30%',
@@ -78,7 +78,7 @@ describe('TAF timeline', () => {
 
     expect(result?.end.toISOString()).toBe('2027-01-02T00:00:00.000Z');
     expect(result?.periods).toMatchObject([
-      { kind: 'prevailing', conditions: { wind: { speed: 5 }, weather: { icon: 'umbrella' } } },
+      { kind: 'prevailing', conditions: { wind: { speed: 5 }, weather: { icon: 'rainy' } } },
       { kind: 'change', conditions: { sky: { layers: [{ code: 'SCT', height: 2500 }] } } },
       {
         kind: 'prevailing',

@@ -8,7 +8,7 @@ export interface WeatherLocation {
 
 export const TERPSITHEA = {
   id: '4ZTER',
-  code: '4ZTER',
+  code: 'ZZZZ',
   name: 'Πεδίο Τερψιθέας',
   latitude: 39.6552,
   longitude: 22.3408,

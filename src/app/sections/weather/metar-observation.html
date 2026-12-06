@@ -14,7 +14,7 @@
     <div class="reading">
       @if (condition) {
         <span class="weather-icon" [class.has-sun]="condition.icon === 'wb_sunny'">
-          <mat-icon>{{ condition.icon }}</mat-icon>
+          <mat-icon [fontIcon]="condition.icon" />
           @if (condition.partlyCloudy) {
             <mat-icon class="cloud">cloud</mat-icon>
           }
@@ -59,7 +59,7 @@
     }
   </div>
 
-  <app-aviation-conditions [conditions]="data" instrumentsOnly />
+  <app-aviation-conditions [conditions]="data" [runwayWind]="runwayWind()" instrumentsOnly />
 </div>
 
 <div class="supporting">
@@ -115,7 +115,7 @@
       <ul>
         @for (item of reported; track item.label) {
           <li [attr.data-state]="item.state">
-            <mat-icon>{{ item.icon }}</mat-icon>
+            <mat-icon [fontIcon]="item.icon" />
             <span>{{ item.label }}</span>
             @if (item.state === 'vicinity') {
               <small>Στην περιοχή</small>

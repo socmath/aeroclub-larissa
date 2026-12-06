@@ -2,7 +2,7 @@
 @let condition = data.weather ?? data.sky?.condition;
 @if (!instrumentsOnly() && condition) {
   <p class="weather-phenomenon">
-    <mat-icon [style.color]="condition.color">{{ condition.icon }}</mat-icon>
+    <mat-icon [style.color]="condition.color" [fontIcon]="condition.icon" />
     {{ condition.label }}
   </p>
 }
@@ -11,7 +11,28 @@
   @if (data.wind; as wind) {
     <div class="wind">
       <span class="instrument-label">Άνεμος</span>
+      @let runway = selectedRunway();
+      @if (runways().length > 1) {
+        <div class="runway-options" role="group" aria-label="Διάδρομος">
+          @for (option of runways(); track option.designator) {
+            <button
+              type="button"
+              [attr.aria-pressed]="option === runway"
+              (click)="selectedRunway.set(option)"
+            >
+              {{ option.designator }}
+            </button>
+          }
+        </div>
+      }
       <div class="compass" aria-hidden="true">
+        @for (end of runway?.ends ?? []; track end.designator) {
+          <span class="runway-axis-end" [style.rotate]="end.bearing + 180 + 'deg'">
+            <span class="runway-end-label" [style.rotate]="-end.bearing - 180 + 'deg'">
+              {{ end.designator }}
+            </span>
+          </span>
+        }
         <small class="north">Β</small><small class="east">Α</small> <small class="south">Ν</small
         ><small class="west">Δ</small>
         @if (wind.direction !== null && wind.speed > 0) {
@@ -39,6 +60,41 @@
           <span>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
         }
       </div>
+      @if (runway) {
+        <div class="wind-values runway-caption">
+          <span>
+            {{ runway.designator }} ·
+            @if (runway.ends.length) {
+              Αληθής βορράς
+              @if (runwayWind()?.onSite === false) {
+                · Άνεμος κοντινού σταθμού
+              }
+            } @else if (runway.magneticBearings.length) {
+              ≈ {{ runway.magneticBearings.join('° / ') }}° μαγνητικές
+            } @else {
+              Αζιμούθιο μη διαθέσιμο
+            }
+          </span>
+        </div>
+        @if (components().length) {
+          <ul class="runway-components" aria-label="Συνιστώσες μέσου ανέμου METAR">
+            @for (end of components(); track end.designator) {
+              <li>
+                <strong>{{ end.designator }}</strong>
+                @if (end.longitudinal < 0) {
+                  Ούριος {{ -end.longitudinal }} {{ wind.unit }}
+                } @else {
+                  Μετωπικός {{ end.longitudinal }} {{ wind.unit }}
+                }
+                · Πλάγιος {{ end.crosswind < 0 ? -end.crosswind : end.crosswind }} {{ wind.unit }}
+                @if (end.crosswind) {
+                  {{ end.crosswind > 0 ? 'από δεξιά' : 'από αριστερά' }}
+                }
+              </li>
+            }
+          </ul>
+        }
+      }
     </div>
   } @else if (instrumentsOnly()) {
     <div class="wind">

@@ -1,9 +1,15 @@
 import { signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatAutocomplete } from '@angular/material/autocomplete';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSelect } from '@angular/material/select';
+import { By } from '@angular/platform-browser';
+import { environment } from '../../../../environments/environment';
 import { AirportWeather, AirportWeatherService } from '../airport-weather.service';
+import { runwayBearings, trueRunwayEnds } from '../runway-wind';
 import { LARISSA_AIRPORT } from '../weather-locations';
 import { WeatherService } from '../weather.service';
-import { AIRFIELD_CATALOG, nearbyWeatherStation, runwayBearings } from './airfield-catalog';
+import { AIRFIELD_CATALOG, matchesAirfieldFilter, nearbyWeatherStation } from './airfield-catalog';
 import { WeatherMap } from './weather-map';
 
 const LARISSA_TAF: AirportWeather = {
@@ -12,8 +18,30 @@ const LARISSA_TAF: AirportWeather = {
   taf: 'TAF LGLR 041100Z 0412/0421 30008KT 9999 FEW020=',
 };
 
+const mapSettings = {
+  googleMapsApiKey: environment.googleMapsApiKey,
+  googleMapsMapId: environment.googleMapsMapId,
+};
+
+function mapSelect(fixture: ComponentFixture<WeatherMap>, id: string): MatSelect {
+  return fixture.debugElement.query(By.css(`#${id}`)).injector.get(MatSelect);
+}
+
+function selectOptionElement(select: MatSelect, value: string): HTMLElement {
+  const option = select.options.find((item) => item.value === value)!;
+  return document.getElementById(option.id)!;
+}
+
+function chooseOption(fixture: ComponentFixture<WeatherMap>, select: MatSelect, value: string) {
+  select.open();
+  fixture.detectChanges();
+  selectOptionElement(select, value).click();
+  fixture.detectChanges();
+}
+
 describe('WeatherMap', () => {
   beforeEach(() => {
+    environment.googleMapsApiKey = '';
     vi.stubGlobal(
       'ResizeObserver',
       class {
@@ -23,12 +51,16 @@ describe('WeatherMap', () => {
     );
   });
 
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    Object.assign(environment, mapSettings);
+    vi.unstubAllGlobals();
+  });
 
-  it('recovers indexed airports from matching station coordinates and filters the map', () => {
+  it('shows published airports before weather reports arrive and filters the map', async () => {
+    const corfuTaf = 'TAF LGKR 041100Z 0412/0421 30008KT 9999 FEW020=';
     const stations = [
       LARISSA_TAF,
-      { ...LARISSA_TAF, id: 'Kalymnos', code: 'LGKY', latitude: 36, longitude: 26, taf: null },
+      { ...LARISSA_TAF, id: 'Corfu', code: 'LGKR', taf: corfuTaf },
       { ...LARISSA_TAF, id: 'Unlisted', code: 'LGXX', latitude: 38, longitude: 26, taf: null },
     ];
     const state = signal({
@@ -45,26 +77,108 @@ describe('WeatherMap', () => {
     const fixture = TestBed.createComponent(WeatherMap);
     fixture.detectChanges();
     const view: HTMLElement = fixture.nativeElement;
-    const category = view.querySelector<HTMLSelectElement>('#airfield-category')!;
-    const location = view.querySelector<HTMLSelectElement>('#weather-location')!;
-    const choose = (select: HTMLSelectElement, value: string) => {
-      select.value = value;
-      select.dispatchEvent(new Event('change'));
+    const category = mapSelect(fixture, 'airfield-category');
+    const location = view.querySelector<HTMLInputElement>('#weather-location')!;
+    const locationButton = view.querySelector<HTMLButtonElement>(
+      '.weather-location-search button',
+    )!;
+    const locations = fixture.debugElement
+      .query(By.directive(MatAutocomplete))
+      .injector.get(MatAutocomplete);
+    const locationOption = (id: string) =>
+      document.getElementById(locations.options.find(({ value }) => value?.id === id)!.id)!;
+    const openLocations = () => {
+      location.click();
       fixture.detectChanges();
     };
-    const optionIds = () => [...location.options].map(({ value }) => value);
+    const chooseLocation = (id: string) => {
+      openLocations();
+      locationOption(id).click();
+      fixture.detectChanges();
+    };
+    const searchLocations = (text: string) => {
+      location.value = text;
+      location.dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+    };
+    const optionIds = () =>
+      locations.options.filter(({ disabled }) => !disabled).map(({ value }) => value.id);
     const selectedMarker = () => view.querySelector('.weather-map-marker.is-selected');
 
-    expect(location.value).toBe('4ZTER');
-    expect(optionIds()).toHaveLength(31);
+    expect(category.options.map(({ viewValue }) => viewValue)).toEqual([
+      'Όλες οι κατηγορίες',
+      'Αεροδρόμια',
+      'Πεδία ZZZZ',
+    ]);
+    expect(location.value).toBe('Πεδίο Τερψιθέας (ZZZZ)');
+    expect(optionIds()).toHaveLength(AIRFIELD_CATALOG.length);
+    expect(optionIds()).toEqual(expect.arrayContaining(['LGAV', 'LGKJ', 'LGKR', 'LGKV', 'LGZA']));
+    expect(optionIds()).not.toContain('AD3.81');
+    expect(optionIds()).not.toContain('AD3.82');
+    const stylesheet = await vi.waitFor(() => {
+      const link = document.head.querySelector('link[href$="assets/leaflet/leaflet.css"]');
+      expect(link).not.toBeNull();
+      return link!;
+    });
+    stylesheet.dispatchEvent(new Event('load'));
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(view.querySelectorAll('.weather-map-marker')).toHaveLength(AIRFIELD_CATALOG.length);
+    });
+    expect(view.querySelector('.map-type-toggle')).toBeNull();
+    locationButton.click();
+    fixture.detectChanges();
+    expect(location.getAttribute('aria-expanded')).toBe('true');
+    expect(locationOption('4ZTER').getAttribute('aria-selected')).toBe('true');
+    expect(location.selectionEnd).toBe(location.value.length);
+    searchLocations('κερκυρα');
+    expect(optionIds()).toEqual(['LGKR']);
+    expect(locationButton.getAttribute('aria-label')).toBe('Διαγραφή αναζήτησης');
+    expect(view.querySelectorAll('.weather-map-marker')).toHaveLength(AIRFIELD_CATALOG.length);
+    expect(locationButton.querySelector('mat-icon')?.textContent?.trim()).toBe('close');
+    searchLocations('lg');
+    expect(optionIds()).toContain('LGKR');
+    expect(optionIds()).not.toContain('4ZTER');
+    searchLocations('  lgkr ');
+    expect(optionIds()).toEqual(['LGKR']);
+    searchLocations('ΘΗΒΑ');
+    expect(optionIds()).toEqual(expect.arrayContaining(['DIME', 'IKAR', 'PERN']));
+    expect(optionIds()).toHaveLength(3);
+    expect(locationOption('DIME').textContent).toContain('Θήβα');
+    searchLocations('xxxxx');
+    expect(optionIds()).toEqual([]);
+    expect(locations.panel.nativeElement.textContent).toContain('Δεν βρέθηκαν τοποθεσίες.');
+    searchLocations('');
+    expect(optionIds()).toHaveLength(AIRFIELD_CATALOG.length);
+    expect(locationButton.getAttribute('aria-label')).toBe('Λίστα τοποθεσιών');
+    searchLocations('lgkr');
+    locationButton.click();
+    fixture.detectChanges();
+    expect(location.value).toBe('');
+    expect(location.getAttribute('aria-expanded')).toBe('true');
+    expect(optionIds()).toHaveLength(AIRFIELD_CATALOG.length);
+    expect(locationButton.getAttribute('aria-label')).toBe('Λίστα τοποθεσιών');
+    searchLocations('lgkr');
+    locationOption('LGKR').click();
+    fixture.detectChanges();
+    expect(locationButton.getAttribute('aria-label')).toBe('Λίστα τοποθεσιών');
+    expect(selectedMarker()?.getAttribute('aria-label')).toBe(
+      'Κέρκυρα / Ιωάννης Καποδίστριας (LGKR)',
+    );
+    expect(view.querySelector('.coordinates-source')?.textContent).toContain('AIP');
+    expect(view.querySelector('.runway-surface')?.textContent).toContain('2373 × 45 m');
+    const position = view.querySelector('.coordinates-source')?.parentElement?.textContent;
     state.update((snapshot) => ({ ...snapshot, status: 'ok', airports: stations }));
     fixture.detectChanges();
 
-    expect(location.value).toBe('4ZTER');
-    expect(optionIds()).toHaveLength(32);
-    expect(view.querySelectorAll('.weather-map-marker')).toHaveLength(32);
-    expect(optionIds()).toEqual(expect.arrayContaining(['AD3.81', 'ARNI', 'LGKY']));
-    expect(optionIds()).not.toContain('LGAV');
+    expect(location.value).toBe('Κέρκυρα / Ιωάννης Καποδίστριας (LGKR)');
+    expect(view.querySelector('.coordinates-source')?.parentElement?.textContent).toBe(position);
+    expect(view.querySelector('.report-code')?.textContent).toBe(corfuTaf);
+    expect(optionIds().filter((id) => id === 'LGKR')).toHaveLength(1);
+    expect(view.querySelectorAll('.weather-map-marker')).toHaveLength(AIRFIELD_CATALOG.length);
+
+    chooseLocation('4ZTER');
+    expect(location.value).toBe('Πεδίο Τερψιθέας (ZZZZ)');
     expect(optionIds()).not.toContain('LGXX');
     expect(optionIds()).not.toContain('TERP');
     expect(view.querySelector('.runway-bearings')?.textContent).toContain('170° / 350°');
@@ -74,34 +188,314 @@ describe('WeatherMap', () => {
     expect(view.querySelector('.report-code')?.textContent).toBe(LARISSA_TAF.taf);
     expect(view.querySelector('[aria-label="Παρατήρηση METAR"]')).toBeNull();
 
-    choose(location, 'LGKY');
-    expect(selectedMarker()?.getAttribute('title')).toBe('Kalymnos (LGKY)');
-    expect(view.querySelector('.coordinates-source')?.textContent).toContain('ΕΜΥ');
+    openLocations();
+    const optionText = (value: string, selector: string) =>
+      Array.from(locationOption(value).querySelectorAll(selector), (element) =>
+        element.textContent?.trim(),
+      );
+    expect(optionText('LGBL', '.airfield-option-name')).toEqual(['Νέα Αγχίαλος']);
+    expect(optionText('LGBL', '.airfield-option-meta > span')).toEqual([
+      'LGBL',
+      'πολιτικό',
+      'στρατιωτικό',
+    ]);
+    expect(optionText('LGLR', '.airfield-option-meta > span')).toEqual(['LGLR', 'στρατιωτικό']);
+    expect(optionText('LGKY', '.airfield-option-meta > span')).toEqual(['LGKY', 'πολιτικό']);
+    expect(optionText('4ZTER', '.airfield-option-meta > span')).toEqual(['ZZZZ', 'Λάρισα']);
+    expect(optionText('TIMBAKION', '.airfield-option-meta > span')).toEqual(['στρατιωτικό']);
+    locationButton.click();
+    fixture.detectChanges();
+
+    chooseOption(fixture, category, 'aerodrome');
+    expect(optionIds()).toHaveLength(
+      AIRFIELD_CATALOG.filter((field) => matchesAirfieldFilter(field, 'aerodrome')).length,
+    );
+    chooseLocation('LGAD');
+    expect(view.querySelector('.details dd')?.textContent).toBe(
+      'Πολιτική χρήση · Στρατιωτικό αεροδρόμιο',
+    );
+    expect(optionIds()).toEqual(
+      expect.arrayContaining([
+        'LGAD',
+        'LGBL',
+        'LGKL',
+        'LGKM',
+        'LGKY',
+        'LGLR',
+        'LGPZ',
+        'LGKR',
+        'LGZA',
+      ]),
+    );
+    expect(optionIds().filter((id) => id === 'LGBL')).toHaveLength(1);
+    chooseLocation('LGBL');
+    expect(view.querySelector('.details dd')?.textContent).toBe(
+      'Πολιτική χρήση · Στρατιωτικό αεροδρόμιο',
+    );
+
+    chooseLocation('LGKL');
+    expect(location.value).toBe('Καλαμάτα (LGKL)');
+    expect(view.querySelector('.catalog-source')?.textContent).toContain('Ομαδοποίηση I/MIL');
+
+    chooseLocation('LGKY');
+    expect(selectedMarker()?.getAttribute('aria-label')).toBe('Κάλυμνος (LGKY)');
+    expect(selectedMarker()?.hasAttribute('title')).toBe(false);
+    expect(view.querySelector('.coordinates-source')?.textContent).toContain('AIP');
     expect(view.querySelector('app-airport-reports')).toBeNull();
 
-    choose(category, 'zzzz');
+    chooseLocation('TIMBAKION');
+    expect(location.value).toBe('Τυμπάκι');
+    expect(view.querySelector('.runways strong')?.textContent).toBe('09/27');
+    expect(view.querySelector('.runway-surface')?.textContent).toMatch(/2740 × 30 m\s+· Asphalt/);
+
+    chooseOption(fixture, category, 'zzzz');
+    expect(optionIds()).toHaveLength(
+      AIRFIELD_CATALOG.filter((field) => matchesAirfieldFilter(field, 'zzzz')).length,
+    );
     expect(optionIds()).toContain('AGRI');
     expect(optionIds()).not.toContain('LGLR');
-    expect(location.value).toBe('4ZTER');
-    expect(view.querySelector('.weather-map-marker[title="Λάρισα (LGLR)"]')).toBeNull();
+    expect(optionIds()).not.toContain('LGKM');
+    expect(optionIds()).not.toContain('TIMBAKION');
+    expect(location.value).toBe('Πεδίο Τερψιθέας (ZZZZ)');
+    expect(view.querySelector('.weather-map-marker[aria-label="Λάρισα (LGLR)"]')).toBeNull();
 
-    choose(location, 'ARNI');
-    expect(selectedMarker()?.getAttribute('title')).toBe('Άρνισσα (Παναγίτσα) (ZZZZ)');
+    openLocations();
+    searchLocations('lgkr');
+    expect(optionIds()).toEqual([]);
+    searchLocations('έδεσσα');
+    expect(optionIds()).toEqual(['ARNI']);
+    await vi.waitFor(() => {
+      expect(location.getAttribute('aria-activedescendant')).toBe(locationOption('ARNI').id);
+    });
+    location.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13 }));
+    fixture.detectChanges();
+    expect(selectedMarker()?.getAttribute('aria-label')).toBe('Άρνισσα (Παναγίτσα) (ZZZZ)');
     expect(view.textContent).toContain('θέση προς επαλήθευση');
     expect(view.textContent).toContain('08/26');
     expect(view.querySelector('app-airport-reports')).toBeNull();
 
     state.update((snapshot) => ({ ...snapshot, status: 'error' }));
     fixture.detectChanges();
-    expect(location.value).toBe('ARNI');
+    expect(location.value).toBe('Άρνισσα (Παναγίτσα) (ZZZZ)');
     expect(view.textContent).toContain('Τα δελτία ΕΜΥ είναι προσωρινά μη διαθέσιμα.');
+  });
 
-    choose(category, 'heliport');
-    expect(optionIds()).toHaveLength(2);
-    expect(selectedMarker()?.getAttribute('title')).toBe(
-      location.selectedOptions[0].textContent?.trim(),
+  it('opens the full disclaimer in a dialog and leaves the map open when it closes', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AirportWeatherService,
+          useValue: { state: signal({ status: 'loading', airports: [] }) },
+        },
+        { provide: WeatherService, useValue: { state: signal({ status: 'loading' }) } },
+      ],
+    });
+    const dialogs = TestBed.inject(MatDialog);
+    const map = dialogs.open(WeatherMap);
+    TestBed.tick();
+    const mapElement = document.getElementById(map.id)!;
+    expect(mapElement.textContent).not.toContain('αποκλειστικά για ενημερωτικούς σκοπούς');
+
+    mapElement.querySelector<HTMLButtonElement>('.weather-map-disclaimer-button')!.click();
+    TestBed.tick();
+
+    const modalText = document.getElementById('weather-map-disclaimer-dialog-text')!;
+    expect(modalText.textContent).toContain('αποκλειστικά για ενημερωτικούς σκοπούς');
+    expect(modalText.textContent).toContain('τα σχετικά NOTAM');
+    const modal = modalText.closest('[role="dialog"]')!;
+    expect(modal.getAttribute('aria-describedby')).toBe(modalText.id);
+    modal.querySelector<HTMLButtonElement>('button[mat-dialog-close]')!.click();
+    await vi.waitFor(() => expect(dialogs.openDialogs).toEqual([map]));
+
+    map.close();
+  });
+
+  it('uses the configured Google map and keeps its markers in sync with the filters and selection', async () => {
+    environment.googleMapsApiKey = 'test-browser-key';
+    environment.googleMapsMapId = 'test-map-id';
+    const initialize = vi.fn();
+    const fitBounds = vi.fn();
+    const moveCamera = vi.fn();
+    const clearInstanceListeners = vi.fn();
+    const setMapOptions = vi.fn();
+    const setMapTypeId = vi.fn();
+    const desktop = Object.assign(new EventTarget(), {
+      matches: false,
+      addListener() {},
+      removeListener() {},
+    });
+    vi.stubGlobal('matchMedia', () => desktop);
+    let zoom = 6;
+    let notifyZoom: () => void;
+    const setZoom = vi.fn((value: number) => {
+      zoom = value;
+      notifyZoom();
+    });
+
+    class MockMap {
+      constructor(
+        readonly element: HTMLElement,
+        options: object,
+      ) {
+        initialize(options);
+      }
+
+      fitBounds = fitBounds;
+      moveCamera = moveCamera;
+      setZoom = setZoom;
+      getZoom = () => zoom;
+      setOptions = setMapOptions;
+      setMapTypeId = setMapTypeId;
+
+      addListener(event: string, listener: () => void) {
+        if (event === 'zoom_changed') notifyZoom = listener;
+      }
+    }
+
+    class MockMarker extends HTMLElement {
+      zIndex = 0;
+
+      constructor({ map }: { map: MockMap }) {
+        super();
+        map.element.append(this);
+      }
+
+      set map(map: MockMap | null) {
+        if (!map) this.remove();
+      }
+    }
+
+    customElements.define('mock-weather-map-marker', MockMarker);
+    const libraries = {
+      maps: { Map: MockMap },
+      marker: { AdvancedMarkerElement: MockMarker },
+      core: {
+        LatLngBounds: class {
+          extend() {}
+        },
+        event: { addListenerOnce: () => ({ remove() {} }), clearInstanceListeners },
+      },
+    };
+    vi.stubGlobal('google', {
+      maps: { importLibrary: async (name: keyof typeof libraries) => libraries[name] },
+    });
+
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AirportWeatherService,
+          useValue: { state: signal({ status: 'ok', airports: [] }) },
+        },
+        { provide: WeatherService, useValue: { state: signal({ status: 'loading' }) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(WeatherMap);
+    fixture.detectChanges();
+    const view: HTMLElement = fixture.nativeElement;
+    expect(view.querySelector('.map-status')?.textContent).toContain('Φόρτωση χάρτη');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(view.querySelectorAll('mock-weather-map-marker')).toHaveLength(
+        AIRFIELD_CATALOG.length,
+      );
+    });
+    expect(initialize).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mapId: 'test-map-id',
+        gestureHandling: 'cooperative',
+        disableDefaultUI: true,
+        maxZoom: 21,
+      }),
     );
-    expect(view.textContent).toContain('Διάμετρος TLOF');
+    expect(fitBounds).toHaveBeenCalledTimes(1);
+
+    const layerToggle = view.querySelector<HTMLButtonElement>('.map-type-toggle')!;
+    const expectPreview = (label: string, preview: string) => {
+      expect(layerToggle.textContent?.trim()).toBe(label);
+      expect(layerToggle.querySelector('img')?.getAttribute('src')).toBe(
+        `assets/images/weather-map-preview-${preview}`,
+      );
+    };
+    expectPreview('Satellite', 'satellite.webp');
+    layerToggle.click();
+    fixture.detectChanges();
+    expect(setMapTypeId).toHaveBeenLastCalledWith('satellite');
+    expectPreview('Map', 'road.webp?v=2');
+    layerToggle.click();
+    fixture.detectChanges();
+    expect(setMapTypeId).toHaveBeenLastCalledWith('roadmap');
+    expectPreview('Satellite', 'satellite.webp');
+    expect(fitBounds).toHaveBeenCalledTimes(1);
+
+    desktop.matches = true;
+    desktop.dispatchEvent(new Event('change'));
+    expect(setMapOptions).toHaveBeenLastCalledWith({ gestureHandling: 'greedy' });
+    desktop.matches = false;
+    desktop.dispatchEvent(new Event('change'));
+    expect(setMapOptions).toHaveBeenLastCalledWith({ gestureHandling: 'cooperative' });
+
+    const [zoomIn, zoomOut, showLocations] = view.querySelectorAll<HTMLButtonElement>(
+      '.weather-map-controls button',
+    );
+    zoomIn.click();
+    expect(setZoom).toHaveBeenLastCalledWith(7);
+    zoomOut.click();
+    expect(setZoom).toHaveBeenLastCalledWith(6);
+    setZoom(20);
+    fixture.detectChanges();
+    expect(zoomIn.disabled).toBe(false);
+    zoomIn.click();
+    expect(setZoom).toHaveBeenLastCalledWith(21);
+    fixture.detectChanges();
+    expect(zoomIn.disabled).toBe(true);
+    setZoom(4);
+    fixture.detectChanges();
+    expect(zoomIn.disabled).toBe(false);
+    expect(zoomOut.disabled).toBe(true);
+    showLocations.click();
+    expect(fitBounds).toHaveBeenCalledTimes(2);
+
+    chooseOption(fixture, mapSelect(fixture, 'airfield-category'), 'aerodrome');
+    const markers = view.querySelectorAll<MockMarker>('mock-weather-map-marker');
+    expect(markers).toHaveLength(
+      AIRFIELD_CATALOG.filter((field) => matchesAirfieldFilter(field, 'aerodrome')).length,
+    );
+    expect(fitBounds).toHaveBeenCalledTimes(3);
+
+    const [selected, other] = markers;
+    expect(other.querySelectorAll('.weather-map-marker > span')).toHaveLength(1);
+    expect(other.hasAttribute('title')).toBe(false);
+    other.dispatchEvent(new Event('pointerenter'));
+    expect(other.querySelector('.weather-map-marker')?.classList.contains('is-highlighted')).toBe(
+      true,
+    );
+    expect(other.zIndex).toBeGreaterThan(selected.zIndex);
+    other.dispatchEvent(new Event('focusin'));
+    other.dispatchEvent(new Event('pointerleave'));
+    expect(other.zIndex).toBeGreaterThan(selected.zIndex);
+    other.dispatchEvent(new Event('focusout'));
+    expect(other.zIndex).toBeLessThan(selected.zIndex);
+
+    other.dispatchEvent(new Event('gmp-click'));
+    fixture.detectChanges();
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    expect(view.querySelector('#selected-location-title')?.textContent?.trim()).toBe(
+      other.getAttribute('aria-label'),
+    );
+    expect(moveCamera).toHaveBeenCalledWith(expect.objectContaining({ zoom: 10 }));
+
+    const browser = window as Window & { gm_authFailure?: () => void };
+    browser.gm_authFailure?.();
+    fixture.detectChanges();
+    expect(view.querySelector('.map-status')?.textContent).toContain('Δεν ήταν δυνατή η φόρτωση');
+    expect(view.querySelector<HTMLInputElement>('#weather-location')?.disabled).toBe(false);
+
+    fixture.destroy();
+    setMapOptions.mockClear();
+    desktop.dispatchEvent(new Event('change'));
+    expect(setMapOptions).not.toHaveBeenCalled();
+    expect(clearInstanceListeners).toHaveBeenCalledOnce();
+    expect(browser.gm_authFailure).toBeUndefined();
   });
 
   it('prefers reporting stations at the field and rejects distant or empty reports', () => {
@@ -129,5 +523,28 @@ describe('WeatherMap', () => {
     expect(runwayBearings('08C/26C')).toEqual([80, 260]);
     expect(runwayBearings('18/36')).toEqual([180, 360]);
     expect(runwayBearings('00/37')).toEqual([]);
+  });
+
+  it('uses the published true bearing before deriving one from WGS84 thresholds', () => {
+    const thresholds = [
+      { end: '09', coordinate: { latitude: 0, longitude: 0, datum: 'WGS84' } },
+      { end: '27', coordinate: { latitude: 0, longitude: 0.02, datum: 'WGS84' } },
+    ];
+    const runway = { designator: '09/27', thresholds };
+    expect(trueRunwayEnds(runway)).toEqual([
+      { designator: '09', bearing: 90 },
+      { designator: '27', bearing: 270 },
+    ]);
+    expect(trueRunwayEnds({ ...runway, trueBearings: { '09': 92, '27': 272 } })).toEqual([
+      { designator: '09', bearing: 92 },
+      { designator: '27', bearing: 272 },
+    ]);
+    expect(trueRunwayEnds({ ...runway, thresholds: [thresholds[0]] })).toEqual([]);
+    expect(
+      trueRunwayEnds({
+        ...runway,
+        thresholds: [{ ...thresholds[0], coordinate: null }, thresholds[1]],
+      }),
+    ).toEqual([]);
   });
 });

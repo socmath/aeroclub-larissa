@@ -1,18 +1,16 @@
-import { latLng } from 'leaflet';
 import type { AirportWeather } from '../airport-weather.service';
+import type { RunwayOrientation } from '../runway-wind';
 import { TERPSITHEA, type WeatherLocation } from '../weather-locations';
-import { indexes as rawIndexes } from './airfields-raw.json';
 import dataset from './airfields.json';
 
 type Coordinates = Pick<WeatherLocation, 'latitude' | 'longitude'>;
 
 interface AirfieldPosition extends Coordinates {
-  source: 'AIP' | 'ΕΛΑΟ' | 'Αερολέσχη Λάρισας' | 'ΕΜΥ';
+  source: 'AIP' | 'ΕΛΑΟ' | 'Αερολέσχη Λάρισας';
   reviewRequired: boolean;
 }
 
-interface Runway {
-  designator: string;
+interface Runway extends RunwayOrientation {
   lengthM: number | null;
   widthM: number | null;
   surface: string | null;
@@ -28,11 +26,10 @@ interface AirfieldSource {
 }
 
 export const AIRFIELD_CATEGORY_LABELS = {
-  AERODROME: 'Αεροδρόμιο',
+  AERODROME: 'Πολιτική χρήση',
   MILITARY_AERODROME: 'Στρατιωτικό αεροδρόμιο',
   PRIVATE_AIRFIELD: 'Ιδιωτικό πεδίο',
   ULM_AIRFIELD: 'Πεδίο υπερελαφρών',
-  HELIPORT: 'Ελικοδρόμιο',
 } as const;
 
 type AirfieldCategory = keyof typeof AIRFIELD_CATEGORY_LABELS;
@@ -41,7 +38,7 @@ export interface Airfield {
   id: string;
   name: string;
   code: string | null;
-  category: AirfieldCategory;
+  categories: readonly AirfieldCategory[];
   icaoCode: string | null;
   aipReference: string | null;
   municipality: string | null;
@@ -50,8 +47,6 @@ export interface Airfield {
   runways: readonly Runway[];
   frequencies: readonly { service: string; value: string }[];
   operator: string | null;
-  tlofDiameterM?: number;
-  fatoDiameterM?: number;
   statusNote?: string;
   sources: readonly { label: string; url?: string }[];
 }
@@ -59,24 +54,22 @@ export interface Airfield {
 export const AIRFIELD_FILTERS = [
   { id: 'all', label: 'Όλες οι κατηγορίες' },
   { id: 'aerodrome', label: 'Αεροδρόμια' },
-  { id: 'military', label: 'Στρατιωτικά αεροδρόμια' },
   { id: 'zzzz', label: 'Πεδία ZZZZ' },
-  { id: 'heliport', label: 'Ελικοδρόμια' },
-  { id: 'category-b', label: 'Κατηγορία Β (AIP AD 1.6)' },
 ] as const;
 
 export type AirfieldFilter = (typeof AIRFIELD_FILTERS)[number]['id'];
 
 const MAX_WEATHER_DISTANCE_KM = 30;
 
-// Correct the two mismatched names and codes in the supplied index using AIP AD 1.3-3.
-const CORRECTED_AD2_CODES: Readonly<Record<string, string>> = {
-  Kasos: 'LGKS',
-  Kalymnos: 'LGKY',
-};
+const CIVIL_MILITARY_CATEGORIES: readonly AirfieldCategory[] = ['AERODROME', 'MILITARY_AERODROME'];
+const { source: classificationSource, airports } = dataset.civilMilitaryAerodromes;
+const civilMilitaryAirportCodes = new Set(airports.map(({ icaoCode }) => icaoCode));
+const aerodromeRecords = dataset.records.filter(({ recordType }) => recordType !== 'HELIPORT');
 
-export const AIRFIELD_CATALOG: readonly Airfield[] = dataset.records.map((record) => {
+export const AIRFIELD_CATALOG: readonly Airfield[] = aerodromeRecords.map((record) => {
   const isTerpsithea = record.id === 'TERPSITHEA';
+  const isCivilMilitary =
+    record.icaoCode !== null && civilMilitaryAirportCodes.has(record.icaoCode);
   const sources: readonly AirfieldSource[] = record.sources;
   const [primarySource] = sources;
   const { latitude, longitude, datum } = record.coordinates;
@@ -85,7 +78,9 @@ export const AIRFIELD_CATALOG: readonly Airfield[] = dataset.records.map((record
     id: isTerpsithea ? TERPSITHEA.id : record.id,
     name: isTerpsithea ? TERPSITHEA.name : (record.nameLocal ?? record.name),
     code: isTerpsithea ? TERPSITHEA.code : record.icaoCode,
-    category: airfieldCategory(record.recordType),
+    categories: isCivilMilitary
+      ? CIVIL_MILITARY_CATEGORIES
+      : (record.categories?.map(airfieldCategory) ?? [airfieldCategory(record.recordType)]),
     icaoCode: record.icaoCode,
     aipReference: record.aipSection,
     municipality: record.municipality,
@@ -110,79 +105,45 @@ export const AIRFIELD_CATALOG: readonly Airfield[] = dataset.records.map((record
       value: frequencyMHz != null ? `${frequencyMHz} MHz` : `${frequencyKHz} kHz`,
     })),
     operator: record.contact.operator,
-    tlofDiameterM: record.heliportData?.TLOF.diameterM,
-    fatoDiameterM: record.heliportData?.FATO.diameterM,
     statusNote: sourceStatusNote(record.aipIndexStatus, primarySource),
-    sources: sources.map(({ kind, document, url }) => ({
-      label: kind === 'ELAO' ? 'Κατάλογος ΕΛΑΟ' : (document ?? 'AIP'),
-      url,
-    })),
+    sources: [
+      ...sources.map(({ kind, document, url }) => ({
+        label: kind === 'ELAO' ? 'Κατάλογος ΕΛΑΟ' : (document ?? 'AIP'),
+        url,
+      })),
+      ...(isCivilMilitary ? [classificationSource] : []),
+    ],
   };
 });
-
-const catalogIds = new Set(AIRFIELD_CATALOG.map(({ id }) => id));
-const INDEXED_AIRPORTS: readonly Omit<Airfield, 'position'>[] = rawIndexes.ad2.flatMap(
-  ({ icaoCode, name }) => {
-    const code = CORRECTED_AD2_CODES[name] ?? icaoCode;
-    if (catalogIds.has(code)) return [];
-
-    return [
-      {
-        id: code,
-        name,
-        code,
-        category: 'AERODROME',
-        icaoCode: code,
-        aipReference: `AD 2 ${code}`,
-        municipality: null,
-        elevationFt: null,
-        runways: [],
-        frequencies: [],
-        operator: null,
-        sources: [{ label: 'Ευρετήριο AIP AD 2' }],
-      },
-    ];
-  },
-);
-
-export function indexedAirportsWithPositions(stations: readonly AirportWeather[]): Airfield[] {
-  const stationLocations = new Map(stations.map((station) => [station.code, station]));
-  return INDEXED_AIRPORTS.flatMap((airport) => {
-    const station = stationLocations.get(airport.icaoCode);
-    if (!station) return [];
-
-    return [
-      {
-        ...airport,
-        position: {
-          latitude: station.latitude,
-          longitude: station.longitude,
-          source: 'ΕΜΥ',
-          reviewRequired: false,
-        },
-      },
-    ];
-  });
-}
 
 export function matchesAirfieldFilter(airfield: Airfield, filter: AirfieldFilter): boolean {
   switch (filter) {
     case 'all':
       return true;
     case 'aerodrome':
-      return airfield.category === 'AERODROME';
-    case 'military':
-      return airfield.category === 'MILITARY_AERODROME';
+      return (
+        airfield.categories.includes('AERODROME') ||
+        airfield.categories.includes('MILITARY_AERODROME')
+      );
     case 'zzzz':
       return (
         airfield.icaoCode === 'ZZZZ' ||
-        (airfield.category === 'PRIVATE_AIRFIELD' && !airfield.icaoCode)
+        (airfield.categories.includes('PRIVATE_AIRFIELD') && !airfield.icaoCode)
       );
-    case 'heliport':
-      return airfield.category === 'HELIPORT';
-    case 'category-b':
-      return airfield.aipReference?.startsWith('AD 1.6.') ?? false;
   }
+}
+
+function greatCircleDistanceKm(from: Coordinates, to: Coordinates): number {
+  const radians = Math.PI / 180;
+  const latitudeDelta = ((to.latitude - from.latitude) * radians) / 2;
+  const longitudeDelta = ((to.longitude - from.longitude) * radians) / 2;
+  const haversine =
+    Math.sin(latitudeDelta) ** 2 +
+    Math.cos(from.latitude * radians) *
+      Math.cos(to.latitude * radians) *
+      Math.sin(longitudeDelta) ** 2;
+  const arc = 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(Math.max(0, 1 - haversine)));
+  return 6371 * arc;
 }
 
 export function nearbyWeatherStation(
@@ -193,11 +154,9 @@ export function nearbyWeatherStation(
   const exact = available.find(({ code }) => code !== 'ZZZZ' && code && code === airfield.icaoCode);
   if (exact) return { station: exact, distanceKm: null, onSite: true };
 
-  const { latitude, longitude } = airfield.position;
-  const origin = latLng(latitude, longitude);
   const nearest = available.reduce<{ station: AirportWeather; distanceKm: number } | null>(
     (best, station) => {
-      const distanceKm = origin.distanceTo(latLng(station.latitude, station.longitude)) / 1000;
+      const distanceKm = greatCircleDistanceKm(airfield.position, station);
       return distanceKm <= MAX_WEATHER_DISTANCE_KM && (!best || distanceKm < best.distanceKm)
         ? { station, distanceKm }
         : best;
@@ -207,19 +166,11 @@ export function nearbyWeatherStation(
   return nearest && { ...nearest, onSite: false };
 }
 
-export function runwayBearings(designator: string): number[] {
-  return designator.split('/').flatMap((end) => {
-    const match = /^(0?[1-9]|[12]\d|3[0-6])[LCR]?$/.exec(end.trim());
-    return match ? [Number(match[1]) * 10] : [];
-  });
-}
-
 function airfieldCategory(recordType: string): AirfieldCategory {
   switch (recordType) {
     case 'MILITARY_AERODROME':
     case 'PRIVATE_AIRFIELD':
     case 'ULM_AIRFIELD':
-    case 'HELIPORT':
       return recordType;
     default:
       return 'AERODROME';

@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  type TemplateRef,
   ViewEncapsulation,
   afterNextRender,
   computed,
@@ -12,19 +13,16 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
 import {
-  Map as LeafletMap,
-  Marker,
-  control,
-  divIcon,
-  latLngBounds,
-  map,
-  marker,
-  tileLayer,
-} from 'leaflet';
+  MatAutocompleteModule,
+  type MatAutocomplete,
+  type MatAutocompleteTrigger,
+} from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { environment } from '../../../../environments/environment';
 import { AirportReports } from '../airport-reports';
 import { AirportWeatherService } from '../airport-weather.service';
 import { FieldForecast } from '../field-forecast';
@@ -35,11 +33,16 @@ import {
   AIRFIELD_FILTERS,
   Airfield,
   AirfieldFilter,
-  indexedAirportsWithPositions,
   matchesAirfieldFilter,
   nearbyWeatherStation,
 } from './airfield-catalog';
 import { AirfieldDetails } from './airfield-details';
+import {
+  type MapStatus,
+  type WeatherMapMarker,
+  type WeatherMapView,
+  WEATHER_MAP_ZOOM,
+} from './weather-map-view';
 
 const LOCATION_ORDER = new Intl.Collator('el');
 const LOCAL_FIELDS = [TERPSITHEA.id, LARISSA_AIRPORT.id];
@@ -48,25 +51,34 @@ function localFieldRank(id: string): number {
   return index < 0 ? LOCAL_FIELDS.length : index;
 }
 
+function normalizeSearchText(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ');
+}
+
 @Component({
   selector: 'app-weather-map',
   imports: [
+    MatAutocompleteModule,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
+    MatSelectModule,
     AirportReports,
     FieldForecast,
     AirfieldDetails,
     DecimalPipe,
   ],
   templateUrl: './weather-map.html',
-  styleUrl: './weather-map.scss',
+  styleUrls: ['./weather-map.scss', './weather-map-header.scss', './weather-map-controls.scss'],
   encapsulation: ViewEncapsulation.None,
 })
 export class WeatherMap {
+  private readonly dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly mapElement = viewChild.required<ElementRef<HTMLElement>>('map');
-  private readonly markers = new Map<string, Marker>();
-  private readonly map = signal<LeafletMap | null>(null);
+  private readonly markers = new Map<string, WeatherMapMarker>();
+  private readonly map = signal<WeatherMapView | null>(null);
+  private focusOnLoad = false;
 
   protected readonly forecast = inject(WeatherService).state;
   protected readonly airportState = inject(AirportWeatherService).state;
@@ -74,13 +86,10 @@ export class WeatherMap {
   protected readonly filter = signal<AirfieldFilter>('all');
   protected readonly airfields = computed(() => {
     const filter = this.filter();
-    const indexed = indexedAirportsWithPositions(this.airportState().airports);
-    return [...AIRFIELD_CATALOG, ...indexed]
-      .filter((airfield) => matchesAirfieldFilter(airfield, filter))
-      .sort(
-        (a, b) =>
-          localFieldRank(a.id) - localFieldRank(b.id) || LOCATION_ORDER.compare(a.name, b.name),
-      );
+    return AIRFIELD_CATALOG.filter((airfield) => matchesAirfieldFilter(airfield, filter)).sort(
+      (a, b) =>
+        localFieldRank(a.id) - localFieldRank(b.id) || LOCATION_ORDER.compare(a.name, b.name),
+    );
   });
   protected readonly field = TERPSITHEA;
   protected readonly selected = linkedSignal<readonly Airfield[], Airfield | null>({
@@ -88,89 +97,161 @@ export class WeatherMap {
     computation: (airfields, previous) =>
       airfields.find(({ id }) => id === previous?.value?.id) ?? airfields[0] ?? null,
   });
+  protected readonly locationQuery = signal<string | null>(null);
+  protected readonly locationOptions = computed(() => {
+    const query = normalizeSearchText(this.locationQuery()?.trim() ?? '');
+    const airfields = this.airfields();
+    if (!query) return airfields;
+
+    return airfields.filter((airfield) =>
+      [airfield.name, this.locationCode(airfield), airfield.municipality].some(
+        (text) => text && normalizeSearchText(text).includes(query),
+      ),
+    );
+  });
+  protected readonly locationLabel = (airfield: Airfield | null): string => {
+    if (!airfield) return '';
+
+    const code = this.locationCode(airfield);
+    return code ? `${airfield.name} (${code})` : airfield.name;
+  };
   protected readonly weatherStation = computed(() => {
     const airfield = this.selected();
     const { status, airports } = this.airportState();
     return airfield && status === 'ok' ? nearbyWeatherStation(airfield, airports) : null;
   });
-  protected readonly tilesUnavailable = signal(false);
+  protected readonly mapStatus = signal<MapStatus>('loading');
+  protected readonly zoomLimits = WEATHER_MAP_ZOOM;
+  protected readonly zoom = signal<number>(WEATHER_MAP_ZOOM.min);
+  protected readonly satelliteAvailable = computed(() => !!this.map()?.setSatellite);
+  protected readonly satelliteEnabled = signal(false);
+  protected readonly mapControlsDisabled = computed(() => {
+    const status = this.mapStatus();
+    return status === 'loading' || status === 'unavailable';
+  });
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
     effect(() => {
-      const leafletMap = this.map();
-      if (!leafletMap) return;
+      const map = this.map();
+      if (!map) return;
 
-      this.syncMarkers(leafletMap, this.airfields(), this.selected()?.id);
+      this.syncMarkers(map, this.airfields(), this.selected()?.id);
     });
 
-    afterNextRender(() => {
-      const element = this.mapElement().nativeElement;
-      const leafletMap = map(element, {
-        minZoom: 4,
-        maxZoom: 16,
-        zoomControl: false,
-        scrollWheelZoom: false,
-      });
-      control.zoom({ zoomInTitle: 'Μεγέθυνση', zoomOutTitle: 'Σμίκρυνση' }).addTo(leafletMap);
-      this.map.set(leafletMap);
-      this.fitLocations();
-
-      const tiles = tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-        referrerPolicy: 'strict-origin-when-cross-origin',
-      });
-      tiles.on('loading', () => this.tilesUnavailable.set(false));
-      tiles.on('tileerror', () => this.tilesUnavailable.set(true));
-      tiles.addTo(leafletMap);
-
-      const resize = new ResizeObserver(() => leafletMap.invalidateSize({ pan: false }));
-      resize.observe(element);
-      destroyRef.onDestroy(() => {
-        resize.disconnect();
-        leafletMap.remove();
-      });
+    afterNextRender(() => void this.initializeMap());
+    this.destroyRef.onDestroy(() => {
+      for (const pin of this.markers.values()) pin.remove();
+      this.map()?.destroy();
     });
+  }
+
+  protected openDisclaimer(template: TemplateRef<unknown>): void {
+    const ref = this.dialog.open(template, {
+      width: '32rem',
+      maxWidth: 'calc(100vw - 2rem)',
+      ariaDescribedBy: 'weather-map-disclaimer-dialog-text',
+    });
+    const unregister = this.destroyRef.onDestroy(() => ref.close());
+    ref.afterClosed().subscribe(unregister);
   }
 
   protected filterByCategory(value: string): void {
     const filter = this.filters.find(({ id }) => id === value);
     if (!filter) return;
 
+    this.locationQuery.set(null);
     this.filter.set(filter.id);
+    this.focusOnLoad = false;
     this.fitLocations();
+  }
+
+  protected locationCode(airfield: Airfield): string | null {
+    return airfield.icaoCode ?? (matchesAirfieldFilter(airfield, 'zzzz') ? 'ZZZZ' : null);
+  }
+
+  protected markSelectedLocation(autocomplete: MatAutocomplete): void {
+    const selected = this.selected();
+    for (const option of autocomplete.options) {
+      if (option.value === selected) option.select(false);
+      else option.deselect(false);
+    }
+  }
+
+  protected useLocationButton(input: HTMLInputElement, trigger: MatAutocompleteTrigger): void {
+    if (this.locationQuery()) {
+      this.locationQuery.set('');
+    } else if (trigger.panelOpen) {
+      trigger.closePanel();
+      return;
+    }
+
+    input.focus();
+    trigger.openPanel();
   }
 
   protected selectById(id: string): void {
     const airfield = this.airfields().find((item) => item.id === id);
     if (!airfield) return;
 
+    this.locationQuery.set(null);
     this.selected.set(airfield);
-    const leafletMap = this.map();
-    if (leafletMap) {
-      leafletMap.setView(
-        [airfield.position.latitude, airfield.position.longitude],
-        Math.max(10, leafletMap.getZoom()),
-        {
-          animate: false,
-        },
-      );
-    }
+    const map = this.map();
+    if (map) map.focus(airfield);
+    else this.focusOnLoad = true;
   }
 
   protected fitLocations(): void {
     const airfields = this.airfields();
     if (!airfields.length) return;
 
-    const bounds = latLngBounds(
-      airfields.map(({ position }) => [position.latitude, position.longitude]),
-    );
-    this.map()?.fitBounds(bounds, { padding: [44, 44], maxZoom: 12, animate: false });
+    this.map()?.fit(airfields);
+  }
+
+  protected zoomBy(step: -1 | 1): void {
+    this.map()?.zoomBy(step);
+  }
+
+  protected toggleSatellite(): void {
+    const map = this.map();
+    if (!map?.setSatellite) return;
+
+    const enabled = !this.satelliteEnabled();
+    map.setSatellite(enabled);
+    this.satelliteEnabled.set(enabled);
+  }
+
+  private async initializeMap(): Promise<void> {
+    try {
+      const createMap =
+        environment.googleMapsApiKey && environment.googleMapsMapId
+          ? await import('./google-weather-map').then(({ loadGoogleWeatherMap }) =>
+              loadGoogleWeatherMap(),
+            )
+          : await import('./leaflet-weather-map').then(({ loadLeafletWeatherMap }) =>
+              loadLeafletWeatherMap(),
+            );
+      if (this.destroyRef.destroyed) return;
+
+      const element = this.mapElement().nativeElement;
+      this.mapStatus.set('ready');
+      const map = createMap(
+        element,
+        (status) => this.mapStatus.set(status),
+        (zoom) => this.zoom.set(zoom),
+      );
+      this.map.set(map);
+      const selected = this.selected();
+      if (this.focusOnLoad && selected) map.focus(selected);
+      else this.fitLocations();
+    } catch (error) {
+      if (this.destroyRef.destroyed) return;
+      this.mapStatus.set('unavailable');
+      console.error('Could not initialize the weather map', error);
+    }
   }
 
   private syncMarkers(
-    leafletMap: LeafletMap,
+    map: WeatherMapView,
     airfields: readonly Airfield[],
     selectedId?: string,
   ): void {
@@ -182,51 +263,11 @@ export class WeatherMap {
     }
 
     for (const location of airfields) {
-      const pin = this.markers.get(location.id) ?? this.addMarker(leafletMap, location);
-      const { latitude, longitude } = location.position;
-      const current = pin.getLatLng();
-      if (current.lat !== latitude || current.lng !== longitude) {
-        pin.setLatLng([latitude, longitude]);
-      }
-
-      const active = location.id === selectedId;
-      const element = pin.getElement();
-      if (element) {
-        const title = location.code ? `${location.name} (${location.code})` : location.name;
-        element.title = title;
-        element.setAttribute('aria-label', title);
-        element.tabIndex = active ? 0 : -1;
-        element.classList.toggle('is-selected', active);
-        element.setAttribute('aria-pressed', String(active));
-        const label = element.firstElementChild;
-        if (label)
-          label.textContent =
-            location.code === 'ZZZZ' ? location.name : (location.code ?? location.name);
-      }
-      pin.setZIndexOffset(active ? 1000 : 0);
+      const pin =
+        this.markers.get(location.id) ??
+        map.addMarker(location, () => this.selectById(location.id));
+      this.markers.set(location.id, pin);
+      pin.update(location, location.id === selectedId);
     }
-  }
-
-  private addMarker(leafletMap: LeafletMap, location: Airfield): Marker {
-    const label = document.createElement('span');
-    label.setAttribute('aria-hidden', 'true');
-    const pin = marker([location.position.latitude, location.position.longitude], {
-      icon: divIcon({
-        className: 'weather-map-marker',
-        html: label,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9],
-      }),
-    }).addTo(leafletMap);
-
-    pin.on('click', () => this.selectById(location.id));
-    pin.getElement()?.addEventListener('keydown', (event) => {
-      if (event.key !== ' ') return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.selectById(location.id);
-    });
-    this.markers.set(location.id, pin);
-    return pin;
   }
 }

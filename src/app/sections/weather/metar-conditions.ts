@@ -13,7 +13,7 @@ const PHENOMENA: readonly (Condition & { codes: readonly string[] })[] = [
   },
   { codes: ['GR', 'GS', 'PL'], icon: 'grain', color: '#17669c', label: 'Χαλάζι ή παγοσφαιρίδια' },
   { codes: ['SN', 'SG', 'IC'], icon: 'ac_unit', color: '#17669c', label: 'Χιόνι ή παγοκρύσταλλοι' },
-  { codes: ['RA', 'DZ', 'SH'], icon: 'umbrella', color: '#17669c', label: 'Βροχή ή όμβροι' },
+  { codes: ['RA', 'DZ', 'SH'], icon: 'rainy', color: '#17669c', label: 'Βροχή ή όμβροι' },
   { codes: ['FG', 'BR'], icon: 'foggy', color: '#52647a', label: 'Ομίχλη ή αχλύς' },
   {
     codes: ['FU', 'VA', 'DU', 'SA', 'HZ', 'PY'],

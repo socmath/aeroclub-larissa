@@ -1,7 +1,9 @@
-import { Component, booleanAttribute, computed, input } from '@angular/core';
+import { Component, booleanAttribute, computed, input, linkedSignal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { cloudCeiling } from './aviation-report';
 import type { AviationConditions } from './aviation-report';
+import { runwayBearings, runwayWindComponents, trueRunwayEnds } from './runway-wind';
+import type { RunwayWindContext } from './runway-wind';
 
 @Component({
   selector: 'app-aviation-conditions',
@@ -13,6 +15,29 @@ import type { AviationConditions } from './aviation-report';
 export class AviationConditionsView {
   readonly conditions = input.required<AviationConditions>();
   readonly instrumentsOnly = input(false, { transform: booleanAttribute });
+  readonly runwayWind = input<RunwayWindContext | null>(null);
+
+  protected readonly runways = computed(
+    () =>
+      this.runwayWind()?.runways.map((runway) => {
+        const ends = trueRunwayEnds(runway);
+        return {
+          designator: runway.designator,
+          ends,
+          magneticBearings: ends.length ? [] : runwayBearings(runway.designator),
+        };
+      }) ?? [],
+  );
+  protected readonly selectedRunway = linkedSignal(
+    () => this.runways().find(({ ends }) => ends.length) ?? this.runways()[0] ?? null,
+  );
+  protected readonly components = computed(() => {
+    const wind = this.conditions().wind;
+    const runway = this.selectedRunway();
+    return wind && runway && this.runwayWind()?.onSite
+      ? runwayWindComponents(wind, runway.ends)
+      : [];
+  });
 
   protected readonly cloudProfile = computed(() => {
     const layers = this.conditions().sky?.layers.filter((layer) => layer.height !== null) ?? [];

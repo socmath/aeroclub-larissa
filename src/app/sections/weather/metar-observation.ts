@@ -6,6 +6,7 @@ import { interval, map } from 'rxjs';
 import { AviationConditionsView } from './aviation-conditions';
 import { cloudCeiling, MetarObservation } from './aviation-report';
 import { AviationLocation, flightCategory, solarDays, weatherAt } from './aviation-weather';
+import type { RunwayWindContext } from './runway-wind';
 
 const MINUTE_MS = 60_000;
 const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
@@ -17,7 +18,7 @@ const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
 
 const WEATHER_INDICATORS = [
   { icon: 'thunderstorm', label: 'Καταιγίδα', codes: ['TS'] },
-  { icon: 'umbrella', label: 'Βροχή / ψιχάλα', codes: ['RA', 'DZ'] },
+  { icon: 'rainy', label: 'Βροχή / ψιχάλα', codes: ['RA', 'DZ'] },
   { icon: 'foggy', label: 'Ομίχλη / αχλύς', codes: ['FG', 'BR'] },
   {
     icon: 'blur_on',
@@ -45,6 +46,7 @@ interface Indicator {
 export class MetarObservationView {
   readonly observation = input.required<MetarObservation>();
   readonly location = input.required<AviationLocation | null>();
+  readonly runwayWind = input<RunwayWindContext | null>(null);
 
   protected readonly conditions = computed(() => this.observation().conditions);
   protected readonly ceiling = computed(() => cloudCeiling(this.conditions().sky));

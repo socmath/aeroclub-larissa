@@ -1,7 +1,6 @@
 @use '@angular/material' as mat;
 @use '@fontsource-variable/inter/wght.css';
 @use '@fontsource/material-icons/latin-400.css';
-@use 'leaflet/dist/leaflet.css';
 
 html {
   color-scheme: light;
@@ -62,6 +61,29 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: 'liga';
+}
+
+mat-icon.mat-icon.mat-ligature-font[fontIcon='rainy'] {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+  }
+
+  &::before {
+    content: 'cloud';
+    inset-block-start: -0.07em;
+    font-size: 0.9em;
+  }
+
+  &::after {
+    content: '\e798\e798\e798'; // Material Icons water_drop glyphs.
+    inset-block-end: 0;
+    font-size: 0.3em;
+  }
 }
 
 body {

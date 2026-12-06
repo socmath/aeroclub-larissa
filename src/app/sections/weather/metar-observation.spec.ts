@@ -3,6 +3,7 @@ import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/test
 import { AirportReports } from './airport-reports';
 import { AirportWeatherService } from './airport-weather.service';
 import { LARISSA_AIRPORT } from './weather-locations';
+import { AIRFIELD_CATALOG } from './weather-map/airfield-catalog';
 
 describe('METAR observation view', () => {
   beforeEach(() => {
@@ -10,6 +11,63 @@ describe('METAR observation view', () => {
     vi.setSystemTime(new Date('2026-12-04T13:35:00Z'));
   });
   afterEach(() => vi.useRealTimers());
+
+  it('compares the METAR wind to the selected runway in true degrees', async () => {
+    const report = 'METAR LGLR 041320Z 31008KT 9999 FEW030 12/M04 Q1030=';
+    const state = signal({
+      status: 'ok',
+      publishedAt: new Date('2026-12-04T13:35:00Z'),
+      airports: [{ ...LARISSA_AIRPORT, metar: report, taf: null }],
+    });
+    const { runways } = AIRFIELD_CATALOG.find(({ id }) => id === 'LGLR')!;
+    TestBed.configureTestingModule({
+      providers: [{ provide: AirportWeatherService, useValue: { state } }],
+      deferBlockBehavior: DeferBlockBehavior.Manual,
+    });
+    const fixture = TestBed.createComponent(AirportReports);
+    fixture.componentRef.setInput('airportId', 'LGLR');
+    fixture.componentRef.setInput('runwayWind', { runways, onSite: true });
+    fixture.detectChanges();
+    const [observation] = await fixture.getDeferBlocks();
+    await observation.render(DeferBlockState.Complete);
+
+    const view: HTMLElement = fixture.nativeElement;
+    const button = view.querySelectorAll<HTMLButtonElement>('.runway-options button')[1];
+    expect(button.textContent?.trim()).toBe('08C/26C');
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    const labels = view.querySelectorAll('.runway-end-label');
+    expect([...labels].map((label) => label.textContent?.trim())).toEqual(['08C', '26C']);
+    expect(view.querySelector<HTMLElement>('.runway-axis-end')?.style.rotate).toBe('262deg');
+    const components = view.querySelectorAll('.runway-components li');
+    expect(components[0].textContent).toMatch(/Ούριος 5 kt\s*· Πλάγιος 6 kt\s+από αριστερά/);
+    expect(components[1].textContent).toMatch(/Μετωπικός 5 kt\s*· Πλάγιος 6 kt\s+από δεξιά/);
+
+    fixture.componentRef.setInput('runwayWind', { runways, onSite: false });
+    fixture.detectChanges();
+    expect(view.querySelector('.runway-axis-end')).not.toBeNull();
+    expect(view.querySelector('.runway-components')).toBeNull();
+
+    fixture.componentRef.setInput('runwayWind', {
+      runways: [{ designator: '09/27' }],
+      onSite: true,
+    });
+    fixture.detectChanges();
+    expect(view.querySelector('.runway-caption')?.textContent).toContain('90° / 270° μαγνητικές');
+    expect(view.querySelector('.runway-axis-end')).toBeNull();
+    expect(view.querySelector('.runway-components')).toBeNull();
+
+    fixture.componentRef.setInput('runwayWind', { runways, onSite: true });
+    state.update((snapshot) => ({
+      ...snapshot,
+      airports: [{ ...snapshot.airports[0], metar: report.replace('31008KT', 'VRB08KT') }],
+    }));
+    fixture.detectChanges();
+    expect(view.querySelector('.wind-values')?.textContent).toContain('Μεταβλητός');
+    expect(view.querySelector('.runway-axis-end')).not.toBeNull();
+    expect(view.querySelector('.runway-components')).toBeNull();
+  });
 
   it('shows the raw report and updates indicators from the observation only', async () => {
     const report = 'METAR LGLR 041320Z 35007KT 9999 FEW030 12/M04 Q1030 NOSIG=';

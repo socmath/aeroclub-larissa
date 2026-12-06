@@ -1,7 +1,8 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { ExternalLink } from '../../../shared/external-link';
-import { AIRFIELD_CATEGORY_LABELS, Airfield, runwayBearings } from './airfield-catalog';
+import { runwayBearings, trueRunwayEnds } from '../runway-wind';
+import { AIRFIELD_CATEGORY_LABELS, Airfield } from './airfield-catalog';
 
 @Component({
   selector: 'app-airfield-details',
@@ -12,11 +13,21 @@ import { AIRFIELD_CATEGORY_LABELS, Airfield, runwayBearings } from './airfield-c
 export class AirfieldDetails {
   readonly airfield = input.required<Airfield>();
 
-  protected readonly categories = AIRFIELD_CATEGORY_LABELS;
+  protected readonly categoryLabels = computed(() =>
+    this.airfield()
+      .categories.map((category) => AIRFIELD_CATEGORY_LABELS[category])
+      .join(' · '),
+  );
   protected readonly runways = computed(() =>
-    this.airfield().runways.map((runway) => ({
-      ...runway,
-      bearings: runwayBearings(runway.designator),
-    })),
+    this.airfield().runways.map((runway) => {
+      const ends = trueRunwayEnds(runway);
+      return {
+        ...runway,
+        bearings: ends.length
+          ? ends.map(({ bearing }) => Math.round(bearing))
+          : runwayBearings(runway.designator),
+        isTrue: ends.length > 0,
+      };
+    }),
   );
 }

@@ -13,7 +13,7 @@ describe('METAR conditions', () => {
     ['9999 FEW015 SCT025 BKN070 OVC090', 'cloud'],
     ['1200 +TSRAGR BKN008CB', 'thunderstorm'],
     ['3000 -RASN OVC015', 'ac_unit'],
-    ['5000 -SHRA BR SCT015', 'umbrella'],
+    ['5000 -SHRA BR SCT015', 'rainy'],
     ['0200 FZFG VV002', 'foggy'],
     ['0300 VV///', 'foggy'],
     ['CAVOK', 'visibility'],
@@ -36,7 +36,7 @@ describe('METAR conditions', () => {
       icon: 'thunderstorm',
       label: 'Καταιγίδα στην περιοχή',
     });
-    expect(conditionOf(report.replace('VCTS', '-RA VCTS'))?.icon).toBe('umbrella');
+    expect(conditionOf(report.replace('VCTS', '-RA VCTS'))?.icon).toBe('rainy');
   });
 
   it('leaves the icon unset when observations are missing', () => {

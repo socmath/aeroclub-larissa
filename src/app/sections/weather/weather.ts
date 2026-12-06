@@ -44,7 +44,6 @@ export class WeatherSection {
       this.dialog.open(WeatherMap, {
         id: WEATHER_MAP_ID,
         ariaLabelledBy: 'weather-map-title',
-        ariaModal: true,
         panelClass: 'weather-map-panel',
         width: '100vw',
         maxWidth: '100vw',

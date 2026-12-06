@@ -16,7 +16,11 @@
           <div class="report-panel">
             <code class="report-code">{{ reports?.metar }}</code>
             @defer (on immediate) {
-              <app-metar-observation [observation]="observed" [location]="reports ?? null" />
+              <app-metar-observation
+                [observation]="observed"
+                [location]="reports ?? null"
+                [runwayWind]="runwayWind()"
+              />
             }
           </div>
         } @else {

@@ -3,6 +3,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { AirportWeatherService } from './airport-weather.service';
 import { readMetar } from './aviation-report';
 import { MetarObservationView } from './metar-observation';
+import type { RunwayWindContext } from './runway-wind';
 import { TafForecastView } from './taf-forecast';
 import { readTaf } from './taf-timeline';
 
@@ -15,6 +16,7 @@ import { readTaf } from './taf-timeline';
 export class AirportReports {
   readonly airportId = input.required<string>();
   readonly availableOnly = input(false);
+  readonly runwayWind = input<RunwayWindContext | null>(null);
 
   protected readonly state = inject(AirportWeatherService).state;
   protected readonly airport = computed(() =>

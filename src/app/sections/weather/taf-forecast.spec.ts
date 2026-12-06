@@ -35,8 +35,8 @@ describe('TAF forecast view', () => {
       Array(9).fill('VFR'),
     );
     const weather = view.querySelectorAll('[data-metric="weather"] td');
-    expect(weather[0].textContent).toContain('wb_sunny');
-    expect(weather[4].textContent).toContain('brightness_3');
+    expect(weather[0].querySelector('mat-icon')?.getAttribute('fontIcon')).toBe('wb_sunny');
+    expect(weather[4].querySelector('mat-icon')?.getAttribute('fontIcon')).toBe('brightness_3');
     expect(view.querySelector<HTMLTimeElement>('.solar-event time')?.dateTime).toMatch(
       /^2026-12-04T15:0[0-9]:00\.000Z$/,
     );

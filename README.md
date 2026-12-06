@@ -31,6 +31,14 @@ The Angular dev server and nginx on Fly.io serve these EMY routes:
 
 Both verify HTTPS to `api.emy.gr` using their usual CA certificates plus the intermediate in `config/tls/`. Restart `npm start` after changing the proxy configuration. [DigiCert RapidSSL TLS RSA CA G1](https://cacerts.digicert.com/RapidSSLTLSRSACAG1.crt.pem)
 
+## Google Maps for the weather map
+
+The weather map uses Google Maps when both `googleMapsApiKey` and `googleMapsMapId` are set in [environment.ts](src/environments/environment.ts). With either value empty, it uses Leaflet and OpenStreetMap. For `npm start`, configure [environment.development.ts](src/environments/environment.development.ts), which already sets the test map ID `DEMO_MAP_ID`.
+
+1. In Google Cloud Console, select a project with billing enabled and enable **Maps JavaScript API**. [Google Maps setup](https://developers.google.com/maps/documentation/javascript/get-api-key)
+2. Under **APIs & Services → Credentials**, create a browser API key or use an existing compatible key. Restrict its application to **Websites** with the site's production origins. For local development, allow `http://localhost:4200/*` on the key used locally. Restrict the key's allowed APIs to **Maps JavaScript API**. [Google Maps API key restrictions](https://developers.google.com/maps/documentation/javascript/get-api-key#restrict_key)
+3. In **Google Maps Platform → Map Management**, create a **JavaScript** map ID for the airport markers. Enter the key and map ID in the environment file for the build you use. [Map ID setup](https://developers.google.com/maps/documentation/javascript/map-ids/get-map-id)
+
 ## Project structure
 
 ```

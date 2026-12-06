@@ -1,10 +1,38 @@
 <header class="weather-map-header">
-  <button type="button" mat-button mat-dialog-close>
+  <button
+    type="button"
+    mat-button
+    mat-dialog-close
+    class="weather-map-back"
+    aria-label="Επιστροφή στην κύρια σελίδα"
+  >
     <mat-icon>arrow_back</mat-icon>
-    Επιστροφή <span class="return-label">στην κύρια σελίδα</span>
+    <span class="return-text">Επιστροφή <span class="return-label">στην κύρια σελίδα</span></span>
   </button>
-  <h2 id="weather-map-title">Χάρτης καιρού</h2>
+  <h2 id="weather-map-title">Χάρτης αεροδρομίων</h2>
+  <button
+    type="button"
+    mat-stroked-button
+    class="weather-map-disclaimer-button"
+    aria-haspopup="dialog"
+    (click)="openDisclaimer(disclaimerDialog)"
+  >
+    Ενημερωτική χρήση
+  </button>
 </header>
+
+<ng-template #disclaimerDialog>
+  <h2 mat-dialog-title>Ενημερωτική χρήση</h2>
+  <mat-dialog-content id="weather-map-disclaimer-dialog-text">
+    <strong>Οι πληροφορίες του χάρτη παρέχονται αποκλειστικά για ενημερωτικούς σκοπούς.</strong>
+    Έχει καταβληθεί κάθε προσπάθεια για την ακρίβεια των πληροφοριών. Για τον σχεδιασμό πτήσης, συμβουλευτείτε το ισχύον AIP Ελλάδας, τα σχετικά NOTAM και τις λοιπές
+    επίσημες αεροναυτικές πληροφορίες της Υπηρεσίας Πολιτικής Αεροπορίας.
+    Η Αερολέσχη Λάρισας ουδεμία ευθύνη φέρει για τυχόν ζημίες ή ατυχήματα που μπορεί να προκύψουν από τη χρήση των πληροφοριών του χάρτη.
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button type="button" mat-button mat-dialog-close>Κλείσιμο</button>
+  </mat-dialog-actions>
+</ng-template>
 
 <div class="weather-map-layout">
   <div class="weather-map-stage">
@@ -14,44 +42,163 @@
       role="region"
       aria-label="Διαδραστικός χάρτης αεροδρομίων και πεδίων"
     ></div>
-    <button
-      type="button"
-      mat-mini-fab
-      class="show-locations"
-      aria-label="Προβολή σημείων της επιλεγμένης κατηγορίας"
-      title="Προβολή σημείων της επιλεγμένης κατηγορίας"
-      [disabled]="!airfields().length"
-      (click)="fitLocations()"
-    >
-      <mat-icon>filter_center_focus</mat-icon>
-    </button>
-    @if (tilesUnavailable()) {
-      <p class="map-tiles-status" role="status">Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.</p>
+    @if (satelliteAvailable()) {
+      @let satellite = satelliteEnabled();
+      <button
+        type="button"
+        class="map-type-toggle"
+        [attr.aria-label]="satellite ? 'Map, εμφάνιση χάρτη' : 'Satellite, δορυφορική προβολή'"
+        [disabled]="mapControlsDisabled()"
+        (click)="toggleSatellite()"
+      >
+        <img
+          [src]="
+            satellite
+              ? 'assets/images/weather-map-preview-road.webp?v=2'
+              : 'assets/images/weather-map-preview-satellite.webp'
+          "
+          alt=""
+        />
+        <span lang="en">{{ satellite ? 'Map' : 'Satellite' }}</span>
+      </button>
+    }
+    <div class="weather-map-controls" role="group" aria-label="Χειριστήρια χάρτη">
+      <button
+        style="border-bottom-right-radius: 0; border-bottom-left-radius: 0"
+        type="button"
+        mat-mini-fab
+        aria-label="Μεγέθυνση"
+        title="Μεγέθυνση"
+        [disabled]="mapControlsDisabled() || zoom() >= zoomLimits.max"
+        (click)="zoomBy(1)"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+      <button
+        style="border-radius: 0"
+        type="button"
+        mat-mini-fab
+        aria-label="Σμίκρυνση"
+        title="Σμίκρυνση"
+        [disabled]="mapControlsDisabled() || zoom() <= zoomLimits.min"
+        (click)="zoomBy(-1)"
+      >
+        <mat-icon>remove</mat-icon>
+      </button>
+      <button
+        type="button"
+        style="border-top-right-radius: 0; border-top-left-radius: 0"
+        mat-mini-fab
+        aria-label="Προβολή σημείων της επιλεγμένης κατηγορίας"
+        title="Προβολή σημείων της επιλεγμένης κατηγορίας"
+        [disabled]="mapControlsDisabled() || !airfields().length"
+        (click)="fitLocations()"
+      >
+        <mat-icon>filter_center_focus</mat-icon>
+      </button>
+    </div>
+    @if (mapStatus() !== 'ready') {
+      <p class="map-status" role="status">
+        @switch (mapStatus()) {
+          @case ('loading') {
+            Φόρτωση χάρτη…
+          }
+          @case ('partial') {
+            Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.
+          }
+          @case ('unavailable') {
+            Δεν ήταν δυνατή η φόρτωση του χάρτη.
+          }
+        }
+      </p>
     }
   </div>
 
   <aside class="weather-map-sidebar" aria-label="Κατάλογος αεροδρομίων και καιρός">
-    <label for="airfield-category">Κατηγορία</label>
-    <select #category id="airfield-category" (change)="filterByCategory(category.value)">
-      @for (item of filters; track item.id) {
-        <option [value]="item.id">{{ item.label }}</option>
-      }
-    </select>
+    <div class="weather-map-field">
+      <span id="airfield-category-label">Κατηγορία</span>
+      <mat-select
+        id="airfield-category"
+        aria-labelledby="airfield-category-label"
+        panelClass="weather-map-select-panel"
+        [value]="filter()"
+        (selectionChange)="filterByCategory($event.value)"
+      >
+        @for (item of filters; track item.id) {
+          <mat-option [value]="item.id">{{ item.label }}</mat-option>
+        }
+      </mat-select>
+    </div>
 
-    <label for="weather-location">Τοποθεσία</label>
     @let active = selected();
-    <select
-      #location
-      id="weather-location"
-      [disabled]="!active"
-      (change)="selectById(location.value)"
-    >
-      @for (item of airfields(); track item.id) {
-        <option [value]="item.id" [selected]="item.id === active?.id">
-          {{ item.name }}{{ item.code ? ' (' + item.code + ')' : '' }}
-        </option>
-      }
-    </select>
+    @let query = locationQuery();
+    <div class="weather-map-field">
+      <label id="weather-location-label" for="weather-location">Τοποθεσία</label>
+      <div
+        class="weather-location-search"
+        matAutocompleteOrigin
+        #locationOrigin="matAutocompleteOrigin"
+      >
+        <input
+          #locationInput
+          #locationTrigger="matAutocompleteTrigger"
+          id="weather-location"
+          type="text"
+          placeholder="Αναζήτηση τοποθεσίας"
+          spellcheck="false"
+          [value]="query ?? locationLabel(active)"
+          [disabled]="!active"
+          [matAutocomplete]="locationAutocomplete"
+          [matAutocompleteConnectedTo]="locationOrigin"
+          (focus)="locationInput.select()"
+          (click)="query === null && locationInput.select()"
+          (input)="locationQuery.set(locationInput.value)"
+        />
+        <button
+          type="button"
+          [attr.aria-label]="query ? 'Διαγραφή αναζήτησης' : 'Λίστα τοποθεσιών'"
+          [attr.aria-expanded]="query ? null : locationTrigger.panelOpen"
+          [attr.aria-controls]="locationTrigger.panelOpen ? locationAutocomplete.id : null"
+          [disabled]="!active"
+          (mousedown)="$event.preventDefault()"
+          (click)="useLocationButton(locationInput, locationTrigger)"
+        >
+          <mat-icon>{{ query ? 'close' : 'arrow_drop_down' }}</mat-icon>
+        </button>
+      </div>
+      <mat-autocomplete
+        #locationAutocomplete="matAutocomplete"
+        class="weather-map-select-panel"
+        aria-labelledby="weather-location-label"
+        [displayWith]="locationLabel"
+        autoActiveFirstOption
+        (opened)="markSelectedLocation(locationAutocomplete)"
+        (optionSelected)="selectById($event.option.value.id)"
+        (closed)="locationQuery.set(null)"
+      >
+        @for (item of locationOptions(); track item.id) {
+          <mat-option class="airfield-option" [value]="item">
+            <span class="airfield-option-name">{{ item.name }}</span>
+            <span class="airfield-option-meta">
+              @if (locationCode(item); as code) {
+                <span class="airfield-option-code">{{ code }}</span>
+              }
+              @if (item.categories.includes('AERODROME')) {
+                <span>πολιτικό</span>
+              }
+              @if (item.categories.includes('MILITARY_AERODROME')) {
+                <span>στρατιωτικό</span>
+              }
+              @if (item.municipality && item.municipality !== item.name) {
+                <span>{{ item.municipality }}</span>
+              }
+            </span>
+          </mat-option>
+        } @empty {
+          <mat-option disabled>Δεν βρέθηκαν τοποθεσίες.</mat-option>
+        }
+      </mat-autocomplete>
+    </div>
 
     @if (active) {
       <section class="location-weather" aria-labelledby="selected-location-title">
@@ -75,7 +222,11 @@
                 · {{ nearby.distanceKm | number: '1.0-1' }} km
               }
             </p>
-            <app-airport-reports [airportId]="nearby.station.id" [availableOnly]="true" />
+            <app-airport-reports
+              [airportId]="nearby.station.id"
+              [availableOnly]="true"
+              [runwayWind]="{ runways: active.runways, onSite: nearby.onSite }"
+            />
           } @else {
             <p class="station-status" role="status">
               @switch (airportState().status) {
