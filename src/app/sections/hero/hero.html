@@ -1,19 +1,41 @@
 <section id="home" class="hero" aria-labelledby="hero-title">
-  <div class="hero-background">
-    <video
-      #heroVideo
-      class="hero-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      aria-hidden="true"
-      (play)="videoPlaying.set(!heroVideo.paused)"
-      (pause)="videoPlaying.set(!heroVideo.paused)"
-    >
-      <source src="assets/hero-video.mp4" type="video/mp4" />
-    </video>
+  <div #heroBackground class="hero-background" aria-hidden="true">
+    @for (current of [slide()]; track current.src) {
+      @if (current.type === 'video') {
+        <video
+          #heroVideo
+          class="hero-media"
+          muted
+          playsinline
+          preload="metadata"
+          [poster]="current.poster"
+          (ended)="advanceSlide(current)"
+          (error)="advanceSlide(current)"
+        >
+          <source [src]="current.src" type='video/mp4; codecs="vp09.02.40.10, mp4a.40.2"' />
+          <source [src]="current.fallbackSrc" type="video/mp4" (error)="advanceSlide(current)" />
+        </video>
+      } @else {
+        <img
+          class="hero-media"
+          [class.hero-photo-brightened]="current.brighten"
+          [src]="current.src"
+          alt=""
+          (load)="photoReady.set(true)"
+          (error)="photoReady.set(true)"
+        />
+      }
+    }
+
+    @if (playing()) {
+      @let next = nextSlide();
+      <img
+        [src]="next.type === 'video' ? next.poster : next.src"
+        alt=""
+        hidden
+        fetchpriority="low"
+      />
+    }
   </div>
 
   <svg class="hero-edge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
@@ -56,7 +78,7 @@
           }}
         </p>
       }
-      
+
       <!--
       <a class="weather-link" href="/#weather" (click)="showWeather($event)">
         Αναλυτική πρόγνωση <mat-icon>arrow_forward</mat-icon>
@@ -76,13 +98,36 @@
     </aside>
   </div>
 
+  <div class="hero-slide-navigation" role="group" aria-label="Επιλογή φωτογραφίας ή βίντεο">
+    @for (item of slides; track item.src) {
+      <button
+        type="button"
+        class="hero-slide-dot"
+        [attr.aria-current]="$index === slideIndex() ? 'true' : null"
+        [attr.aria-label]="(item.type === 'video' ? 'Βίντεο ' : 'Φωτογραφία ') + ($index + 1)"
+        (click)="selectSlide($index)"
+      ></button>
+    }
+  </div>
+
   <button
     type="button"
-    class="video-toggle"
-    [attr.aria-label]="videoPlaying() ? 'Παύση βίντεο' : 'Αναπαραγωγή βίντεο'"
-    [title]="videoPlaying() ? 'Παύση βίντεο' : 'Αναπαραγωγή βίντεο'"
-    (click)="toggleVideo()"
+    class="hero-playback-toggle"
+    [attr.aria-label]="paused() ? 'Έναρξη προβολής' : 'Παύση προβολής'"
+    [title]="paused() ? 'Έναρξη προβολής' : 'Παύση προβολής'"
+    (click)="togglePlayback()"
   >
-    <mat-icon>{{ videoPlaying() ? 'pause' : 'play_arrow' }}</mat-icon>
+    <svg class="hero-playback-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="hero-playback-track" cx="22" cy="22" r="21" />
+      <circle
+        class="hero-playback-progress"
+        cx="22"
+        cy="22"
+        r="21"
+        pathLength="100"
+        [attr.stroke-dashoffset]="100 - progress()"
+      />
+    </svg>
+    <mat-icon>{{ paused() ? 'play_arrow' : 'pause' }}</mat-icon>
   </button>
 </section>

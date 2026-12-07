@@ -1,11 +1,10 @@
 import { Component, ElementRef, Injector, afterNextRender, inject, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { ConsentChoice, ConsentService } from './consent.service';
 
 @Component({
   selector: 'app-cookie-banner',
-  imports: [MatButtonModule, MatIconModule],
+  imports: [MatButtonModule],
   template: `
     @if (consent.bannerVisible()) {
       <section
@@ -18,7 +17,7 @@ import { ConsentChoice, ConsentService } from './consent.service';
         <p>
           Χρησιμοποιούμε cookies του Google Analytics για να μετράμε την επισκεψιμότητα και να
           βελτιώνουμε τον ιστότοπο. Θα ενεργοποιηθούν μόνο αν συμφωνήσετε. Μπορείτε να αλλάξετε την
-          επιλογή σας οποιαδήποτε στιγμή από το κουμπί «Ρυθμίσεις cookies» κάτω αριστερά.
+          επιλογή σας οποιαδήποτε στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας.
         </p>
         <div class="actions">
           <button #firstAction mat-stroked-button type="button" (click)="saveChoice('denied')">
@@ -29,15 +28,13 @@ import { ConsentChoice, ConsentService } from './consent.service';
       </section>
     } @else if (consent.analyticsConfigured) {
       <button
-        #settingsButton
+        #settingsTrigger
         class="cookie-settings"
         type="button"
-        aria-labelledby="cookie-settings-label"
         aria-haspopup="dialog"
         (click)="openSettings()"
       >
-        <span class="cookie-icon"><mat-icon>cookie</mat-icon></span>
-        <span id="cookie-settings-label" class="cookie-label">Ρυθμίσεις cookies</span>
+        Ρυθμίσεις cookies
       </button>
     }
   `,
@@ -48,10 +45,12 @@ export class CookieBanner {
   private readonly firstAction = viewChild('firstAction', {
     read: ElementRef<HTMLButtonElement>,
   });
-  private readonly settingsButton = viewChild<ElementRef<HTMLButtonElement>>('settingsButton');
+  private readonly settingsTrigger = viewChild<ElementRef<HTMLButtonElement>>('settingsTrigger');
+  private openedFromFooter = false;
   protected readonly consent = inject(ConsentService);
 
   protected openSettings(): void {
+    this.openedFromFooter = true;
     this.consent.reopen();
     afterNextRender(() => this.firstAction()?.nativeElement.focus(), { injector: this.injector });
   }
@@ -63,8 +62,11 @@ export class CookieBanner {
       this.consent.deny();
     }
 
-    afterNextRender(() => this.settingsButton()?.nativeElement.focus(), {
-      injector: this.injector,
-    });
+    if (this.openedFromFooter) {
+      this.openedFromFooter = false;
+      afterNextRender(() => this.settingsTrigger()?.nativeElement.focus(), {
+        injector: this.injector,
+      });
+    }
   }
 }

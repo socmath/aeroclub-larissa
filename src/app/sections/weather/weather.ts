@@ -1,15 +1,13 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { ExternalLink } from '../../shared/external-link';
 import { LinkItem } from '../../shared/link-list';
 import { AirportReports } from './airport-reports';
 import { FieldForecast } from './field-forecast';
 import { LARISSA_AIRPORT, TERPSITHEA } from './weather-locations';
+import { WeatherMapDialogService } from './weather-map/weather-map-dialog.service';
 import { WeatherService } from './weather.service';
-
-const WEATHER_MAP_ID = 'weather-map-dialog';
 
 @Component({
   selector: 'app-weather',
@@ -18,13 +16,13 @@ const WEATHER_MAP_ID = 'weather-map-dialog';
   styleUrl: './weather.scss',
 })
 export class WeatherSection {
-  private readonly dialog = inject(MatDialog);
+  private readonly weatherMap = inject(WeatherMapDialogService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly field = TERPSITHEA;
   protected readonly airport = LARISSA_AIRPORT;
   protected readonly state = inject(WeatherService).state;
-  protected readonly openingMap = signal(false);
+  protected readonly openingMap = this.weatherMap.opening;
   protected readonly mapError = signal(false);
 
   protected readonly meteoLinks: readonly LinkItem[] = [
@@ -33,28 +31,8 @@ export class WeatherSection {
   ];
 
   protected async openMap(): Promise<void> {
-    if (this.openingMap() || this.dialog.getDialogById(WEATHER_MAP_ID)) return;
-
-    this.openingMap.set(true);
     this.mapError.set(false);
-    try {
-      const { WeatherMap } = await import('./weather-map/weather-map');
-      if (this.destroyRef.destroyed) return;
-
-      this.dialog.open(WeatherMap, {
-        id: WEATHER_MAP_ID,
-        ariaLabelledBy: 'weather-map-title',
-        panelClass: 'weather-map-panel',
-        width: '100vw',
-        maxWidth: '100vw',
-        height: '100dvh',
-        maxHeight: '100dvh',
-      });
-    } catch (error) {
-      console.error('Could not open the weather map', error);
-      this.mapError.set(true);
-    } finally {
-      this.openingMap.set(false);
-    }
+    const opened = await this.weatherMap.open(this.destroyRef);
+    if (!opened && !this.destroyRef.destroyed) this.mapError.set(true);
   }
 }

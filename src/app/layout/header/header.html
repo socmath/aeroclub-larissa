@@ -27,6 +27,17 @@
           >
             {{ s.label }}
           </a>
+          @if (s.id === 'weather') {
+            <a
+              mat-button
+              class="nav-link"
+              [href]="airportMap.href"
+              aria-haspopup="dialog"
+              (click)="openMap($event)"
+            >
+              {{ airportMap.label }}
+            </a>
+          }
         }
       </nav>
 
@@ -45,6 +56,7 @@
       }
 
       <button
+        #menuButton
         mat-icon-button
         class="menu-button"
         type="button"
@@ -66,5 +78,15 @@
     >
       {{ s.label }}
     </a>
+    @if (s.id === 'weather') {
+      <a
+        mat-menu-item
+        [href]="airportMap.href"
+        aria-haspopup="dialog"
+        (click)="openMap($event, true)"
+      >
+        {{ airportMap.label }}
+      </a>
+    }
   }
 </mat-menu>

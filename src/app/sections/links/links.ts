@@ -27,6 +27,7 @@ export class LinksSection {
         },
         { name: 'ΥΠΑ', url: 'https://www.ypa.gr/', description: 'Υπηρεσία Πολιτικής Αεροπορίας' },
         { name: 'ΑΠΑ', url: 'https://www.hcaa.gov.gr/', description: 'Αρχή Πολιτικής Αεροπορίας' },
+        { name: 'FAI', url: 'https://www.fai.org/', description: 'Παγκόσμια Αεραθλητική Ομοσπονδία' },
         { name: 'ΕΛΑΟ', url: 'https://www.elao.website/', description: 'Ελληνική Αεραθλητική Ομοσπονδία' },
         {
           name: 'AOPA Ελλάδας',

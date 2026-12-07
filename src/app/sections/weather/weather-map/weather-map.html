@@ -9,7 +9,7 @@
     <mat-icon>arrow_back</mat-icon>
     <span class="return-text">Επιστροφή <span class="return-label">στην κύρια σελίδα</span></span>
   </button>
-  <h2 id="weather-map-title">Χάρτης αεροδρομίων</h2>
+  <h2 id="weather-map-title">Αεροδρόμια / Πεδία</h2>
   <button
     type="button"
     mat-stroked-button
@@ -26,7 +26,7 @@
   <mat-dialog-content id="weather-map-disclaimer-dialog-text">
     <strong>Οι πληροφορίες του χάρτη παρέχονται αποκλειστικά για ενημερωτικούς σκοπούς.</strong>
     Έχει καταβληθεί κάθε προσπάθεια για την ακρίβεια των πληροφοριών. Για τον σχεδιασμό πτήσης, συμβουλευτείτε το ισχύον AIP Ελλάδας, τα σχετικά NOTAM και τις λοιπές
-    επίσημες αεροναυτικές πληροφορίες της Υπηρεσίας Πολιτικής Αεροπορίας.
+    επίσημες αεροναυτικές πληροφορίες της Υπηρεσίας Πολιτικής Αεροπορίας. <br/>
     Η Αερολέσχη Λάρισας ουδεμία ευθύνη φέρει για τυχόν ζημίες ή ατυχήματα που μπορεί να προκύψουν από τη χρήση των πληροφοριών του χάρτη.
   </mat-dialog-content>
   <mat-dialog-actions align="end">
@@ -133,7 +133,7 @@
     @let active = selected();
     @let query = locationQuery();
     <div class="weather-map-field">
-      <label id="weather-location-label" for="weather-location">Τοποθεσία</label>
+      <label id="weather-location-label" for="weather-location">Αεροδρόμιο / Πεδίο</label>
       <div
         class="weather-location-search"
         matAutocompleteOrigin

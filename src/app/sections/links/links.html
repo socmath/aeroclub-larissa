@@ -1,20 +1,17 @@
-<section id="links" class="links">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Χρήσιμοι Σύνδεσμοι</h2>
-    </div>
+<section id="links" class="links" aria-labelledby="links-title">
+  <div class="container-text">
+    <h2 id="links-title">Χρήσιμοι Σύνδεσμοι</h2>
 
-    <div class="links-container">
-      <div class="links-card">
-        @for (category of categories; track category.title) {
-          <div class="panel">
-            <h4 class="panel-title"><mat-icon>{{ category.icon }}</mat-icon> {{ category.title }}</h4>
-            <div class="panel-body">
-              <app-link-list [links]="category.links" />
-            </div>
-          </div>
-        }
-      </div>
+    <div class="links-grid">
+      @for (category of categories; track category.title) {
+        <div class="link-category">
+          <h3>
+            <mat-icon>{{ category.icon }}</mat-icon>
+            {{ category.title }}
+          </h3>
+          <app-link-list [links]="category.links" />
+        </div>
+      }
     </div>
   </div>
 </section>

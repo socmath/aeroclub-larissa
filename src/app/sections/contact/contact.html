@@ -1,15 +1,13 @@
-<section id="contact" class="contact">
+<section id="contact" class="contact" aria-labelledby="contact-title">
   <div class="container-text">
-    <div class="section-header">
-      <h2 class="section-title">Επικοινωνία</h2>
-    </div>
+    <h2 id="contact-title">Επικοινωνία</h2>
 
     <div class="contact-content">
       <div class="contact-info">
         <div class="contact-item" appReveal>
           <div class="contact-icon"><mat-icon>place</mat-icon></div>
           <div class="contact-details">
-            <h4>Τοποθεσία</h4>
+            <h3>Τοποθεσία</h3>
             <p>Πεδίο Τερψιθέας<br />41500 Λάρισα</p>
           </div>
         </div>
@@ -17,7 +15,7 @@
         <div class="contact-item" appReveal>
           <div class="contact-icon"><mat-icon>phone</mat-icon></div>
           <div class="contact-details">
-            <h4>Τηλέφωνο</h4>
+            <h3>Τηλέφωνο</h3>
             <p class="contact-line">
               <a class="contact-value" [href]="'tel:' + phone.replaceAll(' ', '')">{{ phone }}</a>
               <button
@@ -37,7 +35,7 @@
         <div class="contact-item" appReveal>
           <div class="contact-icon"><mat-icon>email</mat-icon></div>
           <div class="contact-details">
-            <h4>Email</h4>
+            <h3>Email</h3>
             <p class="contact-line">
               <a class="contact-value" [href]="'mailto:' + email">{{ email }}</a>
               <button
@@ -56,15 +54,13 @@
       </div>
 
       <div class="map-container">
-        <div class="map-wrapper">
-          <iframe
-            [src]="mapUrl"
-            title="Google Map - Aeroclub Larissa (39.6552, 22.3408)"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <iframe
+          [src]="mapUrl"
+          title="Χάρτης του πεδίου Τερψιθέας"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
   </div>
