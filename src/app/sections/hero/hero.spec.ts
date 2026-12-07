@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { AirportWeatherService } from '../weather/airport-weather.service';
 import { WeatherSection } from '../weather/weather';
 import { LARISSA_AIRPORT } from '../weather/weather-locations';
@@ -19,7 +19,7 @@ describe('Homepage weather', () => {
     vi.unstubAllGlobals();
   });
 
-  it('updates both forecast cards from one request while keeping the airport report visible', () => {
+  it('updates both forecast cards from one request while keeping the airport report visible', async () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       'IntersectionObserver',
@@ -36,6 +36,7 @@ describe('Homepage weather', () => {
     };
     const publishedAt = new Date('2026-01-02T18:20:00Z');
     TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Manual,
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -73,6 +74,13 @@ describe('Homepage weather', () => {
     fixture.detectChanges();
     expect(page.querySelector('.weather-metar code')?.textContent).toBe(airport.metar);
     expect(page.querySelector('.weather-temperature')).toBeNull();
+    for (const block of await fixture.getDeferBlocks()) {
+      await block.render(DeferBlockState.Complete);
+    }
+    expect(page.querySelector('.weather-metar app-metar-pressure')).toBeNull();
+    expect(page.querySelector('app-weather app-metar-pressure')?.textContent).toMatch(
+      /QNH\s*1029 hPa.*Ύψος πυκνότητας\s*≈ -1900 ft/s,
+    );
 
     vi.advanceTimersByTime(0);
     flushForecast(18.2, 3);

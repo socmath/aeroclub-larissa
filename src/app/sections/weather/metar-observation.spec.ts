@@ -43,11 +43,13 @@ describe('METAR observation view', () => {
     const components = view.querySelectorAll('.runway-components li');
     expect(components[0].textContent).toMatch(/Ούριος 5 kt\s*· Πλάγιος 6 kt\s+από αριστερά/);
     expect(components[1].textContent).toMatch(/Μετωπικός 5 kt\s*· Πλάγιος 6 kt\s+από δεξιά/);
+    expect(view.querySelector('app-metar-pressure')?.textContent).toContain('≈ -600 ft');
 
     fixture.componentRef.setInput('runwayWind', { runways, onSite: false });
     fixture.detectChanges();
     expect(view.querySelector('.runway-axis-end')).not.toBeNull();
     expect(view.querySelector('.runway-components')).toBeNull();
+    expect(view.querySelector('app-metar-pressure')?.textContent).toContain('≈ -600 ft');
 
     fixture.componentRef.setInput('runwayWind', {
       runways: [{ designator: '09/27' }],
@@ -105,6 +107,11 @@ describe('METAR observation view', () => {
     expect(card.querySelector('.summary-values')?.textContent).toContain('≥ 10 km');
     expect(card.querySelector('.sky')?.textContent).toContain('3000 ft AGL');
     expect(card.querySelector('.measurements')?.textContent).toContain('≈ 32%');
+    const pressure = card.querySelector('app-metar-pressure')!;
+    expect([...pressure.querySelectorAll('dd')].map((item) => item.textContent?.trim())).toEqual([
+      '1030 hPa',
+      '≈ -600 ft',
+    ]);
     expect(card.querySelector('.indicators')).toBeNull();
     expect(card.querySelector('.metar-trend')?.textContent).toContain(
       'Δεν αναμένεται σημαντική αλλαγή',
@@ -128,6 +135,7 @@ describe('METAR observation view', () => {
     fixture.detectChanges();
 
     expect(card.querySelector('.category')?.textContent).toBe('LIFR');
+    expect(pressure.textContent).toContain('≈ -300 ft');
     expect(indicator('Καταιγίδα')?.getAttribute('data-state')).toBe('vicinity');
     expect(indicator('Καταιγίδα')?.textContent).toContain('Στην περιοχή');
     expect(indicator('Βροχή / ψιχάλα')?.getAttribute('data-state')).toBe('observed');
@@ -153,6 +161,10 @@ describe('METAR observation view', () => {
     setMetar('METAR LGLR 041335Z 32008KT CAVOK 02/M02 Q1006 RMK SNOCLO WS ALL RWY=');
     expect(indicator('CAVOK')?.getAttribute('data-state')).toBe('observed');
     expect(card.querySelectorAll('.indicators li')).toHaveLength(1);
+
+    setMetar('METAR LGLR 041335Z 32008KT CAVOK ///02 Q1006=');
+    expect(pressure.textContent).toContain('1006 hPa');
+    expect(pressure.textContent).not.toContain('Ύψος πυκνότητας');
 
     setMetar(report);
     expect(card.querySelector('.indicators')).toBeNull();

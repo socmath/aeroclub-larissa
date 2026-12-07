@@ -70,42 +70,39 @@
     report.dewPoint !== null ||
     report.pressure
   ) {
-    <dl class="measurements" aria-label="Πρόσθετα στοιχεία παρατήρησης">
-      @if (age(); as elapsed) {
-        <div>
-          <dt><mat-icon>schedule</mat-icon> Ηλικία δελτίου</dt>
-          <dd>{{ elapsed }}</dd>
-        </div>
+    <div class="measurements" role="group" aria-label="Πρόσθετα στοιχεία παρατήρησης">
+      <dl class="observation-values">
+        @if (age(); as elapsed) {
+          <div>
+            <dt><mat-icon>schedule</mat-icon> Ηλικία δελτίου</dt>
+            <dd>{{ elapsed }}</dd>
+          </div>
+        }
+        @if (sunEvent(); as sun) {
+          <div title="Εκτίμηση σε ώρα Ελλάδας">
+            <dt>
+              <mat-icon>{{ sun.icon }}</mat-icon> {{ sun.label }} (ώρα Ελλάδας)
+            </dt>
+            <dd>{{ sun.text }}</dd>
+          </div>
+        }
+        @if (humidity() !== null) {
+          <div title="Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR">
+            <dt><mat-icon>water_drop</mat-icon> Σχετική υγρασία</dt>
+            <dd>≈ {{ humidity() }}%</dd>
+          </div>
+        }
+        @if (report.dewPoint !== null) {
+          <div>
+            <dt><mat-icon>opacity</mat-icon> Σημείο δρόσου</dt>
+            <dd>{{ report.dewPoint }} °C</dd>
+          </div>
+        }
+      </dl>
+      @if (report.pressure) {
+        <app-metar-pressure [observation]="report" [stationCode]="location()?.code ?? null" />
       }
-      @if (sunEvent(); as sun) {
-        <div title="Εκτίμηση σε ώρα Ελλάδας">
-          <dt>
-            <mat-icon>{{ sun.icon }}</mat-icon> {{ sun.label }} (ώρα Ελλάδας)
-          </dt>
-          <dd>{{ sun.text }}</dd>
-        </div>
-      }
-      @if (humidity() !== null) {
-        <div title="Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR">
-          <dt><mat-icon>water_drop</mat-icon> Σχετική υγρασία</dt>
-          <dd>≈ {{ humidity() }}%</dd>
-        </div>
-      }
-      @if (report.dewPoint !== null) {
-        <div>
-          <dt><mat-icon>opacity</mat-icon> Σημείο δρόσου</dt>
-          <dd>{{ report.dewPoint }} °C</dd>
-        </div>
-      }
-      @if (report.pressure; as pressure) {
-        <div>
-          <dt>
-            <mat-icon>speed</mat-icon> {{ pressure.endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}
-          </dt>
-          <dd>{{ pressure }}</dd>
-        </div>
-      }
-    </dl>
+    </div>
   }
 
   @let reported = indicators();

@@ -5,8 +5,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { interval, map } from 'rxjs';
 import { AviationConditionsView } from './aviation-conditions';
 import { cloudCeiling, MetarObservation } from './aviation-report';
-import { AviationLocation, flightCategory, solarDays, weatherAt } from './aviation-weather';
+import { flightCategory, solarDays, weatherAt } from './aviation-weather';
+import { MetarPressure } from './metar-pressure';
 import type { RunwayWindContext } from './runway-wind';
+import type { WeatherLocation } from './weather-locations';
 
 const MINUTE_MS = 60_000;
 const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
@@ -39,13 +41,13 @@ interface Indicator {
 
 @Component({
   selector: 'app-metar-observation',
-  imports: [DatePipe, MatIconModule, AviationConditionsView],
+  imports: [DatePipe, MatIconModule, AviationConditionsView, MetarPressure],
   templateUrl: './metar-observation.html',
   styleUrl: './metar-observation.scss',
 })
 export class MetarObservationView {
   readonly observation = input.required<MetarObservation>();
-  readonly location = input.required<AviationLocation | null>();
+  readonly location = input.required<WeatherLocation | null>();
   readonly runwayWind = input<RunwayWindContext | null>(null);
 
   protected readonly conditions = computed(() => this.observation().conditions);

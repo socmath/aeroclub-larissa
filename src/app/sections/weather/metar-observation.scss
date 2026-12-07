@@ -160,7 +160,7 @@
   background: #f8fbfd;
 }
 
-.measurements,
+.observation-values,
 .indicators > ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
@@ -168,7 +168,18 @@
 }
 
 .measurements {
+  display: grid;
+  gap: 0.35rem;
   align-content: start;
+}
+
+.observation-values {
+  margin: 0;
+  align-content: start;
+
+  &:empty {
+    display: none;
+  }
 
   > div {
     display: grid;

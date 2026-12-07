@@ -22,6 +22,7 @@ const CLOUD_AMOUNTS = {
   OVC: '8/8',
   VV: null,
 };
+const HPA_PER_INHG = 33.8638866667;
 
 interface CloudLayer {
   code: string;
@@ -54,6 +55,7 @@ export interface MetarObservation {
   temperature: number | null;
   dewPoint: number | null;
   pressure: string | null;
+  pressureHpa: number | null;
   cavok: boolean;
   snowClosure: boolean;
   windShear: readonly string[];
@@ -81,6 +83,8 @@ export function readMetar(report: string, reference: Date): MetarObservation {
   const time = /\b(\d{2})(\d{2})(\d{2})Z\b/.exec(observation);
   const temperature = observation.match(/(?:^|\s)(M?\d{2}|\/\/)\/(M?\d{2}|\/\/)?(?=\s|$)/);
   const pressure = observation.match(/(?:^|\s)([QA])(\d{4})(?=\s|$)/);
+  const pressureValue = pressure ? Number(pressure[2]) : null;
+  const pressureInHg = pressure?.[1] === 'A';
 
   return {
     time: time ? resolveReportTime(reference, time[1], time[2], time[3]) : null,
@@ -95,11 +99,14 @@ export function readMetar(report: string, reference: Date): MetarObservation {
     trend: readMetarTrend(trends),
     temperature: readDegrees(temperature?.[1]),
     dewPoint: readDegrees(temperature?.[2]),
-    pressure: pressure
-      ? pressure[1] === 'Q'
-        ? Number(pressure[2]) + ' hPa'
-        : (Number(pressure[2]) / 100).toFixed(2) + ' inHg'
-      : null,
+    pressure:
+      pressureValue === null
+        ? null
+        : pressureInHg
+          ? (pressureValue / 100).toFixed(2) + ' inHg'
+          : pressureValue + ' hPa',
+    pressureHpa:
+      pressureValue !== null && pressureInHg ? (pressureValue / 100) * HPA_PER_INHG : pressureValue,
   };
 }
 
