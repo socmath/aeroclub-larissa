@@ -51,6 +51,10 @@ function localFieldRank(id: string): number {
   return index < 0 ? LOCAL_FIELDS.length : index;
 }
 
+const SORTED_AIRFIELDS = [...AIRFIELD_CATALOG].sort(
+  (a, b) => localFieldRank(a.id) - localFieldRank(b.id) || LOCATION_ORDER.compare(a.name, b.name),
+);
+
 function normalizeSearchText(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ');
 }
@@ -86,10 +90,7 @@ export class WeatherMap {
   protected readonly filter = signal<AirfieldFilter>('all');
   protected readonly airfields = computed(() => {
     const filter = this.filter();
-    return AIRFIELD_CATALOG.filter((airfield) => matchesAirfieldFilter(airfield, filter)).sort(
-      (a, b) =>
-        localFieldRank(a.id) - localFieldRank(b.id) || LOCATION_ORDER.compare(a.name, b.name),
-    );
+    return SORTED_AIRFIELDS.filter((airfield) => matchesAirfieldFilter(airfield, filter));
   });
   protected readonly field = TERPSITHEA;
   protected readonly selected = linkedSignal<readonly Airfield[], Airfield | null>({

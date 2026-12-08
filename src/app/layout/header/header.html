@@ -20,8 +20,8 @@
           <a
             mat-button
             class="nav-link"
-            [class.active]="scroll.activeSection() === s.id"
-            [attr.aria-current]="scroll.activeSection() === s.id ? 'location' : null"
+            [class.active]="activeSection() === s.id"
+            [attr.aria-current]="activeSection() === s.id ? 'location' : null"
             [href]="'/#' + s.id"
             (click)="go($event, s.id)"
           >
@@ -31,11 +31,11 @@
             <a
               mat-button
               class="nav-link"
-              [href]="airportMap.href"
-              aria-haspopup="dialog"
-              (click)="openMap($event)"
+              routerLink="/airports"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
             >
-              {{ airportMap.label }}
+              Αεροδρόμια / Πεδία
             </a>
           }
         }
@@ -56,7 +56,6 @@
       }
 
       <button
-        #menuButton
         mat-icon-button
         class="menu-button"
         type="button"
@@ -72,7 +71,7 @@
   @for (s of sections; track s.id) {
     <a
       mat-menu-item
-      [attr.aria-current]="scroll.activeSection() === s.id ? 'location' : null"
+      [attr.aria-current]="activeSection() === s.id ? 'location' : null"
       [href]="'/#' + s.id"
       (click)="go($event, s.id)"
     >
@@ -81,11 +80,11 @@
     @if (s.id === 'weather') {
       <a
         mat-menu-item
-        [href]="airportMap.href"
-        aria-haspopup="dialog"
-        (click)="openMap($event, true)"
+        routerLink="/airports"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
       >
-        {{ airportMap.label }}
+        Αεροδρόμια / Πεδία
       </a>
     }
   }

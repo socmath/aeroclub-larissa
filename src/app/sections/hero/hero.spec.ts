@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component, signal } from '@angular/core';
 import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AirportWeatherService } from '../weather/airport-weather.service';
 import { WeatherSection } from '../weather/weather';
 import { LARISSA_AIRPORT } from '../weather/weather-locations';
@@ -40,6 +41,7 @@ describe('Homepage weather', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         {
           provide: AirportWeatherService,
           useValue: {
@@ -73,6 +75,7 @@ describe('Homepage weather', () => {
 
     fixture.detectChanges();
     expect(page.querySelector('#weather-title')?.textContent).toBe('Καιρός πεδίου Τερψιθέας');
+    expect(page.querySelector('#airport-map a')?.getAttribute('href')).toBe('/airports');
     expect(page.querySelector('.weather-metar code')?.textContent).toBe(airport.metar);
     expect(page.querySelector('.weather-temperature')).toBeNull();
     for (const block of await fixture.getDeferBlocks()) {

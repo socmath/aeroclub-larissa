@@ -1,15 +1,9 @@
 <header class="weather-map-header">
-  <button
-    type="button"
-    mat-button
-    mat-dialog-close
-    class="weather-map-back"
-    aria-label="Επιστροφή στην κύρια σελίδα"
-  >
+  <a mat-button href="/#airport-map" class="weather-map-back" aria-label="Επιστροφή στην κύρια σελίδα">
     <mat-icon>arrow_back</mat-icon>
-    <span class="return-text">Επιστροφή <span class="return-label">στην κύρια σελίδα</span></span>
-  </button>
-  <h2 id="weather-map-title">Αεροδρόμια / Πεδία</h2>
+    <span class="return-text">Επιστροφή</span>
+  </a>
+  <h1>Αεροδρόμια / Πεδία προσγείωσης</h1>
   <button
     type="button"
     mat-stroked-button
@@ -42,6 +36,27 @@
       role="region"
       aria-label="Διαδραστικός χάρτης αεροδρομίων και πεδίων"
     ></div>
+    <div class="weather-map-top">
+      <div class="weather-map-brand">
+        <img src="assets/aeroclub-logo.svg" alt="" width="32" height="32" />
+        <span>ΑΕΡΟΛΕΣΧΗ<br />ΛΑΡΙΣΑΣ</span>
+      </div>
+      @if (mapStatus() !== 'ready') {
+        <p class="map-status" role="status">
+          @switch (mapStatus()) {
+            @case ('loading') {
+              Φόρτωση χάρτη…
+            }
+            @case ('partial') {
+              Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.
+            }
+            @case ('unavailable') {
+              Δεν ήταν δυνατή η φόρτωση του χάρτη.
+            }
+          }
+        </p>
+      }
+    </div>
     @if (satelliteAvailable()) {
       @let satellite = satelliteEnabled();
       <button
@@ -97,21 +112,6 @@
         <mat-icon>filter_center_focus</mat-icon>
       </button>
     </div>
-    @if (mapStatus() !== 'ready') {
-      <p class="map-status" role="status">
-        @switch (mapStatus()) {
-          @case ('loading') {
-            Φόρτωση χάρτη…
-          }
-          @case ('partial') {
-            Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.
-          }
-          @case ('unavailable') {
-            Δεν ήταν δυνατή η φόρτωση του χάρτη.
-          }
-        }
-      </p>
-    }
   </div>
 
   <aside class="weather-map-sidebar" aria-label="Κατάλογος αεροδρομίων και καιρός">
@@ -202,14 +202,14 @@
 
     @if (active) {
       <section class="location-weather" aria-labelledby="selected-location-title">
-        <h3 id="selected-location-title" aria-live="polite">
+        <h2 id="selected-location-title" aria-live="polite">
           {{ active.name }}{{ active.code ? ' (' + active.code + ')' : '' }}
-        </h3>
+        </h2>
         <app-airfield-details [airfield]="active" />
 
         <div class="location-reports">
           @if (active.id === field.id) {
-            <h4>Τοπική πρόγνωση</h4>
+            <h3>Τοπική πρόγνωση</h3>
             <app-field-forecast [state]="forecast()" />
           }
 

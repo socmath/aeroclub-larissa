@@ -38,11 +38,14 @@ describe('METAR observation view', () => {
     expect(header.querySelector('.wind-summary')?.textContent).toMatch(/Άνεμος\s*8 kt/);
     const button = header.querySelectorAll<HTMLButtonElement>('.runway-options button')[1];
     expect(button.textContent?.trim()).toBe('08C/26C');
+    const previousLabels = view.querySelectorAll('.runway-end-label');
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-pressed')).toBe('true');
     const labels = view.querySelectorAll('.runway-end-label');
     expect([...labels].map((label) => label.textContent?.trim())).toEqual(['08C', '26C']);
+    expect(labels[0]).toBe(previousLabels[0]);
+    expect(labels[1]).toBe(previousLabels[1]);
     expect(view.querySelector('.runway-axis')?.getAttribute('transform')).toBe('rotate(262)');
     expect(cardinalPoints()).toEqual(['Β', 'Ν']);
     expect(view.querySelector('.headwind-end')?.textContent?.trim()).toBe('26C');

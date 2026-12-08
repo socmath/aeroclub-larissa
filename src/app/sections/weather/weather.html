@@ -26,20 +26,11 @@
           <p>Δείτε στοιχεία αεροδρομίων και πεδίων, διαδρόμους και διαθέσιμα δελτία METAR/TAF.</p>
         </div>
       </div>
-      <button
-        type="button"
-        mat-flat-button
-        aria-haspopup="dialog"
-        [attr.aria-disabled]="openingMap() ? 'true' : null"
-        (click)="openMap()"
-      >
+      <a mat-flat-button routerLink="/airports">
         Άνοιγμα χάρτη
         <mat-icon iconPositionEnd>arrow_forward</mat-icon>
-      </button>
+      </a>
     </div>
-    @if (mapError()) {
-      <p class="map-error" role="status">Ο χάρτης δεν άνοιξε. Δοκιμάστε ξανά.</p>
-    }
 
     <nav class="meteo-services" aria-label="Μετεωρολογικές υπηρεσίες">
       <span>Μετεωρολογικές υπηρεσίες</span>

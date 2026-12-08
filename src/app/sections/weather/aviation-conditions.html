@@ -62,7 +62,7 @@
                 height="248"
                 rx="5"
               />
-              @for (end of diagram.ends; track end; let first = $first) {
+              @for (end of diagram.ends; track $index; let first = $first) {
                 <g [attr.transform]="first ? null : 'rotate(180)'">
                   <path class="runway-threshold" d="M-12 -117v11m8-11v11m8-11v11m8-11v11" />
                   <text

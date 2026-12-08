@@ -29,7 +29,7 @@
 </dl>
 
 @if (runways().length) {
-  <h4>Διάδρομοι</h4>
+  <h3>Διάδρομοι</h3>
   <ul class="runways">
     @for (runway of runways(); track runway.designator) {
       <li>
@@ -71,7 +71,7 @@
 }
 
 @if (field.frequencies.length) {
-  <h4>Συχνότητες</h4>
+  <h3>Συχνότητες</h3>
   <ul class="frequencies">
     @for (frequency of field.frequencies; track $index) {
       <li>{{ frequency.service }} · {{ frequency.value }}</li>
