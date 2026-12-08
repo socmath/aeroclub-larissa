@@ -19,6 +19,7 @@
               <app-metar-observation
                 [observation]="observed"
                 [location]="reports ?? null"
+                [referenceAirfieldId]="referenceAirfieldId()"
                 [runwayWind]="runwayWind()"
               />
             }

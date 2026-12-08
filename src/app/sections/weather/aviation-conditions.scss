@@ -43,6 +43,7 @@
   --dial-background: #153654;
   --wind-text: #d6e7f2;
 
+  min-width: 0;
   background: var(--dial-background);
   color: #f3f8ff;
 }
@@ -59,83 +60,99 @@
   color: #173c58;
 }
 
-.compass {
+.wind-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.wind-summary,
+.wind-speed {
   display: grid;
-  position: relative;
-  place-items: center;
-  width: min(100% - 1rem, 11rem);
+  gap: 0.15rem;
+}
+
+.compass {
+  display: block;
+  width: min(100%, 14rem);
   aspect-ratio: 1;
-  margin: 0.65rem auto;
-  border: 1px solid var(--dial-line);
-  border-radius: 50%;
+  margin: 0.35rem auto 0.25rem;
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 5%;
-    border-radius: 50%;
-    background: repeating-conic-gradient(var(--dial-tick) 0deg 1deg, transparent 1deg 10deg);
-    mask: radial-gradient(circle, transparent 65%, #000 66%);
-  }
-
-  small {
-    position: absolute;
-    color: var(--dial-label);
-    font-size: 0.7rem;
-    line-height: 1;
-  }
-
-  strong {
-    position: relative;
-    padding-inline: 0.3em;
-    background: var(--dial-background);
-    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  text {
+    dominant-baseline: central;
+    text-anchor: middle;
   }
 }
 
-.north {
-  top: 14%;
+.compass-ring {
+  fill: none;
+  stroke: var(--dial-line);
+  stroke-width: 14;
 }
 
-.east {
-  right: 14%;
+.cardinal-point {
+  fill: var(--dial-label);
+  font-size: 30px;
+  font-weight: 750;
 }
 
-.south {
-  bottom: 14%;
+.runway-strip {
+  fill: color-mix(in srgb, var(--dial-line) 45%, var(--dial-background));
 }
 
-.west {
-  left: 14%;
-}
-
-.bearing,
-.runway-axis-end {
-  position: absolute;
-  inset: 0;
-}
-
-.runway-axis-end {
-  color: var(--dial-label);
-  background: linear-gradient(currentColor, currentColor) center 9% / 2px 46% no-repeat;
+.runway-threshold {
+  stroke: var(--dial-label);
+  stroke-width: 3.5;
 }
 
 .runway-end-label {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% -50%;
-  background: var(--dial-background);
-  font-size: 0.62rem;
-  font-weight: 700;
-  line-height: 1;
+  fill: var(--dial-label);
+  font-size: 14px;
+  font-weight: 650;
+
+  &.headwind-end {
+    fill: var(--dial-needle);
+    font-weight: 800;
+  }
+}
+
+.headwind-chevrons {
+  fill: none;
+  stroke: var(--dial-needle);
+  stroke-width: 3.5;
+}
+
+.wind-sector {
+  fill: var(--dial-needle);
+  opacity: 0.2;
+}
+
+.wind-arrow {
+  fill: var(--dial-needle);
+  stroke: var(--dial-needle);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.direction-badge {
+  fill: var(--dial-background);
+  stroke: var(--dial-needle);
+  stroke-width: 2.5;
+}
+
+.direction-reading {
+  fill: currentColor;
+  font-size: 17px;
+  font-weight: 750;
 }
 
 .runway-options {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
   gap: 0.25rem;
-  margin: 0.4rem 0 0.85rem;
 
   button {
     padding: 0.25rem 0.4rem;
@@ -160,33 +177,27 @@
   list-style: none;
 }
 
-.bearing mat-icon {
-  position: absolute;
-  top: 11%;
-  left: 50%;
-  width: 1em;
-  height: 1em;
-  transform: translateX(-50%);
-  color: var(--dial-needle);
-  font-size: 2rem;
-}
-
 .wind-values,
+.wind-speed,
 .runway-components {
   color: var(--wind-text);
   font-size: 0.78rem;
 }
 
 .wind-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.55rem;
-  justify-content: center;
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+  text-align: center;
 }
 
-.wind-speed {
-  position: absolute;
-  clip-path: inset(50%);
+.wind-speed strong {
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.runway-caption {
+  margin-block-start: 0.5rem;
 }
 
 .measurements {

@@ -133,7 +133,7 @@ export function matchesAirfieldFilter(airfield: Airfield, filter: AirfieldFilter
   }
 }
 
-function greatCircleDistanceKm(from: Coordinates, to: Coordinates): number {
+export function greatCircleDistanceKm(from: Coordinates, to: Coordinates): number {
   const radians = Math.PI / 180;
   const latitudeDelta = ((to.latitude - from.latitude) * radians) / 2;
   const longitudeDelta = ((to.longitude - from.longitude) * radians) / 2;

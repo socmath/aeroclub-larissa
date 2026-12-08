@@ -16,6 +16,7 @@ import { readTaf } from './taf-timeline';
 export class AirportReports {
   readonly airportId = input.required<string>();
   readonly availableOnly = input(false);
+  readonly referenceAirfieldId = input<string | null>(null);
   readonly runwayWind = input<RunwayWindContext | null>(null);
 
   protected readonly state = inject(AirportWeatherService).state;

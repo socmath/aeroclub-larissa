@@ -225,7 +225,11 @@
             <app-airport-reports
               [airportId]="nearby.station.id"
               [availableOnly]="true"
-              [runwayWind]="{ runways: active.runways, onSite: nearby.onSite }"
+              [runwayWind]="{
+                runways: active.runways,
+                onSite: nearby.onSite,
+                stationDistanceKm: nearby.distanceKm,
+              }"
             />
           } @else {
             <p class="station-status" role="status">

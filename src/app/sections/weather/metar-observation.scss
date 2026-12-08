@@ -167,19 +167,9 @@
   gap: 0.35rem;
 }
 
-.measurements {
-  display: grid;
-  gap: 0.35rem;
-  align-content: start;
-}
-
 .observation-values {
   margin: 0;
   align-content: start;
-
-  &:empty {
-    display: none;
-  }
 
   > div {
     display: grid;

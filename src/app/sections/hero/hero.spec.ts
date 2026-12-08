@@ -72,14 +72,27 @@ describe('Homepage weather', () => {
     };
 
     fixture.detectChanges();
+    expect(page.querySelector('#weather-title')?.textContent).toBe('Καιρός πεδίου Τερψιθέας');
     expect(page.querySelector('.weather-metar code')?.textContent).toBe(airport.metar);
     expect(page.querySelector('.weather-temperature')).toBeNull();
     for (const block of await fixture.getDeferBlocks()) {
       await block.render(DeferBlockState.Complete);
     }
     expect(page.querySelector('.weather-metar app-metar-pressure')).toBeNull();
-    expect(page.querySelector('app-weather app-metar-pressure')?.textContent).toMatch(
-      /QNH\s*1029 hPa.*Ύψος πυκνότητας\s*≈ -1900 ft/s,
+    const observed = page.querySelector('#metar')!;
+    expect(observed.querySelector('.report-code')?.textContent).toBe(airport.metar);
+    expect(
+      [...observed.querySelectorAll('.runway-end-label')].map((label) => label.textContent?.trim()),
+    ).toEqual(['17', '35']);
+    expect(observed.querySelector('.runway-caption')?.textContent).toContain(
+      'Άνεμος κοντινού σταθμού',
+    );
+    expect(observed.querySelector('.runway-components')).toBeNull();
+    const pressure = observed.querySelector('.wind app-metar-pressure')!;
+    expect(pressure.querySelector('dd')?.textContent).toBe('1029 hPa');
+    expect(pressure.querySelector('.nearby-station small')?.textContent).toBe('LGLR - 10.6 km');
+    expect(observed.querySelector('.measurements')?.textContent).toMatch(
+      /Ύψος πυκνότητας\s*≈ -1900 ft/,
     );
 
     vi.advanceTimersByTime(0);

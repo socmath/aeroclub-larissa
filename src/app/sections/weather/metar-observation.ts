@@ -6,9 +6,11 @@ import { interval, map } from 'rxjs';
 import { AviationConditionsView } from './aviation-conditions';
 import { cloudCeiling, MetarObservation } from './aviation-report';
 import { flightCategory, solarDays, weatherAt } from './aviation-weather';
+import { densityAltitudeFt } from './density-altitude';
 import { MetarPressure } from './metar-pressure';
 import type { RunwayWindContext } from './runway-wind';
 import type { WeatherLocation } from './weather-locations';
+import { AIRFIELD_CATALOG, greatCircleDistanceKm } from './weather-map/airfield-catalog';
 
 const MINUTE_MS = 60_000;
 const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
@@ -48,10 +50,38 @@ interface Indicator {
 export class MetarObservationView {
   readonly observation = input.required<MetarObservation>();
   readonly location = input.required<WeatherLocation | null>();
+  readonly referenceAirfieldId = input<string | null>(null);
   readonly runwayWind = input<RunwayWindContext | null>(null);
 
   protected readonly conditions = computed(() => this.observation().conditions);
+  protected readonly runwayContext = computed(() => {
+    const context = this.runwayWind();
+    if (context) return context;
+
+    const station = this.location();
+    const referenceId = this.referenceAirfieldId();
+    const field = AIRFIELD_CATALOG.find(({ id }) => id === (referenceId ?? station?.id));
+    if (!field) return null;
+
+    const onSite =
+      !referenceId ||
+      field.id === station?.id ||
+      (!!field.icaoCode && field.icaoCode !== 'ZZZZ' && field.icaoCode === station?.code);
+    return {
+      runways: field.runways,
+      onSite,
+      stationDistanceKm: !onSite && station ? greatCircleDistanceKm(field.position, station) : null,
+    };
+  });
   protected readonly ceiling = computed(() => cloudCeiling(this.conditions().sky));
+  protected readonly densityAltitude = computed(() =>
+    densityAltitudeFt(this.observation(), this.location()?.code ?? null),
+  );
+  protected readonly densityAltitudeTitle = computed(() =>
+    this.observation().dewPoint === null
+      ? 'Εκτίμηση για τον σταθμό METAR με παραδοχή ξηρού αέρα'
+      : 'Εκτίμηση για τον σταθμό METAR με βάση και το σημείο δρόσου',
+  );
   protected readonly category = computed(() => flightCategory(this.conditions(), this.ceiling()));
   protected readonly trendEndsAt = computed(() => {
     const time = this.observation().time;

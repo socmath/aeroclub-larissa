@@ -1,55 +1,66 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import type { MetarObservation } from './aviation-report';
-import { densityAltitudeFt } from './density-altitude';
 
 @Component({
   selector: 'app-metar-pressure',
-  imports: [MatIconModule],
+  imports: [DecimalPipe, MatIconModule],
   template: `
-    @if (observation().pressure; as pressure) {
-      <dl>
-        <div>
-          <dt>
-            <mat-icon>speed</mat-icon> {{ pressure.endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}
-          </dt>
-          <dd>{{ pressure }}</dd>
-        </div>
-        @let altitude = densityAltitude();
-        @if (altitude !== null) {
-          <div [title]="estimateTitle()">
-            <dt><mat-icon>height</mat-icon> Ύψος πυκνότητας</dt>
-            <dd>≈ {{ altitude }} ft</dd>
-          </div>
+    <dl>
+      <dt>
+        <mat-icon>speed</mat-icon>
+        {{ pressure().endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}
+      </dt>
+      <dd>{{ pressure() }}</dd>
+    </dl>
+    @if (nearby(); as station) {
+      @let code = icaoCode();
+      @let distance = station.distanceKm | number: '1.0-1';
+      @let distanceLabel = distance === null ? '' : distance + ' km';
+      @let details = code && distanceLabel ? code + ' - ' + distanceLabel : code || distanceLabel;
+      <p class="nearby-station">
+        <span>Κοντινός σταθμός METAR</span>
+        @if (details) {
+          <small>{{ details }}</small>
         }
-      </dl>
+      </p>
     }
   `,
   styles: `
     :host {
       display: block;
+      margin-block-start: 0.6rem;
+      padding-block-start: 0.6rem;
+      border-block-start: 1px solid var(--dial-tick);
+      color: var(--wind-text);
     }
 
     dl {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.35rem;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: baseline;
+      gap: 0.2rem 0.55rem;
       margin: 0;
-    }
-
-    dl > div {
-      display: grid;
-      align-content: start;
-      gap: 0.15rem;
-      padding: 0.4rem 0.45rem;
     }
 
     dt {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.28rem;
-      color: #47647c;
+      gap: 0.12rem 0.28rem;
       font-size: 0.77rem;
+      font-weight: 650;
+    }
+
+    .nearby-station {
+      display: grid;
+      gap: 0.1rem;
+      margin: 0.12rem 0 0;
+      font-size: 0.72rem;
+    }
+
+    .nearby-station small {
+      font-size: 0.65rem;
     }
 
     mat-icon {
@@ -63,19 +74,16 @@ import { densityAltitudeFt } from './density-altitude';
       margin: 0;
       font-size: 1rem;
       font-weight: 750;
+      white-space: nowrap;
     }
   `,
 })
 export class MetarPressure {
-  readonly observation = input.required<MetarObservation>();
-  readonly stationCode = input.required<string | null>();
+  readonly pressure = input.required<string>();
+  readonly nearby = input<{ code: string | null; distanceKm: number | null } | null>(null);
 
-  protected readonly densityAltitude = computed(() =>
-    densityAltitudeFt(this.observation(), this.stationCode()),
-  );
-  protected readonly estimateTitle = computed(() =>
-    this.observation().dewPoint === null
-      ? 'Εκτίμηση για τον σταθμό METAR με παραδοχή ξηρού αέρα'
-      : 'Εκτίμηση για τον σταθμό METAR με βάση και το σημείο δρόσου',
-  );
+  protected readonly icaoCode = computed(() => {
+    const code = this.nearby()?.code;
+    return code && code !== 'ZZZZ' && /^[A-Z]{4}$/.test(code) ? code : null;
+  });
 }

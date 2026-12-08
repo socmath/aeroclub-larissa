@@ -1,8 +1,8 @@
 <section id="weather" class="weather" aria-labelledby="weather-title">
   <div class="container-text">
     <header class="weather-heading">
-      <h2 id="weather-title">Καιρός πεδίου Λάρισας</h2>
-      <span class="field-name"><mat-icon>place</mat-icon> {{ field.name }} ({{ field.id }})</span>
+      <h2 id="weather-title">Καιρός πεδίου Τερψιθέας</h2>
+      <span class="field-name"><mat-icon>place</mat-icon> {{ field.id }}</span>
     </header>
 
     <div class="local-weather">
@@ -12,10 +12,9 @@
       </section>
 
       <section id="metar" class="weather-card" aria-labelledby="reports-title">
-        <h3 id="reports-title"><mat-icon>flight</mat-icon> METAR / TAF</h3>
-        <p class="station-name">{{ airport.name }} ({{ airport.id }})</p>
-        <p class="station-note">Κοντινό αεροδρόμιο στο πεδίο Τερψιθέας.</p>
-        <app-airport-reports [airportId]="airport.id" />
+        <h3 id="reports-title"><mat-icon>flight</mat-icon> METAR / TAF από κοντινό σταθμό</h3>
+        <p class="station-name">{{ airport.name }} ({{ airport.code }})</p>
+        <app-airport-reports [airportId]="airport.id" [referenceAirfieldId]="field.id" />
       </section>
     </div>
 

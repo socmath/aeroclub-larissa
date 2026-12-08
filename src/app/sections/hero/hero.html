@@ -86,7 +86,7 @@
       -->
       <div class="weather-metar">
         <h3>METAR {{ airport.id }}</h3>
-        <p class="weather-source">{{ airport.name }} · ΕΜΥ</p>
+        <p class="weather-source">Κοντινός σταθμός · {{ airport.name }} · ΕΜΥ</p>
         @if (metar(); as report) {
           <code>{{ report }}</code>
         } @else {

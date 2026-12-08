@@ -59,16 +59,30 @@
     }
   </div>
 
-  <app-aviation-conditions [conditions]="data" [runwayWind]="runwayWind()" instrumentsOnly />
+  @let runway = runwayContext();
+  <app-aviation-conditions [conditions]="data" [runwayWind]="runway" instrumentsOnly>
+    @if (report.pressure; as pressure) {
+      <app-metar-pressure
+        wind-footer
+        [pressure]="pressure"
+        [nearby]="
+          runway?.onSite === false
+            ? { code: location()?.code ?? null, distanceKm: runway.stationDistanceKm ?? null }
+            : null
+        "
+      />
+    }
+  </app-aviation-conditions>
 </div>
 
 <div class="supporting">
+  @let altitude = densityAltitude();
   @if (
     age() !== null ||
     sunEvent() ||
     humidity() !== null ||
     report.dewPoint !== null ||
-    report.pressure
+    altitude !== null
   ) {
     <div class="measurements" role="group" aria-label="Πρόσθετα στοιχεία παρατήρησης">
       <dl class="observation-values">
@@ -98,10 +112,13 @@
             <dd>{{ report.dewPoint }} °C</dd>
           </div>
         }
+        @if (altitude !== null) {
+          <div [title]="densityAltitudeTitle()">
+            <dt><mat-icon>height</mat-icon> Ύψος πυκνότητας</dt>
+            <dd>≈ {{ altitude }} ft</dd>
+          </div>
+        }
       </dl>
-      @if (report.pressure) {
-        <app-metar-pressure [observation]="report" [stationCode]="location()?.code ?? null" />
-      }
     </div>
   }
 

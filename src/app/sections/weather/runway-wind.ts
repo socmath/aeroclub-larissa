@@ -17,6 +17,7 @@ export interface RunwayOrientation {
 export interface RunwayWindContext {
   runways: readonly RunwayOrientation[];
   onSite: boolean;
+  stationDistanceKm?: number | null;
 }
 
 interface RunwayEnd {

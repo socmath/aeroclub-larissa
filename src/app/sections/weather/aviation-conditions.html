@@ -8,98 +8,161 @@
 }
 
 <div class="conditions-grid">
-  @if (data.wind; as wind) {
+  @if (data.wind || instrumentsOnly()) {
     <div class="wind">
-      <span class="instrument-label">Άνεμος</span>
-      @let runway = selectedRunway();
-      @if (runways().length > 1) {
-        <div class="runway-options" role="group" aria-label="Διάδρομος">
-          @for (option of runways(); track option.designator) {
-            <button
-              type="button"
-              [attr.aria-pressed]="option === runway"
-              (click)="selectedRunway.set(option)"
-            >
-              {{ option.designator }}
-            </button>
-          }
-        </div>
-      }
-      <div class="compass" aria-hidden="true">
-        @for (end of runway?.ends ?? []; track end.designator) {
-          <span class="runway-axis-end" [style.rotate]="end.bearing + 180 + 'deg'">
-            <span class="runway-end-label" [style.rotate]="-end.bearing - 180 + 'deg'">
-              {{ end.designator }}
-            </span>
-          </span>
-        }
-        <small class="north">Β</small><small class="east">Α</small> <small class="south">Ν</small
-        ><small class="west">Δ</small>
-        @if (wind.direction !== null && wind.speed > 0) {
-          <span class="bearing" [style.transform]="'rotate(' + wind.direction + 'deg)'">
-            <mat-icon>south</mat-icon>
-          </span>
-        }
-        <strong>{{ wind.speed }} {{ wind.unit }}</strong>
-      </div>
-      <div class="wind-values">
-        <span class="wind-speed">{{ wind.speed }} {{ wind.unit }}</span>
-        <span>
-          @if (wind.speed === 0) {
-            Άπνοια
-          } @else if (wind.variable) {
-            Μεταβλητός
-          } @else if (wind.direction !== null) {
-            Από {{ wind.direction }}° αληθείς
-          }
-          @if (wind.range) {
-            · {{ wind.range }}
-          }
-        </span>
-        @if (wind.gust !== null) {
-          <span>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
-        }
-      </div>
-      @if (runway) {
-        <div class="wind-values runway-caption">
-          <span>
-            {{ runway.designator }} ·
-            @if (runway.ends.length) {
-              Αληθής βορράς
-              @if (runwayWind()?.onSite === false) {
-                · Άνεμος κοντινού σταθμού
+      @if (data.wind; as wind) {
+        @let runway = selectedRunway();
+        <div class="wind-header">
+          <div class="wind-summary">
+            <span class="instrument-label">Άνεμος</span>
+            <div class="wind-speed">
+              <strong>{{ wind.speed }} {{ wind.unit }}</strong>
+              @if (wind.gust !== null) {
+                <span>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
               }
-            } @else if (runway.magneticBearings.length) {
-              ≈ {{ runway.magneticBearings.join('° / ') }}° μαγνητικές
-            } @else {
-              Αζιμούθιο μη διαθέσιμο
-            }
-          </span>
+            </div>
+          </div>
+          @if (runways().length > 1) {
+            <div class="runway-options" role="group" aria-label="Διάδρομος">
+              @for (option of runways(); track option.designator) {
+                <button
+                  type="button"
+                  [attr.aria-pressed]="option === runway"
+                  (click)="selectedRunway.set(option)"
+                >
+                  {{ option.designator }}
+                </button>
+              }
+            </div>
+          }
         </div>
-        @if (components().length) {
-          <ul class="runway-components" aria-label="Συνιστώσες μέσου ανέμου METAR">
-            @for (end of components(); track end.designator) {
-              <li>
-                <strong>{{ end.designator }}</strong>
-                @if (end.longitudinal < 0) {
-                  Ούριος {{ -end.longitudinal }} {{ wind.unit }}
-                } @else {
-                  Μετωπικός {{ end.longitudinal }} {{ wind.unit }}
-                }
-                · Πλάγιος {{ end.crosswind < 0 ? -end.crosswind : end.crosswind }} {{ wind.unit }}
-                @if (end.crosswind) {
-                  {{ end.crosswind > 0 ? 'από δεξιά' : 'από αριστερά' }}
-                }
-              </li>
+        @let direction = windDirection();
+        @let diagram = runwayDiagram();
+        @let schematicRunway = !!diagram && !runway?.ends.length;
+        <svg
+          class="compass"
+          viewBox="-132 -132 264 264"
+          role="img"
+          [attr.aria-label]="
+            (direction === null ? 'Πυξίδα ανέμου' : 'Άνεμος από ' + direction + '° αληθείς') +
+            (diagram
+              ? (schematicRunway ? ' · Σχηματικός διάδρομος ' : ' · Διάδρομος ') +
+                runway?.designator
+              : '')
+          "
+        >
+          <circle class="compass-ring" [attr.r]="dialRadius" />
+          @if (diagram) {
+            <g class="runway-axis" [attr.transform]="'rotate(' + diagram.rotation + ')'">
+              <rect
+                class="runway-strip"
+                [attr.x]="-runwayWidth / 2"
+                y="-124"
+                [attr.width]="runwayWidth"
+                height="248"
+                rx="5"
+              />
+              @for (end of diagram.ends; track end; let first = $first) {
+                <g [attr.transform]="first ? null : 'rotate(180)'">
+                  <path class="runway-threshold" d="M-12 -117v11m8-11v11m8-11v11m8-11v11" />
+                  <text
+                    class="runway-end-label"
+                    [class.headwind-end]="end === headwindEnd()"
+                    y="-92"
+                    transform="rotate(180 0 -92)"
+                  >
+                    {{ end }}
+                  </text>
+                  @if (end === headwindEnd()) {
+                    <g class="headwind-chevrons">
+                      <path d="M-13 -82l13 11 13-11" />
+                      <path d="M-13 -69l13 11 13-11" opacity=".65" />
+                      <path d="M-13 -56l13 11 13-11" opacity=".35" />
+                    </g>
+                  }
+                </g>
+              }
+            </g>
+          }
+          @for (point of cardinalPoints(); track point.label) {
+            <text class="cardinal-point" [attr.x]="point.x" [attr.y]="point.y">
+              {{ point.label }}
+            </text>
+          }
+          @if (windSector(); as sector) {
+            <path class="wind-sector" [attr.d]="sector" />
+          }
+          @if (direction !== null) {
+            <path
+              class="wind-arrow"
+              d="M-26 -80 0 -29 26 -80 0 -67Z"
+              [attr.transform]="'rotate(' + direction + ')'"
+            />
+          }
+          <circle class="direction-badge" r="25" />
+          <text class="direction-reading">
+            {{ direction === null ? (wind.variable ? 'VRB' : '—') : direction }}
+          </text>
+        </svg>
+        @if (direction === null || schematicRunway || wind.range) {
+          <div class="wind-values">
+            @if (wind.speed === 0) {
+              <span>Άπνοια</span>
+            } @else if (wind.variable) {
+              <span>Μεταβλητός</span>
+            } @else if (direction === null) {
+              <span>Άγνωστη διεύθυνση</span>
+            } @else if (schematicRunway) {
+              <span>Από {{ direction }}° αληθείς</span>
             }
-          </ul>
+            @if (wind.range) {
+              <span>Μεταβολή {{ wind.range }}</span>
+            }
+          </div>
         }
+        @if (runway) {
+          @let nearbyWind = runwayWind()?.onSite === false;
+          @if (!runway.ends.length || nearbyWind) {
+            <div class="wind-values runway-caption">
+              @if (!runway.ends.length) {
+                <span>
+                  {{ runway.designator }} ·
+                  @if (schematicRunway) {
+                    Σχηματικά (≈ {{ runway.magneticBearings.join('° / ') }}° μαγνητικές)
+                  } @else {
+                    Αζιμούθιο μη διαθέσιμο
+                  }
+                </span>
+              }
+              @if (nearbyWind) {
+                <span>Άνεμος κοντινού σταθμού</span>
+              }
+            </div>
+          }
+          @if (components().length) {
+            <ul class="runway-components" aria-label="Συνιστώσες μέσου ανέμου METAR">
+              @for (end of components(); track end.designator) {
+                <li>
+                  <strong>{{ end.designator }}</strong>
+                  @if (end.longitudinal < 0) {
+                    Ούριος {{ -end.longitudinal }} {{ wind.unit }}
+                  } @else {
+                    Μετωπικός {{ end.longitudinal }} {{ wind.unit }}
+                  }
+                  · Πλάγιος {{ end.crosswind < 0 ? -end.crosswind : end.crosswind }} {{ wind.unit }}
+                  @if (end.crosswind) {
+                    {{ end.crosswind > 0 ? 'από δεξιά' : 'από αριστερά' }}
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+      } @else {
+        <span class="instrument-label">Άνεμος</span>
+        <p class="empty">Δεν αναφέρεται.</p>
       }
-    </div>
-  } @else if (instrumentsOnly()) {
-    <div class="wind">
-      <span class="instrument-label">Άνεμος</span>
-      <p class="empty">Δεν αναφέρεται.</p>
+      <ng-content select="[wind-footer]" />
     </div>
   }
 

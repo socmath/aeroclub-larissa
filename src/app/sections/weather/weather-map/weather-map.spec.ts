@@ -188,6 +188,19 @@ describe('WeatherMap', () => {
     expect(view.querySelector('.report-code')?.textContent).toBe(LARISSA_TAF.taf);
     expect(view.querySelector('[aria-label="Παρατήρηση METAR"]')).toBeNull();
 
+    state.update((snapshot) => ({
+      ...snapshot,
+      airports: [{ ...LARISSA_TAF, metar: 'METAR LGLR 041320Z 31008KT 9999 FEW030 12/M04 Q1030=' }],
+    }));
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(view.querySelector('.wind app-metar-pressure small')?.textContent).toBe(
+        'LGLR - 10.6 km',
+      );
+    });
+    state.update((snapshot) => ({ ...snapshot, airports: stations }));
+    fixture.detectChanges();
+
     openLocations();
     const optionText = (value: string, selector: string) =>
       Array.from(locationOption(value).querySelectorAll(selector), (element) =>
