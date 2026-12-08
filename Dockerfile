@@ -16,7 +16,7 @@ RUN apk add --no-cache ca-certificates \
     && cat /etc/ssl/certs/ca-certificates.crt /etc/nginx/rapidssl-tls-rsa-ca-g1.pem > /etc/nginx/emy-ca-bundle.pem
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist/aeroclub-larissa/browser /usr/share/nginx/html
+COPY --from=build /app/dist/aeroclub-larissa/browser /srv/aeroclub-larissa/
 
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
