@@ -53,6 +53,7 @@ describe('WeatherMap', () => {
 
   afterEach(() => {
     Object.assign(environment, mapSettings);
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
@@ -77,6 +78,17 @@ describe('WeatherMap', () => {
     const fixture = TestBed.createComponent(WeatherMap);
     fixture.detectChanges();
     const view: HTMLElement = fixture.nativeElement;
+    const canvas = view.querySelector<HTMLElement>('.weather-map-canvas')!;
+    vi.spyOn(canvas, 'clientWidth', 'get').mockReturnValue(800);
+    vi.spyOn(canvas, 'clientHeight', 'get').mockReturnValue(500);
+    const { Map: LeafletMap } = await import('leaflet');
+    const flyTo = vi.spyOn(LeafletMap.prototype, 'flyTo').mockImplementation(function (
+      this: InstanceType<typeof LeafletMap>,
+      center,
+      zoom,
+    ) {
+      return this.setView(center, zoom, { animate: false });
+    });
     const category = mapSelect(fixture, 'airfield-category');
     const location = view.querySelector<HTMLInputElement>('#weather-location')!;
     const locationButton = view.querySelector<HTMLButtonElement>(
@@ -161,6 +173,10 @@ describe('WeatherMap', () => {
     searchLocations('lgkr');
     locationOption('LGKR').click();
     fixture.detectChanges();
+    const corfu = AIRFIELD_CATALOG.find(({ id }) => id === 'LGKR')!.position;
+    expect(flyTo).toHaveBeenLastCalledWith([corfu.latitude, corfu.longitude], 10, {
+      duration: 0.85,
+    });
     expect(locationButton.getAttribute('aria-label')).toBe('Λίστα τοποθεσιών');
     expect(selectedMarker()?.getAttribute('aria-label')).toBe(
       'Κέρκυρα / Ιωάννης Καποδίστριας (LGKR)',
@@ -328,7 +344,6 @@ describe('WeatherMap', () => {
     environment.googleMapsMapId = 'test-map-id';
     const initialize = vi.fn();
     const fitBounds = vi.fn();
-    const moveCamera = vi.fn();
     const clearInstanceListeners = vi.fn();
     const setMapOptions = vi.fn();
     const setMapTypeId = vi.fn();
@@ -337,11 +352,21 @@ describe('WeatherMap', () => {
       addListener() {},
       removeListener() {},
     });
-    vi.stubGlobal('matchMedia', () => desktop);
+    const reducedMotion = { matches: false };
+    vi.stubGlobal('matchMedia', (query: string) =>
+      query === '(prefers-reduced-motion: reduce)' ? reducedMotion : desktop,
+    );
     let zoom = 6;
+    const startCenter = { lat: 39.5, lng: 22.5 };
+    let center = startCenter;
     let notifyZoom: () => void;
     const setZoom = vi.fn((value: number) => {
       zoom = value;
+      notifyZoom();
+    });
+    const moveCamera = vi.fn((camera: { center: google.maps.LatLngLiteral; zoom: number }) => {
+      center = camera.center;
+      zoom = camera.zoom;
       notifyZoom();
     });
 
@@ -357,6 +382,9 @@ describe('WeatherMap', () => {
       moveCamera = moveCamera;
       setZoom = setZoom;
       getZoom = () => zoom;
+      getCenter = () => ({ toJSON: () => center });
+      getBounds = () => ({ toSpan: () => ({ lat: () => 0.1, lng: () => 0.1 }) });
+      get = () => true;
       setOptions = setMapOptions;
       setMapTypeId = setMapTypeId;
 
@@ -367,9 +395,11 @@ describe('WeatherMap', () => {
 
     class MockMarker extends HTMLElement {
       zIndex = 0;
+      readonly position: google.maps.LatLngLiteral;
 
-      constructor({ map }: { map: MockMap }) {
+      constructor({ map, position }: { map: MockMap; position: google.maps.LatLngLiteral }) {
         super();
+        this.position = position;
         map.element.append(this);
       }
 
@@ -489,13 +519,50 @@ describe('WeatherMap', () => {
     other.dispatchEvent(new Event('focusout'));
     expect(other.zIndex).toBeLessThan(selected.zIndex);
 
+    let frameId = 0;
+    const frames = new Map<number, FrameRequestCallback>();
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.set(++frameId, callback);
+      return frameId;
+    });
+    const cancelFrame = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => {
+      frames.delete(id);
+    });
+    const time = vi.spyOn(window.performance, 'now').mockReturnValue(0);
+    const drawFrame = (now: number) => {
+      time.mockReturnValue(now);
+      const callbacks = [...frames.values()];
+      frames.clear();
+      for (const callback of callbacks) callback(now);
+    };
+
+    setZoom(14);
     other.dispatchEvent(new Event('gmp-click'));
     fixture.detectChanges();
     expect(other.getAttribute('aria-pressed')).toBe('true');
     expect(view.querySelector('#selected-location-title')?.textContent?.trim()).toBe(
       other.getAttribute('aria-label'),
     );
-    expect(moveCamera).toHaveBeenCalledWith(expect.objectContaining({ zoom: 10 }));
+    expect(moveCamera).not.toHaveBeenCalled();
+    drawFrame(200);
+    expect(center).toEqual(startCenter);
+    expect(zoom).toBeLessThan(14);
+    drawFrame(500);
+    expect(center).not.toEqual(startCenter);
+    expect(center).not.toEqual(other.position);
+    drawFrame(1000);
+    expect(moveCamera).toHaveBeenLastCalledWith({ center: other.position, zoom: 14 });
+
+    moveCamera.mockClear();
+    selected.dispatchEvent(new Event('gmp-click'));
+    showLocations.click();
+    expect(cancelFrame).toHaveBeenCalled();
+    drawFrame(2000);
+    expect(moveCamera).not.toHaveBeenCalled();
+
+    reducedMotion.matches = true;
+    selected.dispatchEvent(new Event('gmp-click'));
+    expect(moveCamera).toHaveBeenCalledExactlyOnceWith({ center: selected.position, zoom: 14 });
 
     const browser = window as Window & { gm_authFailure?: () => void };
     browser.gm_authFailure?.();

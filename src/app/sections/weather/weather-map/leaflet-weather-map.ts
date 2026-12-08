@@ -30,6 +30,9 @@ function coordinates({ position }: Airfield): [number, number] {
 }
 
 const createLeafletWeatherMap: CreateWeatherMapView = (element, reportStatus, reportZoom) => {
+  const reducedMotion = element.ownerDocument.defaultView?.matchMedia?.(
+    '(prefers-reduced-motion: reduce)',
+  );
   const leaflet = map(element, {
     minZoom: WEATHER_MAP_ZOOM.min,
     maxZoom: WEATHER_MAP_ZOOM.max,
@@ -61,9 +64,20 @@ const createLeafletWeatherMap: CreateWeatherMapView = (element, reportStatus, re
       });
     },
     focus(airfield) {
-      leaflet.setView(coordinates(airfield), Math.max(10, leaflet.getZoom() ?? 0), {
-        animate: false,
-      });
+      const center = coordinates(airfield);
+      const currentZoom = leaflet.getZoom();
+      const zoom = Math.max(10, currentZoom ?? 0);
+      if (
+        currentZoom === undefined ||
+        reducedMotion?.matches ||
+        !element.clientWidth ||
+        !element.clientHeight
+      ) {
+        leaflet.setView(center, zoom, { animate: false });
+        return;
+      }
+
+      leaflet.flyTo(center, zoom, { duration: 0.85 });
     },
     zoomBy(step) {
       leaflet.setZoom(leaflet.getZoom() + step);
