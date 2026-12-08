@@ -87,6 +87,49 @@
   }
 }
 
+.footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem 0.625rem;
+  padding: 0.75rem 0;
+  color: #a9bed6;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration-color: #a9bed680;
+    text-underline-offset: 0.2em;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #76caff;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.footer-credit-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  mat-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    font-size: 1rem;
+  }
+}
+
 @media (max-width: 640px) {
   .footer .container-text {
     padding-inline: 1rem;
