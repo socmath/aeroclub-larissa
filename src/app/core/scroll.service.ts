@@ -32,7 +32,8 @@ export class ScrollService {
     const el = this.document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    this.document.defaultView?.history.replaceState(null, '', `#${id}`);
+    const history = this.document.defaultView?.history;
+    history?.replaceState(history.state, '', `#${id}`);
   }
 
   private update(win: Window): void {

@@ -1,9 +1,10 @@
 <header class="weather-map-header">
   <a
     mat-button
-    href="/#airport-map"
+    href="/"
     class="weather-map-back"
     aria-label="Αερολέσχη Λάρισας, επιστροφή στην κύρια σελίδα"
+    (click)="returnHome($event)"
   >
     <mat-icon>arrow_back</mat-icon>
     <span class="weather-map-brand">

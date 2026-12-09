@@ -26,7 +26,7 @@
           <p>Δείτε στοιχεία αεροδρομίων και πεδίων, διαδρόμους και διαθέσιμα δελτία METAR/TAF.</p>
         </div>
       </div>
-      <a mat-flat-button routerLink="/airports">
+      <a mat-flat-button routerLink="/airports" [state]="{ fromHome: true }">
         Άνοιγμα χάρτη
         <mat-icon iconPositionEnd>arrow_forward</mat-icon>
       </a>

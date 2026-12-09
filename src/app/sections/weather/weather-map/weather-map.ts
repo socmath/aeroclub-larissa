@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, Location } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -22,6 +22,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
+import { Router } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { AirportReports } from '../airport-reports';
 import { AirportWeatherService } from '../airport-weather.service';
@@ -79,6 +80,8 @@ function normalizeSearchText(text: string): string {
 export class WeatherMap {
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly location = inject(Location);
+  private readonly router = inject(Router);
   private readonly mapElement = viewChild.required<ElementRef<HTMLElement>>('map');
   private readonly markers = new Map<string, WeatherMapMarker>();
   private readonly map = signal<WeatherMapView | null>(null);
@@ -144,6 +147,21 @@ export class WeatherMap {
       for (const pin of this.markers.values()) pin.remove();
       this.map()?.destroy();
     });
+  }
+
+  protected returnHome(event: MouseEvent): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
+    event.preventDefault();
+    const state = this.location.getState() as { fromHome?: boolean } | null;
+    if (state?.fromHome && this.router.lastSuccessfulNavigation()?.previousNavigation) {
+      this.location.back();
+      return;
+    }
+
+    void this.router.navigateByUrl('/');
   }
 
   protected openDisclaimer(template: TemplateRef<unknown>): void {

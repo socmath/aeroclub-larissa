@@ -32,6 +32,7 @@
               mat-button
               class="nav-link"
               routerLink="/airports"
+              [state]="{ fromHome: onHome() }"
               routerLinkActive="active"
               ariaCurrentWhenActive="page"
             >
@@ -81,6 +82,7 @@
       <a
         mat-menu-item
         routerLink="/airports"
+        [state]="{ fromHome: onHome() }"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
       >
