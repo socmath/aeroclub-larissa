@@ -3,9 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component, signal } from '@angular/core';
 import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { AirportWeatherService } from '../weather/airport-weather.service';
 import { WeatherSection } from '../weather/weather';
 import { LARISSA_AIRPORT } from '../weather/weather-locations';
+import { WeatherService } from '../weather/weather.service';
 import { Hero } from './hero';
 
 @Component({
@@ -13,6 +15,214 @@ import { Hero } from './hero';
   template: '<app-hero /><app-weather />',
 })
 class WeatherPageFixture {}
+
+describe('Hero controls', () => {
+  const soundToggleSetting = environment.showHeroVideoSoundToggle;
+  let setHeroVisibility: (isIntersecting: boolean) => void;
+
+  beforeEach(() => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(notify: (entries: { isIntersecting: boolean }[]) => void) {
+          setHeroVisibility = (isIntersecting) => notify([{ isIntersecting }]);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: WeatherService, useValue: { state: signal({ status: 'loading' }) } },
+        {
+          provide: AirportWeatherService,
+          useValue: { state: signal({ status: 'loading' }), larissa: signal(null) },
+        },
+      ],
+    });
+  });
+
+  afterEach(() => {
+    environment.showHeroVideoSoundToggle = soundToggleSetting;
+    vi.unstubAllGlobals();
+  });
+
+  it('lets the visitor toggle sound and mutes each video when switching slides', () => {
+    environment.showHeroVideoSoundToggle = true;
+    const fixture = TestBed.createComponent(Hero);
+    const view: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    const firstVideo = view.querySelector('video')!;
+    const soundButton = view.querySelector<HTMLButtonElement>('.hero-sound-toggle')!;
+    expect(firstVideo.muted).toBe(true);
+    expect(soundButton.getAttribute('aria-label')).toBe('Ενεργοποίηση ήχου');
+
+    soundButton.click();
+    fixture.detectChanges();
+    expect(firstVideo.muted).toBe(false);
+    expect(soundButton.getAttribute('aria-label')).toBe('Σίγαση ήχου');
+
+    soundButton.click();
+    expect(firstVideo.muted).toBe(true);
+    soundButton.click();
+    expect(firstVideo.muted).toBe(false);
+
+    const slides = view.querySelectorAll<HTMLButtonElement>('.hero-slide-dot');
+    slides[1].click();
+    fixture.detectChanges();
+    expect(firstVideo.muted).toBe(true);
+    expect(view.querySelector('.hero-sound-toggle')).toBeNull();
+
+    slides[4].click();
+    fixture.detectChanges();
+    expect(view.querySelector('video')?.muted).toBe(true);
+    expect(view.querySelector('.hero-sound-toggle')?.getAttribute('aria-label')).toBe(
+      'Ενεργοποίηση ήχου',
+    );
+  });
+
+  it('keeps the video muted and hides the sound control when the setting is off', () => {
+    environment.showHeroVideoSoundToggle = false;
+    const fixture = TestBed.createComponent(Hero);
+    const view: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    expect(view.querySelector('video')?.muted).toBe(true);
+    expect(view.querySelector('.hero-sound-toggle')).toBeNull();
+  });
+
+  it('mutes when scrolling away and resumes muted when returning to the same video', () => {
+    environment.showHeroVideoSoundToggle = true;
+    const fixture = TestBed.createComponent(Hero);
+    const view: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    const video = view.querySelector('video')!;
+    const soundButton = view.querySelector<HTMLButtonElement>('.hero-sound-toggle')!;
+    let paused = true;
+    vi.spyOn(video, 'paused', 'get').mockImplementation(() => paused);
+    vi.spyOn(video, 'play').mockImplementation(async () => {
+      paused = false;
+    });
+    vi.spyOn(video, 'pause').mockImplementation(() => {
+      paused = true;
+    });
+
+    setHeroVisibility(true);
+    fixture.detectChanges();
+    soundButton.click();
+    expect(video.paused).toBe(false);
+    expect(video.muted).toBe(false);
+
+    setHeroVisibility(false);
+    fixture.detectChanges();
+    expect(video.paused).toBe(true);
+    expect(video.muted).toBe(true);
+
+    setHeroVisibility(true);
+    fixture.detectChanges();
+    expect(view.querySelector('video')).toBe(video);
+    expect(video.paused).toBe(false);
+    expect(video.muted).toBe(true);
+    expect(soundButton.getAttribute('aria-label')).toBe('Ενεργοποίηση ήχου');
+
+    soundButton.click();
+    expect(video.muted).toBe(false);
+  });
+
+  it('starts settling the dragged slides on touch release and ignores other gestures', async () => {
+    const fixture = TestBed.createComponent(Hero);
+    const view: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    const hero = view.querySelector<HTMLElement>('.hero')!;
+    const background = hero.querySelector<HTMLElement>('.hero-background')!;
+    const track = hero.querySelector<HTMLElement>('.hero-track')!;
+    const dots = [...hero.querySelectorAll('.hero-slide-dot')];
+    const activeSlide = () => dots.findIndex((dot) => dot.getAttribute('aria-current') === 'true');
+    hero.setPointerCapture = vi.fn();
+    vi.spyOn(background, 'clientWidth', 'get').mockReturnValue(360);
+    let finishAnimation!: () => void;
+    const animate = vi.fn(() => {
+      const finished = new Promise<void>((resolve) => {
+        finishAnimation = resolve;
+      });
+      return { finished, cancel: vi.fn() } as unknown as Animation;
+    });
+    track.animate = animate;
+
+    const pointer = (type: string, options: PointerEventInit = {}, target: Element = hero) => {
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          pointerType: 'touch',
+          pointerId: 1,
+          isPrimary: true,
+          clientX: 120,
+          clientY: 120,
+          ...options,
+        }),
+      );
+      fixture.detectChanges();
+    };
+
+    pointer('pointerdown');
+    pointer('pointermove', { clientX: 150 });
+    expect(activeSlide()).toBe(0);
+    expect(background.dataset['swipeDirection']).toBe('backward');
+    expect(background.style.getPropertyValue('--hero-swipe-offset')).toBe('30px');
+    expect(background.querySelector('.hero-swipe-preview')?.getAttribute('src')).toBe(
+      'assets/hero/t7.jpg',
+    );
+
+    pointer('pointermove', { clientX: 200 });
+    expect(background.style.getPropertyValue('--hero-swipe-offset')).toBe('80px');
+    pointer('pointerup', { clientX: 200 });
+    expect(animate).toHaveBeenLastCalledWith(
+      [{ transform: 'translateX(80px)' }, { transform: 'translateX(360px)' }],
+      { duration: expect.closeTo(249, 0), easing: 'ease-out', fill: 'forwards' },
+    );
+    expect(activeSlide()).toBe(0);
+    expect(background.querySelector('.hero-swipe-preview')).not.toBeNull();
+    finishAnimation();
+    await Promise.resolve();
+    expect(activeSlide()).toBe(dots.length - 1);
+    expect(background.dataset['slideDirection']).toBeUndefined();
+    expect(background.querySelector('.hero-swipe-preview')).toBeNull();
+
+    pointer('pointerdown');
+    pointer('pointerup', { clientX: 40 });
+    expect(activeSlide()).toBe(0);
+    expect(background.dataset['slideDirection']).toBe('forward');
+
+    pointer('pointerdown');
+    pointer('pointermove', { clientX: 100 });
+    pointer('pointerup', { clientX: 100 });
+    expect(activeSlide()).toBe(0);
+    expect(animate).toHaveBeenLastCalledWith(
+      [{ transform: 'translateX(-20px)' }, { transform: 'translateX(0px)' }],
+      { duration: 80, easing: 'ease-out', fill: 'forwards' },
+    );
+    finishAnimation();
+    await Promise.resolve();
+    expect(background.querySelector('.hero-swipe-preview')).toBeNull();
+
+    pointer('pointerdown');
+    pointer('pointerup', { clientX: 50, clientY: 20 });
+    pointer('pointerdown', { pointerType: 'mouse' });
+    pointer('pointerup', { pointerType: 'mouse', clientX: 40 });
+    pointer('pointerdown', {}, dots[0]);
+    pointer('pointerup', { clientX: 40 });
+    pointer('pointerdown');
+    pointer('pointercancel');
+    pointer('pointerup', { clientX: 40 });
+    pointer('pointerdown');
+    pointer('pointerdown', { pointerId: 2, isPrimary: false });
+    pointer('pointerup', { clientX: 40 });
+    expect(activeSlide()).toBe(0);
+  });
+});
 
 describe('Homepage weather', () => {
   afterEach(() => {

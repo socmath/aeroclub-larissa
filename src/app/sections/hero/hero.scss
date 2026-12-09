@@ -13,13 +13,32 @@
   margin-inline: var(--app-frame-gutter);
   padding: calc(var(--app-club-logo-size) / 2 + clamp(1.75rem, 5svh, 3.75rem))
     var(--app-hero-padding-inline) calc(var(--hero-curve) + 3.5rem);
+  touch-action: pan-y pinch-zoom;
 }
 
 .hero-background {
+  --hero-slide-distance: 100%;
+  --hero-swipe-offset: 0px;
+  --hero-swipe-neighbor: 100%;
+
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: var(--app-navy);
+
+  &[data-slide-direction='backward'] {
+    --hero-slide-distance: -100%;
+  }
+
+  &[data-swipe-direction='backward'] {
+    --hero-swipe-neighbor: -100%;
+  }
+
+  &[data-swipe-direction] {
+    .hero-track {
+      transform: translateX(var(--hero-swipe-offset));
+    }
+  }
 
   &::after {
     content: '';
@@ -28,6 +47,41 @@
     background:
       linear-gradient(90deg, #051a32b8, #051a3226 68%, #051a3214),
       linear-gradient(0deg, #06132280, transparent 62%);
+  }
+}
+
+.hero-track,
+.hero-slide,
+.hero-swipe-preview {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-swipe-preview {
+  transform: translateX(var(--hero-swipe-neighbor));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-background[data-slide-direction] {
+    .hero-slide-enter {
+      animation: hero-slide-in 320ms ease-in-out both;
+    }
+
+    .hero-slide-leave {
+      animation: hero-slide-out 320ms ease-in-out both;
+    }
+  }
+}
+
+@keyframes hero-slide-in {
+  from {
+    transform: translateX(var(--hero-slide-distance));
+  }
+}
+
+@keyframes hero-slide-out {
+  to {
+    transform: translateX(calc(-1 * var(--hero-slide-distance)));
   }
 }
 
@@ -233,10 +287,17 @@ mat-icon.weather-icon {
   }
 }
 
-.hero-playback-toggle {
+.hero-playback-controls {
   position: absolute;
   bottom: calc(var(--hero-curve) + 0.4rem);
   right: clamp(0.85rem, 2.5vw, 2rem);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-playback-toggle,
+.hero-sound-toggle {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -257,6 +318,11 @@ mat-icon.weather-icon {
   &:hover,
   &:focus-visible {
     background: var(--app-navy);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 }
 
@@ -296,7 +362,7 @@ mat-icon.weather-icon {
     justify-self: start;
   }
 
-  .hero-playback-toggle {
+  .hero-playback-controls {
     bottom: auto;
     top: 0.875rem;
     right: 0.875rem;
