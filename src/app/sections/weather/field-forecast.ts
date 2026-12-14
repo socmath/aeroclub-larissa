@@ -7,11 +7,13 @@ import type { ForecastState } from './weather.service';
 const TIME_FORMAT = new Intl.DateTimeFormat('el-GR', {
   hour: '2-digit',
   minute: '2-digit',
+  hourCycle: 'h23',
   timeZone: 'Europe/Athens',
 });
 const TIMESTAMP_FORMAT = new Intl.DateTimeFormat('el-GR', {
   dateStyle: 'short',
   timeStyle: 'short',
+  hourCycle: 'h23',
   timeZone: 'Europe/Athens',
 });
 
