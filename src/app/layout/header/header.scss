@@ -108,11 +108,6 @@
   display: none;
 }
 
-[mat-menu-item][aria-current] {
-  color: var(--app-primary);
-  font-weight: 600;
-}
-
 @media (max-width: 1024px) {
   .nav-menu {
     display: none;

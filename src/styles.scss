@@ -219,6 +219,49 @@ img {
   }
 }
 
+// The mobile navigation panel is rendered in the overlay container.
+.mobile-nav-menu {
+  @include mat.menu-overrides(
+    (
+      container-color: var(--app-page-background),
+      container-shape: 0.75rem,
+      container-elevation-shadow: 0 8px 24px #071a3526,
+      item-label-text-color: var(--app-navy),
+      item-label-text-size: 0.9375rem,
+      item-label-text-tracking: 0,
+      item-hover-state-layer-color: #edf4ff,
+      item-focus-state-layer-color: #edf4ff,
+    )
+  );
+
+  width: min(14rem, calc(100vw - 2rem));
+  margin-block: 0.875rem;
+  border: 1px solid var(--app-border);
+
+  .mat-mdc-menu-content {
+    padding: 0.375rem;
+  }
+
+  [mat-menu-item] {
+    border-radius: 0.5rem;
+
+    &[aria-current] {
+      --mat-menu-item-label-text-color: var(--app-primary-deep);
+      --mat-menu-item-label-text-weight: 650;
+      --mat-menu-item-hover-state-layer-color: #dceaff;
+      --mat-menu-item-focus-state-layer-color: #dceaff;
+
+      background-color: #e6efff;
+      box-shadow: inset 3px 0 var(--app-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--app-primary);
+      outline-offset: -2px;
+    }
+  }
+}
+
 // MatDialog panels live outside component styles.
 .member-account-panel {
   @include mat.dialog-overrides(
