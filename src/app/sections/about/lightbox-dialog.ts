@@ -17,17 +17,17 @@ const SWIPE_THRESHOLD_PX = 50;
     <div class="lightbox" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
       <div class="toolbar">
         <span class="counter">{{ index() + 1 }} / {{ photos.length }}</span>
-        <button mat-icon-button type="button" mat-dialog-close aria-label="Κλείσιμο">
+        <button mat-icon-button type="button" mat-dialog-close i18n-aria-label aria-label="Κλείσιμο">
           <mat-icon>close</mat-icon>
         </button>
       </div>
 
       <div class="stage">
-        <button mat-icon-button type="button" class="nav prev" aria-label="Προηγούμενη φωτογραφία" (click)="step(-1)">
+        <button mat-icon-button type="button" class="nav prev" i18n-aria-label aria-label="Προηγούμενη φωτογραφία" (click)="step(-1)">
           <mat-icon>chevron_left</mat-icon>
         </button>
         <img [src]="current().url" [alt]="current().caption" />
-        <button mat-icon-button type="button" class="nav next" aria-label="Επόμενη φωτογραφία" (click)="step(1)">
+        <button mat-icon-button type="button" class="nav next" i18n-aria-label aria-label="Επόμενη φωτογραφία" (click)="step(1)">
           <mat-icon>chevron_right</mat-icon>
         </button>
       </div>

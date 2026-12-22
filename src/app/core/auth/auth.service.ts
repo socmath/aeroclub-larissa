@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 import type { AuthError, SupabaseClient, User } from '@supabase/supabase-js';
 import { SUPABASE_CONFIG } from './auth.config';
+import { ENGLISH_PATH, SITE_IN_ENGLISH } from '../site-locale';
 import { AUTH_CALLBACK_PATH, takeEmailLink } from './email-link';
 
 export type MemberRole = 'admin' | 'editor' | 'viewer';
@@ -20,10 +21,10 @@ interface MemberNames {
 type AccountIdentity = MemberIdentity & { hasPassword: boolean | null };
 export type SignedInMember = AccountIdentity & MemberNames & { role: MemberRole | null };
 
-const INVALID_LOGIN = 'Ελέγξτε το email και τον κωδικό σας ή δοκιμάστε σύνδεση με Magic Link.';
+const INVALID_LOGIN = $localize`Ελέγξτε το email και τον κωδικό σας ή δοκιμάστε σύνδεση με Magic Link.`;
 const INVALID_LINK =
-  'Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Ζητήστε νέο σύνδεσμο από τη φόρμα σύνδεσης. Αν πρόκειται για την πρώτη σας πρόσκληση, επικοινωνήστε με την Αερολέσχη.';
-const UNAVAILABLE = 'Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.';
+  $localize`Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Ζητήστε νέο σύνδεσμο από τη φόρμα σύνδεσης. Αν πρόκειται για την πρώτη σας πρόσκληση, επικοινωνήστε με την Αερολέσχη.`;
+const UNAVAILABLE = $localize`Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.`;
 const EMAIL_ACCOUNT_ERRORS = [
   'otp_disabled',
   'signup_disabled',
@@ -41,7 +42,7 @@ export class AuthFlowError extends Error {}
 
 function authError(error: AuthError | null, fallback: string): AuthFlowError {
   if (error?.status === 429) {
-    return new AuthFlowError('Έγιναν πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.');
+    return new AuthFlowError($localize`Έγιναν πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.`);
   }
   if (error?.name === 'AuthRetryableFetchError' || (error?.status ?? 0) >= 500) {
     return new AuthFlowError(UNAVAILABLE);
@@ -57,9 +58,10 @@ export function authErrorMessage(error: unknown): string {
 export class AuthService {
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly config = inject(SUPABASE_CONFIG);
-  private emailLink = this.window ? takeEmailLink(this.window) : null;
+  private readonly callbackPath = (SITE_IN_ENGLISH ? ENGLISH_PATH : '') + AUTH_CALLBACK_PATH;
+  private emailLink = this.window ? takeEmailLink(this.window, this.callbackPath) : null;
   private readonly redirectTo = this.window
-    ? `${this.window.location.origin}${AUTH_CALLBACK_PATH}`
+    ? `${this.window.location.origin}${this.callbackPath}`
     : '';
   readonly configured = Boolean(this.window && this.config.url && this.config.publishableKey);
   private readonly client = this.configured ? this.connect() : Promise.resolve(null);
@@ -143,13 +145,13 @@ export class AuthService {
           })
         : await client.auth.resetPasswordForEmail(email, { redirectTo: this.redirectTo });
     if (error && !EMAIL_ACCOUNT_ERRORS.includes(error.code ?? '')) {
-      throw authError(error, 'Η αποστολή του συνδέσμου απέτυχε. Δοκιμάστε ξανά σε λίγο.');
+      throw authError(error, $localize`Η αποστολή του συνδέσμου απέτυχε. Δοκιμάστε ξανά σε λίγο.`);
     }
   }
 
   async inviteMember(email: string, firstName: string, lastName: string): Promise<void> {
     const client = await this.requireClient();
-    const forbidden = 'Μόνο οι διαχειριστές μπορούν να στείλουν προσκλήσεις.';
+    const forbidden = $localize`Μόνο οι διαχειριστές μπορούν να στείλουν προσκλήσεις.`;
     if (this.user()?.role !== 'admin') throw new AuthFlowError(forbidden);
 
     const { error, response } = await client.functions.invoke('invite-member', {
@@ -162,17 +164,17 @@ export class AuthService {
 
     switch (response?.status) {
       case 400:
-        throw new AuthFlowError('Ελέγξτε το email, το όνομα και το επώνυμο.');
+        throw new AuthFlowError($localize`Ελέγξτε το email, το όνομα και το επώνυμο.`);
       case 401:
-        throw new AuthFlowError('Συνδεθείτε ξανά για να στείλετε πρόσκληση.');
+        throw new AuthFlowError($localize`Συνδεθείτε ξανά για να στείλετε πρόσκληση.`);
       case 403:
         throw new AuthFlowError(forbidden);
       case 409:
-        throw new AuthFlowError('Υπάρχει ήδη λογαριασμός με αυτό το email.');
+        throw new AuthFlowError($localize`Υπάρχει ήδη λογαριασμός με αυτό το email.`);
       case 429:
-        throw new AuthFlowError('Περιμένετε λίγο πριν στείλετε νέα πρόσκληση.');
+        throw new AuthFlowError($localize`Περιμένετε λίγο πριν στείλετε νέα πρόσκληση.`);
       default:
-        throw new AuthFlowError('Η αποστολή της πρόσκλησης απέτυχε. Δοκιμάστε ξανά σε λίγο.');
+        throw new AuthFlowError($localize`Η αποστολή της πρόσκλησης απέτυχε. Δοκιμάστε ξανά σε λίγο.`);
     }
   }
 
@@ -193,15 +195,15 @@ export class AuthService {
 
   async updatePassword(password: string): Promise<void> {
     const client = await this.requireClient();
-    if (!this.user()) throw new AuthFlowError('Συνδεθείτε ξανά για να ορίσετε κωδικό.');
+    if (!this.user()) throw new AuthFlowError($localize`Συνδεθείτε ξανά για να ορίσετε κωδικό.`);
     const { data, error } = await client.auth.updateUser({ password });
-    if (error?.code === 'same_password') throw new AuthFlowError('Επιλέξτε διαφορετικό κωδικό.');
+    if (error?.code === 'same_password') throw new AuthFlowError($localize`Επιλέξτε διαφορετικό κωδικό.`);
     if (error?.code === 'weak_password')
-      throw new AuthFlowError('Επιλέξτε έναν ισχυρότερο κωδικό.');
+      throw new AuthFlowError($localize`Επιλέξτε έναν ισχυρότερο κωδικό.`);
     if (error)
       throw authError(
         error,
-        'Ο κωδικός δεν αποθηκεύτηκε. Δοκιμάστε να συνδεθείτε ξανά με Magic Link.',
+        $localize`Ο κωδικός δεν αποθηκεύτηκε. Δοκιμάστε να συνδεθείτε ξανά με Magic Link.`,
       );
     this.confirmPassword(data.user.id);
   }
@@ -209,7 +211,7 @@ export class AuthService {
   async signOut(): Promise<void> {
     const client = await this.requireClient();
     const { error } = await client.auth.signOut({ scope: 'local' });
-    if (error) throw authError(error, 'Η αποσύνδεση απέτυχε. Δοκιμάστε ξανά.');
+    if (error) throw authError(error, $localize`Η αποσύνδεση απέτυχε. Δοκιμάστε ξανά.`);
   }
 
   private confirmPassword(id: string): void {

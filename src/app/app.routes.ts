@@ -22,7 +22,7 @@ export const routes: Routes = [
     path: AUTH_CALLBACK_ROUTE,
     loadComponent: () =>
       import('./pages/auth-callback/auth-callback').then((m) => m.AuthCallbackPage),
-    title: 'Σύνδεση · Αερολέσχη Λάρισας',
+    title: $localize`Σύνδεση · Αερολέσχη Λάρισας`,
   },
   { path: '**', redirectTo: '' },
 ];

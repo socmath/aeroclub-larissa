@@ -84,13 +84,13 @@
 
   <div class="hero-content">
     <div class="hero-brand">
-      <h1 id="hero-title">ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</h1>
-      <p class="hero-subtitle">Πτήσεις ΥΠΑΜ - Αερομοντελισμός</p>
+      <h1 id="hero-title" i18n>ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</h1>
+      <p class="hero-subtitle" i18n>Πτήσεις ΥΠΑΜ - Αερομοντελισμός</p>
     </div>
 
     <aside class="weather-card" aria-labelledby="hero-weather-title">
       <h2 id="hero-weather-title">{{ field.name }}</h2>
-      <p class="weather-source">Τοπική πρόγνωση · Open-Meteo</p>
+      <p class="weather-source" i18n>Τοπική πρόγνωση · Open-Meteo</p>
       @let local = forecast();
       @if (local.status === 'ok') {
         @let condition = describeCondition(local.weather.weatherCode);
@@ -106,7 +106,7 @@
       } @else {
         <p class="weather-summary" role="status">
           {{
-            local.status === 'loading' ? 'Φόρτωση πρόγνωσης…' : 'Πρόγνωση προσωρινά μη διαθέσιμη'
+            local.status === 'loading' ? labels.loadingForecast : labels.forecastUnavailable
           }}
         </p>
       }
@@ -118,25 +118,25 @@
       -->
       <div class="weather-metar">
         <h3>METAR {{ airport.id }}</h3>
-        <p class="weather-source">Κοντινός σταθμός · {{ airport.name }} · ΕΜΥ</p>
+        <p class="weather-source" i18n>Κοντινός σταθμός · {{ airport.name }} · ΕΜΥ</p>
         @if (metar(); as report) {
           <code>{{ report }}</code>
         } @else {
           <p role="status">
-            {{ metarStatus() === 'loading' ? 'Φόρτωση METAR…' : 'METAR προσωρινά μη διαθέσιμο' }}
+            {{ metarStatus() === 'loading' ? labels.loadingMetar : labels.metarUnavailable }}
           </p>
         }
       </div>
     </aside>
   </div>
 
-  <div class="hero-slide-navigation" role="group" aria-label="Επιλογή φωτογραφίας ή βίντεο">
+  <div class="hero-slide-navigation" role="group" i18n-aria-label aria-label="Επιλογή φωτογραφίας ή βίντεο">
     @for (item of slides; track item.src) {
       <button
         type="button"
         class="hero-slide-dot"
         [attr.aria-current]="$index === slideIndex() ? 'true' : null"
-        [attr.aria-label]="(item.type === 'video' ? 'Βίντεο ' : 'Φωτογραφία ') + ($index + 1)"
+        [attr.aria-label]="slideLabel(item.type, $index + 1)"
         (click)="selectSlide($index)"
       ></button>
     }
@@ -144,7 +144,7 @@
 
   <div class="hero-playback-controls">
     @if (showVideoSoundToggle && slide().type === 'video') {
-      @let soundAction = videoMuted() ? 'Ενεργοποίηση ήχου' : 'Σίγαση ήχου';
+      @let soundAction = videoMuted() ? labels.unmute : labels.mute;
       <button
         type="button"
         class="hero-sound-toggle"
@@ -159,8 +159,8 @@
     <button
       type="button"
       class="hero-playback-toggle"
-      [attr.aria-label]="paused() ? 'Έναρξη προβολής' : 'Παύση προβολής'"
-      [title]="paused() ? 'Έναρξη προβολής' : 'Παύση προβολής'"
+      [attr.aria-label]="paused() ? labels.playSlideshow : labels.pauseSlideshow"
+      [title]="paused() ? labels.playSlideshow : labels.pauseSlideshow"
       (click)="togglePlayback()"
     >
       <svg class="hero-playback-ring" viewBox="0 0 44 44" aria-hidden="true">

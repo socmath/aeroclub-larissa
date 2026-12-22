@@ -1,41 +1,41 @@
 @let field = airfield();
 <dl class="details">
-  <dt>{{ field.categories.length > 1 ? 'Κατηγορίες' : 'Κατηγορία' }}</dt>
+  <dt>{{ field.categories.length > 1 ? labels.categories : labels.category }}</dt>
   <dd>{{ categoryLabels() }}</dd>
   @if (field.aipReference) {
-    <dt>Αναφορά AIP</dt>
+    <dt i18n>Αναφορά AIP</dt>
     <dd>{{ field.aipReference }}</dd>
   }
   @if (field.municipality) {
-    <dt>Περιοχή</dt>
+    <dt i18n>Περιοχή</dt>
     <dd>{{ field.municipality }}</dd>
   }
   @let location = field.position;
-  <dt>Συντεταγμένες</dt>
+  <dt i18n>Συντεταγμένες</dt>
   <dd>
     {{ location.latitude | number: '1.4-4' }}°, {{ location.longitude | number: '1.4-4' }}°
     <span class="coordinates-source">
-      {{ location.source }}{{ location.reviewRequired ? ' · θέση προς επαλήθευση' : '' }}
+      {{ location.source }}{{ location.reviewRequired ? labels.positionReview : '' }}
     </span>
   </dd>
   @if (field.elevationFt != null) {
-    <dt>Υψόμετρο</dt>
+    <dt i18n>Υψόμετρο</dt>
     <dd>{{ field.elevationFt | number: '1.0-2' }} ft AMSL</dd>
   }
   @if (field.operator) {
-    <dt>Φορέας</dt>
+    <dt i18n>Φορέας</dt>
     <dd>{{ field.operator }}</dd>
   }
 </dl>
 
 @if (runways().length) {
-  <h3>Διάδρομοι</h3>
+  <h3 i18n>Διάδρομοι</h3>
   <ul class="runways">
     @for (runway of runways(); track runway.designator) {
       <li>
         @if (runway.bearings.length) {
           <div class="runway-compass" aria-hidden="true">
-            <span>Β</span>
+            <span i18n>Β</span>
             <i [style.rotate.deg]="runway.bearings[0]"></i>
           </div>
         }
@@ -46,8 +46,8 @@
               {{ runway.bearings.join('° / ') }}° ·
               {{
                 runway.isTrue
-                  ? 'αληθής προσανατολισμός'
-                  : 'κατά προσέγγιση μαγνητικός προσανατολισμός'
+                  ? labels.trueBearing
+                  : labels.approximateMagneticBearing
               }}
             </span>
           }
@@ -56,7 +56,7 @@
               @if (runway.lengthM != null) {
                 {{ runway.lengthM }}{{ runway.widthM != null ? ' × ' + runway.widthM : '' }} m
               } @else if (runway.widthM != null) {
-                Πλάτος {{ runway.widthM }} m
+                <ng-container i18n>Πλάτος {{ runway.widthM }} m</ng-container>
               }
               @if (runway.surface) {
                 {{ runway.lengthM != null || runway.widthM != null ? ' · ' : ''
@@ -71,7 +71,7 @@
 }
 
 @if (field.frequencies.length) {
-  <h3>Συχνότητες</h3>
+  <h3 i18n>Συχνότητες</h3>
   <ul class="frequencies">
     @for (frequency of field.frequencies; track $index) {
       <li>{{ frequency.service }} · {{ frequency.value }}</li>

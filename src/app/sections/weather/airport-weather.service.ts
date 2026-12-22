@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, scan, switchMap, timer } from 'rxjs';
+import { SITE_IN_ENGLISH } from '../../core/site-locale';
 import { LARISSA_AIRPORT, WeatherLocation } from './weather-locations';
 
 const AIRPORTS_URL = '/api/aviation/airports';
@@ -88,7 +89,11 @@ function toSnapshot({ data }: EmyResponse): Omit<AirportWeatherState, 'status'> 
       {
         id: isLarissa ? LARISSA_AIRPORT.id : location.name,
         code,
-        name: isLarissa ? LARISSA_AIRPORT.name : location.localName?.trim() || location.name,
+        name: isLarissa
+          ? LARISSA_AIRPORT.name
+          : SITE_IN_ENGLISH
+            ? location.name
+            : location.localName?.trim() || location.name,
         latitude: location.latitude,
         longitude: location.longitude,
         metar: code && metarCode === code ? availableReport(metar) : null,

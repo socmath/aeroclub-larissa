@@ -94,7 +94,7 @@ export function readMetar(report: string, reference: Date): MetarObservation {
     windShear: [
       ...observation.matchAll(/(?:^|\s)WS\s+(ALL\s+RWY|(?:RWY\s*|R)\d{2}[LCR]?)(?=\s|$)/g),
     ].map(([, location]) =>
-      /^ALL\b/.test(location) ? 'Όλοι οι διάδρομοι' : location.replace(/^R(?:WY)?\s*/, 'RWY '),
+      /^ALL\b/.test(location) ? $localize`Όλοι οι διάδρομοι` : location.replace(/^R(?:WY)?\s*/, 'RWY '),
     ),
     trend: readMetarTrend(trends),
     temperature: readDegrees(temperature?.[1]),
@@ -114,7 +114,7 @@ function readMetarTrend(groups: readonly string[]): MetarObservation['trend'] {
   if (!groups.length) return null;
   if (/^NOSIG(?:\s|$)/.test(groups[0])) return 'NOSIG';
 
-  const labels = { FM: 'Από', TL: 'Έως', AT: 'Στις' };
+  const labels = { FM: $localize`Από`, TL: $localize`Έως`, AT: $localize`Στις` };
   return groups.flatMap((group): MetarTrendChange[] => {
     const [indicator, ...tokens] = group.split(/\s+/);
     if (indicator !== 'BECMG' && indicator !== 'TEMPO') return [];
@@ -163,7 +163,7 @@ export function readConditions(text: string): AviationConditions {
   if (weather) {
     result.weather = weather;
   } else if (noSignificantWeather) {
-    result.weather = { icon: 'visibility', color: '#315f7d', label: 'Χωρίς σημαντικά φαινόμενα' };
+    result.weather = { icon: 'visibility', color: '#315f7d', label: $localize`Χωρίς σημαντικά φαινόμενα` };
   }
 
   const sky = readSky(tokens);
@@ -229,10 +229,10 @@ function readSky(tokens: readonly string[]): AviationSky | undefined {
   }
   if (layers.length) return { layers };
   if (tokens.includes('CAVOK') || tokens.includes('NSC')) {
-    return { layers, summary: 'Χωρίς σημαντική νέφωση' };
+    return { layers, summary: $localize`Χωρίς σημαντική νέφωση` };
   }
   if (tokens.some((token) => /^(?:SKC|CLR|NCD)$/.test(token))) {
-    return { layers, summary: 'Δεν αναφέρονται νέφη' };
+    return { layers, summary: $localize`Δεν αναφέρονται νέφη` };
   }
   return undefined;
 }

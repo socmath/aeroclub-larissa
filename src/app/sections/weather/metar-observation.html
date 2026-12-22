@@ -2,7 +2,7 @@
 @let data = conditions();
 
 @if (report.time; as time) {
-  <p class="observed-at">
+  <p class="observed-at" i18n>
     Παρατήρηση
     <time [attr.datetime]="time.toISOString()">{{ time | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time>
   </p>
@@ -21,7 +21,7 @@
         </span>
       }
       @if (report.temperature !== null) {
-        <strong class="temperature" aria-label="Θερμοκρασία {{ report.temperature }} °C"
+        <strong class="temperature" i18n-aria-label aria-label="Θερμοκρασία {{ report.temperature }} °C"
           >{{ report.temperature }} <small>°C</small></strong
         >
       }
@@ -32,28 +32,28 @@
 
     <dl class="summary-values">
       <div>
-        <dt>Ορατότητα</dt>
-        <dd>{{ data.visibility ?? 'Δεν αναφέρεται' }}</dd>
+        <dt i18n>Ορατότητα</dt>
+        <dd>{{ data.visibility ?? labels.unreported }}</dd>
       </div>
       <div>
-        <dt>Οροφή νεφών</dt>
+        <dt i18n>Οροφή νεφών</dt>
         <dd>
           @let base = ceiling();
           @if (base === 'unknown') {
-            Άγνωστο ύψος
+            <ng-container i18n>Άγνωστο ύψος</ng-container>
           } @else if (base !== null) {
             {{ base }} ft AGL
           } @else if (data.sky) {
-            Χωρίς αναφερόμενη οροφή
+            <ng-container i18n>Χωρίς αναφερόμενη οροφή</ng-container>
           } @else {
-            Δεν αναφέρεται
+            <ng-container i18n>Δεν αναφέρεται</ng-container>
           }
         </dd>
       </div>
     </dl>
     @if (category(); as code) {
       <div class="category-line">
-        <span>Κατηγορία καιρού</span>
+        <span i18n>Κατηγορία καιρού</span>
         <strong class="category" [attr.data-category]="code">{{ code }}</strong>
       </div>
     }
@@ -84,37 +84,37 @@
     report.dewPoint !== null ||
     altitude !== null
   ) {
-    <div class="measurements" role="group" aria-label="Πρόσθετα στοιχεία παρατήρησης">
+    <div class="measurements" role="group" i18n-aria-label aria-label="Πρόσθετα στοιχεία παρατήρησης">
       <dl class="observation-values">
         @if (age(); as elapsed) {
           <div>
-            <dt><mat-icon>schedule</mat-icon> Ηλικία δελτίου</dt>
+            <dt i18n><mat-icon>schedule</mat-icon> Ηλικία δελτίου</dt>
             <dd>{{ elapsed }}</dd>
           </div>
         }
         @if (sunEvent(); as sun) {
-          <div title="Εκτίμηση σε ώρα Ελλάδας">
-            <dt>
+          <div i18n-title title="Εκτίμηση σε ώρα Ελλάδας">
+            <dt i18n>
               <mat-icon>{{ sun.icon }}</mat-icon> {{ sun.label }} (ώρα Ελλάδας)
             </dt>
             <dd>{{ sun.text }}</dd>
           </div>
         }
         @if (humidity() !== null) {
-          <div title="Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR">
-            <dt><mat-icon>water_drop</mat-icon> Σχετική υγρασία</dt>
+          <div i18n-title title="Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR">
+            <dt i18n><mat-icon>water_drop</mat-icon> Σχετική υγρασία</dt>
             <dd>≈ {{ humidity() }}%</dd>
           </div>
         }
         @if (report.dewPoint !== null) {
           <div>
-            <dt><mat-icon>opacity</mat-icon> Σημείο δρόσου</dt>
+            <dt i18n><mat-icon>opacity</mat-icon> Σημείο δρόσου</dt>
             <dd>{{ report.dewPoint }} °C</dd>
           </div>
         }
         @if (altitude !== null) {
           <div [title]="densityAltitudeTitle()">
-            <dt><mat-icon>height</mat-icon> Ύψος πυκνότητας</dt>
+            <dt i18n><mat-icon>height</mat-icon> Ύψος πυκνότητας</dt>
             <dd>≈ {{ altitude }} ft</dd>
           </div>
         }
@@ -124,15 +124,15 @@
 
   @let reported = indicators();
   @if (reported.length) {
-    <section class="indicators" aria-label="Ενδείξεις φαινομένων METAR">
-      <h5>Αναφέρονται στο METAR</h5>
+    <section class="indicators" i18n-aria-label aria-label="Ενδείξεις φαινομένων METAR">
+      <h5 i18n>Αναφέρονται στο METAR</h5>
       <ul>
         @for (item of reported; track item.label) {
           <li [attr.data-state]="item.state">
             <mat-icon [fontIcon]="item.icon" />
             <span>{{ item.label }}</span>
             @if (item.state === 'vicinity') {
-              <small>Στην περιοχή</small>
+              <small i18n>Στην περιοχή</small>
             }
             @if (item.detail) {
               <small>{{ item.detail }}</small>
@@ -145,23 +145,23 @@
 </div>
 
 @if (trend(); as outlook) {
-  <section class="metar-trend" aria-label="Τάση METAR">
-    <h5>Τάση METAR</h5>
+  <section class="metar-trend" i18n-aria-label aria-label="Τάση METAR">
+    <h5 i18n>Τάση METAR</h5>
     @if (trendEndsAt(); as until) {
       <p>
-        {{ now() >= +until ? 'Έληξε' : 'Ισχύς έως' }}
+        {{ now() >= +until ? labels.expired : labels.validUntil }}
         <time [attr.datetime]="until.toISOString()"
           >{{ until | date: 'dd/MM HH:mm' : 'UTC' }} UTC</time
         >
       </p>
     }
     @if (outlook === 'NOSIG') {
-      <p><strong>NOSIG</strong> · Δεν αναμένεται σημαντική αλλαγή.</p>
+      <p i18n><strong>NOSIG</strong> · Δεν αναμένεται σημαντική αλλαγή.</p>
     } @else {
       @for (change of outlook; track $index) {
         <p>
           <strong>{{ change.indicator }}</strong> ·
-          {{ change.indicator === 'BECMG' ? 'Σταδιακή μεταβολή' : 'Προσωρινή μεταβολή' }}
+          {{ change.indicator === 'BECMG' ? labels.gradualChange : labels.temporaryChange }}
           @for (time of change.timing; track $index) {
             · {{ time }}
           }

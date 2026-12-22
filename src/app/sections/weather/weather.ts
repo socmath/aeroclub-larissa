@@ -28,7 +28,7 @@ export class WeatherSection {
   protected readonly state = inject(WeatherService).state;
 
   protected readonly meteoLinks: readonly LinkItem[] = [
-    { name: 'ΕΜΥ', url: 'https://www.emy.gr/' },
+    { name: $localize`ΕΜΥ`, url: 'https://www.emy.gr/' },
     { name: 'Windy', url: 'https://www.windy.com/?39.656,22.340,15,m:eLgagMp' },
   ];
 }

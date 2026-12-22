@@ -16,11 +16,17 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": { "code": "el", "subPath": "" },
+        "locales": { "en-GB": { "translation": "src/locale/messages.en-GB.xlf", "subPath": "en" } }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "polyfills": ["@angular/localize/init"],
+            "i18nMissingTranslation": "error",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "allowedCommonJsDependencies": ["leaflet"],
@@ -42,6 +48,7 @@
           "configurations": {
             "production": {
               "server": "src/main.server.ts",
+              "localize": true,
               "outputMode": "static",
               "budgets": [
                 {
@@ -57,7 +64,11 @@
               ],
               "outputHashing": "all"
             },
+            "el": { "localize": ["el"] },
+            "en": { "localize": ["en-GB"] },
+            "en-development": { "baseHref": "/en/" },
             "development": {
+              "localize": ["el"],
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -78,13 +89,20 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "aeroclub-larissa:build:production"
+              "buildTarget": "aeroclub-larissa:build:production,el"
             },
             "development": {
               "buildTarget": "aeroclub-larissa:build:development"
+            },
+            "en": {
+              "buildTarget": "aeroclub-larissa:build:development,en,en-development"
             }
           },
           "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": { "buildTarget": "aeroclub-larissa:build:development" }
         },
         "test": {
           "builder": "@angular/build:unit-test"

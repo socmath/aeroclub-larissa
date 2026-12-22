@@ -1,3 +1,4 @@
+import { LocationStrategy } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,6 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { PRIMARY_OUTLET, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth.service';
+import { LanguageSwitch } from '../../shared/language-switch';
 import { SECTIONS, ScrollService } from '../../core/scroll.service';
 
 function isModifiedClick(event: MouseEvent): boolean {
@@ -22,11 +24,18 @@ function isModifiedClick(event: MouseEvent): boolean {
     MatMenuModule,
     RouterLink,
     RouterLinkActive,
+    LanguageSwitch,
   ],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header {
+  protected readonly homeHref = inject(LocationStrategy).prepareExternalUrl('/');
+  protected readonly labels = {
+    myAccount: $localize`Ο λογαριασμός μου`,
+    signIn: $localize`Σύνδεση`,
+    account: $localize`Λογαριασμός`,
+  };
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   protected readonly onHome = computed(() => {

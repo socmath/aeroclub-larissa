@@ -1,16 +1,17 @@
+import { SITE_LOCALE } from '../../core/site-locale';
 import { Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { assessVfr, describeCondition } from './weather-conditions';
 import type { ForecastState } from './weather.service';
 
-const TIME_FORMAT = new Intl.DateTimeFormat('el-GR', {
+const TIME_FORMAT = new Intl.DateTimeFormat(SITE_LOCALE, {
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
   timeZone: 'Europe/Athens',
 });
-const TIMESTAMP_FORMAT = new Intl.DateTimeFormat('el-GR', {
+const TIMESTAMP_FORMAT = new Intl.DateTimeFormat(SITE_LOCALE, {
   dateStyle: 'short',
   timeStyle: 'short',
   hourCycle: 'h23',

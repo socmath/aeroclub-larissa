@@ -14,16 +14,16 @@
         @let runway = selectedRunway();
         <div class="wind-header">
           <div class="wind-summary">
-            <span class="instrument-label">Άνεμος</span>
+            <span class="instrument-label" i18n>Άνεμος</span>
             <div class="wind-speed">
               <strong>{{ wind.speed }} {{ wind.unit }}</strong>
               @if (wind.gust !== null) {
-                <span>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
+                <span i18n>Ριπές {{ wind.gust }} {{ wind.unit }}</span>
               }
             </div>
           </div>
           @if (runways().length > 1) {
-            <div class="runway-options" role="group" aria-label="Διάδρομος">
+            <div class="runway-options" role="group" i18n-aria-label aria-label="Διάδρομος">
               @for (option of runways(); track option.designator) {
                 <button
                   type="button"
@@ -43,13 +43,7 @@
           class="compass"
           viewBox="-132 -132 264 264"
           role="img"
-          [attr.aria-label]="
-            (direction === null ? 'Πυξίδα ανέμου' : 'Άνεμος από ' + direction + '° αληθείς') +
-            (diagram
-              ? (schematicRunway ? ' · Σχηματικός διάδρομος ' : ' · Διάδρομος ') +
-                runway?.designator
-              : '')
-          "
+          [attr.aria-label]="compassLabel(direction, diagram ? runway?.designator : undefined, schematicRunway)"
         >
           <circle class="compass-ring" [attr.r]="dialRadius" />
           @if (diagram) {
@@ -107,16 +101,16 @@
         @if (direction === null || schematicRunway || wind.range) {
           <div class="wind-values">
             @if (wind.speed === 0) {
-              <span>Άπνοια</span>
+              <span i18n>Άπνοια</span>
             } @else if (wind.variable) {
-              <span>Μεταβλητός</span>
+              <span i18n>Μεταβλητός</span>
             } @else if (direction === null) {
-              <span>Άγνωστη διεύθυνση</span>
+              <span i18n>Άγνωστη διεύθυνση</span>
             } @else if (schematicRunway) {
-              <span>Από {{ direction }}° αληθείς</span>
+              <span i18n>Από {{ direction }}° αληθείς</span>
             }
             @if (wind.range) {
-              <span>Μεταβολή {{ wind.range }}</span>
+              <span i18n>Μεταβολή {{ wind.range }}</span>
             }
           </div>
         }
@@ -128,30 +122,30 @@
                 <span>
                   {{ runway.designator }} ·
                   @if (schematicRunway) {
-                    Σχηματικά (≈ {{ runway.magneticBearings.join('° / ') }}° μαγνητικές)
+                    <ng-container i18n>Σχηματικά (≈ {{ runway.magneticBearings.join('° / ') }}° μαγνητικές)</ng-container>
                   } @else {
-                    Αζιμούθιο μη διαθέσιμο
+                    <ng-container i18n>Αζιμούθιο μη διαθέσιμο</ng-container>
                   }
                 </span>
               }
               @if (nearbyWind) {
-                <span>Άνεμος κοντινού σταθμού</span>
+                <span i18n>Άνεμος κοντινού σταθμού</span>
               }
             </div>
           }
           @if (components().length) {
-            <ul class="runway-components" aria-label="Συνιστώσες μέσου ανέμου METAR">
+            <ul class="runway-components" i18n-aria-label aria-label="Συνιστώσες μέσου ανέμου METAR">
               @for (end of components(); track end.designator) {
                 <li>
                   <strong>{{ end.designator }}</strong>
                   @if (end.longitudinal < 0) {
-                    Ούριος {{ -end.longitudinal }} {{ wind.unit }}
+                    <ng-container i18n>Ούριος {{ -end.longitudinal }} {{ wind.unit }}</ng-container>
                   } @else {
-                    Μετωπικός {{ end.longitudinal }} {{ wind.unit }}
+                    <ng-container i18n>Μετωπικός {{ end.longitudinal }} {{ wind.unit }}</ng-container>
                   }
-                  · Πλάγιος {{ end.crosswind < 0 ? -end.crosswind : end.crosswind }} {{ wind.unit }}
+                  <ng-container i18n>· Πλάγιος {{ end.crosswind < 0 ? -end.crosswind : end.crosswind }} {{ wind.unit }}</ng-container>
                   @if (end.crosswind) {
-                    {{ end.crosswind > 0 ? 'από δεξιά' : 'από αριστερά' }}
+                    {{ end.crosswind > 0 ? labels.fromRight : labels.fromLeft }}
                   }
                 </li>
               }
@@ -159,8 +153,8 @@
           }
         }
       } @else {
-        <span class="instrument-label">Άνεμος</span>
-        <p class="empty">Δεν αναφέρεται.</p>
+        <span class="instrument-label" i18n>Άνεμος</span>
+        <p class="empty" i18n>Δεν αναφέρεται.</p>
       }
       <ng-content select="[wind-footer]" />
     </div>
@@ -168,7 +162,7 @@
 
   @if (data.sky; as sky) {
     <div class="sky">
-      <span class="instrument-label">Νέφωση</span>
+      <span class="instrument-label" i18n>Νέφωση</span>
       @if (sky.summary) {
         <p>{{ sky.summary }}</p>
       }
@@ -199,7 +193,7 @@
           @for (layer of sky.layers; track $index) {
             <li>
               <span>
-                {{ layer.code === 'VV' ? 'Κατακόρυφη ορατότητα' : layer.code }}
+                {{ layer.code === 'VV' ? labels.verticalVisibility : layer.code }}
                 @if (layer.amount) {
                   <small>{{ layer.amount }}</small>
                 }
@@ -208,7 +202,7 @@
                 }
               </span>
               <strong>{{
-                layer.height === null ? 'Άγνωστο ύψος' : layer.height + ' ft AGL'
+                layer.height === null ? labels.unknownHeight : layer.height + ' ft AGL'
               }}</strong>
             </li>
           }
@@ -217,8 +211,8 @@
     </div>
   } @else if (instrumentsOnly()) {
     <div class="sky">
-      <span class="instrument-label">Νέφωση</span>
-      <p class="empty">Δεν αναφέρεται.</p>
+      <span class="instrument-label" i18n>Νέφωση</span>
+      <p class="empty" i18n>Δεν αναφέρεται.</p>
     </div>
   }
 
@@ -226,7 +220,7 @@
     <dl class="measurements">
       @if (data.visibility; as visibility) {
         <div>
-          <dt>Ορατότητα</dt>
+          <dt i18n>Ορατότητα</dt>
           <dd>
             <strong>{{ visibility }}</strong>
           </dd>
@@ -234,7 +228,7 @@
       }
       @if (ceiling() !== null) {
         <div>
-          <dt>Οροφή νεφών</dt>
+          <dt i18n>Οροφή νεφών</dt>
           <dd>
             <strong>{{ ceiling() }} ft AGL</strong>
           </dd>
@@ -245,5 +239,5 @@
 </div>
 
 @if (!instrumentsOnly() && !data.wind && !data.visibility && !data.sky && !data.weather) {
-  <p class="empty">Δεν υπάρχουν διαθέσιμα στοιχεία.</p>
+  <p class="empty" i18n>Δεν υπάρχουν διαθέσιμα στοιχεία.</p>
 }

@@ -75,7 +75,7 @@ describe('METAR observation view', () => {
       'Κοντινός σταθμός METAR',
     );
     expect(view.querySelector('.wind app-metar-pressure small')?.textContent).toBe(
-      'LGLR - 12.4 km',
+      'LGLR - 12,4 km',
     );
     expect(view.querySelector('.wind app-metar-pressure dd')?.textContent).toBe('1030 hPa');
 
@@ -84,7 +84,7 @@ describe('METAR observation view', () => {
       airports: [{ ...snapshot.airports[0], code: '12345' }],
     }));
     fixture.detectChanges();
-    expect(view.querySelector('.wind app-metar-pressure small')?.textContent).toBe('12.4 km');
+    expect(view.querySelector('.wind app-metar-pressure small')?.textContent).toBe('12,4 km');
     state.update((snapshot) => ({
       ...snapshot,
       airports: [{ ...snapshot.airports[0], code: LARISSA_AIRPORT.code }],

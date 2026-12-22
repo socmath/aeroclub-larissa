@@ -63,7 +63,7 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
   let conditions = readConditions(body.slice(0, groups[0]?.index ?? body.length));
   let cursor = start;
   let kind: PeriodKind = 'prevailing';
-  let label = 'Επικρατούσα πρόγνωση';
+  let label = $localize`Επικρατούσα πρόγνωση`;
 
   const addPrevailing = (until: Date) => {
     if (cursor < until) {
@@ -90,7 +90,7 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
       cursor = from;
       conditions = readConditions(section);
       kind = 'from';
-      label = 'Νέα επικρατούσα πρόγνωση';
+      label = $localize`Νέα επικρατούσα πρόγνωση`;
       continue;
     }
 
@@ -103,7 +103,7 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
       addPrevailing(range.start);
       prevailing.push({
         kind: 'change',
-        label: 'Σταδιακή αλλαγή',
+        label: $localize`Σταδιακή αλλαγή`,
         indicator: type,
         ...range,
         conditions: updates,
@@ -111,12 +111,14 @@ function readPeriods(body: string, start: Date, end: Date): Period[] {
       cursor = range.end;
       conditions = { ...conditions, ...updates };
       kind = 'prevailing';
-      label = 'Μετά τη σταδιακή αλλαγή';
+      label = $localize`Μετά τη σταδιακή αλλαγή`;
     } else {
       const probability = type.startsWith('PROB');
       const periodLabel = probability
-        ? `${type.endsWith('TEMPO') ? 'Προσωρινά · ' : ''}Πιθανότητα ${type.slice(4, 6)}%`
-        : 'Προσωρινή μεταβολή';
+        ? (type.endsWith('TEMPO')
+            ? $localize`Προσωρινά · Πιθανότητα ${type.slice(4, 6)}:probability:%`
+            : $localize`Πιθανότητα ${type.slice(4, 6)}:probability:%`)
+        : $localize`Προσωρινή μεταβολή`;
       alternatives.push({
         kind: probability ? 'probability' : 'temporary',
         label: periodLabel,

@@ -17,39 +17,39 @@ interface LinkCategory {
 export class LinksSection {
   protected readonly categories: readonly LinkCategory[] = [
     {
-      title: 'Επίσημοι Οργανισμοί',
+      title: $localize`Επίσημοι Οργανισμοί`,
       icon: 'account_balance',
       links: [
         {
           name: 'EASA',
           url: 'https://www.easa.europa.eu/',
-          description: 'Ευρωπαϊκός Οργανισμός Ασφάλειας Πολιτικής Αεροπορίας',
+          description: $localize`Ευρωπαϊκός Οργανισμός Ασφάλειας Πολιτικής Αεροπορίας`,
         },
-        { name: 'ΥΠΑ', url: 'https://www.ypa.gr/', description: 'Υπηρεσία Πολιτικής Αεροπορίας' },
-        { name: 'ΑΠΑ', url: 'https://www.hcaa.gov.gr/', description: 'Αρχή Πολιτικής Αεροπορίας' },
-        { name: 'FAI', url: 'https://www.fai.org/', description: 'Παγκόσμια Αεραθλητική Ομοσπονδία' },
-        { name: 'ΕΛΑΟ', url: 'https://www.elao.website/', description: 'Ελληνική Αεραθλητική Ομοσπονδία' },
+        { name: $localize`ΥΠΑ`, url: 'https://www.ypa.gr/', description: $localize`Υπηρεσία Πολιτικής Αεροπορίας` },
+        { name: $localize`ΑΠΑ`, url: 'https://www.hcaa.gov.gr/', description: $localize`Αρχή Πολιτικής Αεροπορίας` },
+        { name: 'FAI', url: 'https://www.fai.org/', description: $localize`Παγκόσμια Αεραθλητική Ομοσπονδία` },
+        { name: $localize`ΕΛΑΟ`, url: 'https://www.elao.website/', description: $localize`Ελληνική Αεραθλητική Ομοσπονδία` },
         {
-          name: 'AOPA Ελλάδας',
+          name: $localize`AOPA Ελλάδας`,
           url: 'https://www.aopa.gr/el/',
-          description: 'Σύλλογος Ιδιοκτητών Αεροσκαφών - ελληνικό παράρτημα',
+          description: $localize`Σύλλογος Ιδιοκτητών Αεροσκαφών - ελληνικό παράρτημα`,
         },
       ],
     },
     {
-      title: 'Εκπαιδευτικό Υλικό',
+      title: $localize`Εκπαιδευτικό Υλικό`,
       icon: 'school',
       links: [
-        { name: 'SKYbrary', url: 'https://www.skybrary.aero/', description: 'Διαδικτυακή Αεροπορική Βιβλιοθήκη' },
+        { name: 'SKYbrary', url: 'https://www.skybrary.aero/', description: $localize`Διαδικτυακή Αεροπορική Βιβλιοθήκη` },
         {
           name: 'FAA Training Resources',
           url: 'https://www.faa.gov/training_testing/',
-          description: 'Εκπαιδευτικό Υλικό της αμερικανικής Υπηρεσίας Πολιτικής Αεροπορίας',
+          description: $localize`Εκπαιδευτικό Υλικό της αμερικανικής Υπηρεσίας Πολιτικής Αεροπορίας`,
         },
       ],
     },
     {
-      title: 'Αεροπλοΐα & Χάρτες',
+      title: $localize`Αεροπλοΐα & Χάρτες`,
       icon: 'map',
       links: [
         {
@@ -60,7 +60,7 @@ export class LinksSection {
         {
           name: 'FlightRadar24',
           url: 'https://www.flightradar24.com/39.44,22.18/9',
-          description: 'Διαδικτυακή Πλατφόρμα Παρακολούθησης Πτήσεων',
+          description: $localize`Διαδικτυακή Πλατφόρμα Παρακολούθησης Πτήσεων`,
         },
       ],
     },

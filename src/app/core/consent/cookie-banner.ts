@@ -14,16 +14,16 @@ import { ConsentChoice, ConsentService } from './consent.service';
         aria-labelledby="cookie-title"
       >
         <h2 id="cookie-title">Cookies</h2>
-        <p>
+        <p i18n>
           Χρησιμοποιούμε cookies του Google Analytics για να μετράμε την επισκεψιμότητα και να
           βελτιώνουμε τον ιστότοπο. Θα ενεργοποιηθούν μόνο αν συμφωνήσετε. Μπορείτε να αλλάξετε την
           επιλογή σας οποιαδήποτε στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας.
         </p>
         <div class="actions">
-          <button #firstAction mat-stroked-button type="button" (click)="saveChoice('denied')">
+          <button #firstAction mat-stroked-button type="button" (click)="saveChoice('denied')" i18n>
             Απόρριψη
           </button>
-          <button mat-flat-button type="button" (click)="saveChoice('granted')">Αποδοχή</button>
+          <button mat-flat-button type="button" (click)="saveChoice('granted')" i18n>Αποδοχή</button>
         </div>
       </section>
     } @else if (consent.analyticsConfigured) {
@@ -33,6 +33,7 @@ import { ConsentChoice, ConsentService } from './consent.service';
         type="button"
         aria-haspopup="dialog"
         (click)="openSettings()"
+        i18n
       >
         Ρυθμίσεις cookies
       </button>

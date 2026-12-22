@@ -13,6 +13,7 @@ const serverConfig = mergeApplicationConfig(appConfig, {
   providers: [
     provideServerRendering(
       withRoutes([
+        { path: '', renderMode: RenderMode.Prerender },
         { path: AIRPORTS_ROUTE, renderMode: RenderMode.Prerender },
         { path: '**', renderMode: RenderMode.Client },
       ]),
@@ -21,7 +22,10 @@ const serverConfig = mergeApplicationConfig(appConfig, {
     { provide: WeatherService, useValue: { state: signal({ status: 'loading' }) } },
     {
       provide: AirportWeatherService,
-      useValue: { state: signal({ status: 'loading', airports: [], publishedAt: null }) },
+      useValue: {
+        state: signal({ status: 'loading', airports: [], publishedAt: null }),
+        larissa: signal(undefined),
+      },
     },
     { provide: SUPABASE_CONFIG, useValue: { url: '', publishableKey: '' } },
     { provide: GTM_CONTAINER_ID, useValue: '' },

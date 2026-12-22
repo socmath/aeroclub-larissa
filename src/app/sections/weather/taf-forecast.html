@@ -10,13 +10,13 @@
 </ng-template>
 
 <ng-template #unreported>
-  <span class="unreported" title="Δεν αναφέρεται">—</span>
+  <span class="unreported" i18n-title title="Δεν αναφέρεται">—</span>
 </ng-template>
 
 <div class="forecast-header">
   <div>
-    <h5>Ωριαία πρόγνωση</h5>
-    <p class="forecast-time">
+    <h5 i18n>Ωριαία πρόγνωση</h5>
+    <p class="forecast-time" i18n>
       Έκδοση
       <time [attr.datetime]="taf.issued.toISOString()">{{
         format.dateTime.format(taf.issued)
@@ -25,7 +25,7 @@
       <ng-container [ngTemplateOutlet]="timeRange" [ngTemplateOutletContext]="{ $implicit: taf }" />
     </p>
   </div>
-  <div class="time-zones" role="group" aria-label="Ζώνη ώρας της πρόγνωσης">
+  <div class="time-zones" role="group" i18n-aria-label aria-label="Ζώνη ώρας της πρόγνωσης">
     @for (timeZone of timeZones; track timeZone.id) {
       <button
         type="button"
@@ -41,10 +41,10 @@
 <div
   class="forecast-table-scroll"
   role="region"
-  aria-label="Ωριαίος πίνακας TAF με οριζόντια κύλιση"
+  i18n-aria-label aria-label="Ωριαίος πίνακας TAF με οριζόντια κύλιση"
   tabindex="0"
 >
-  <table class="forecast-table" aria-label="Επικρατούσες συνθήκες ανά ώρα">
+  <table class="forecast-table" i18n-aria-label aria-label="Επικρατούσες συνθήκες ανά ώρα">
     <colgroup>
       <col />
       @for (hour of columns; track +hour.time) {
@@ -56,7 +56,7 @@
     </colgroup>
     <thead>
       <tr>
-        <th scope="col">Ώρα</th>
+        <th scope="col" i18n>Ώρα</th>
         @for (hour of columns; track +hour.time) {
           <th scope="col">
             @if (hour.parts[0]; as first) {
@@ -126,18 +126,18 @@
                     }
                     @case ('ceiling') {
                       @if (part.ceiling === 'unknown') {
-                        Άγνωστο
+                        <ng-container i18n>Άγνωστο</ng-container>
                       } @else if (part.ceiling !== null) {
                         <strong>{{ part.ceiling }} ft</strong>
                       } @else if (data.sky) {
-                        <span title="Χωρίς αναφερόμενη οροφή BKN, OVC ή VV">—</span>
+                        <span i18n-title title="Χωρίς αναφερόμενη οροφή BKN, OVC ή VV">—</span>
                       } @else {
                         <ng-container [ngTemplateOutlet]="unreported" />
                       }
                     }
                     @case ('direction') {
                       @if (wind?.speed === 0) {
-                        Άπνοια
+                        <ng-container i18n>Άπνοια</ng-container>
                       } @else if (wind?.variable) {
                         VRB
                       } @else if (wind?.direction != null) {
@@ -174,7 +174,7 @@
       }
       @if (hasChanges()) {
         <tr>
-          <th scope="row">Μεταβολές</th>
+          <th scope="row" i18n>Μεταβολές</th>
           @for (hour of columns; track +hour.time) {
             <td>
               @for (period of hour.changes; track period.id) {
@@ -200,16 +200,16 @@
       }
       @if (hasSunOrTemperature()) {
         <tr>
-          <th scope="row">Ήλιος / °C</th>
+          <th scope="row" i18n>Ήλιος / °C</th>
           @for (hour of columns; track +hour.time) {
             <td>
               @for (event of hour.sunEvents; track event.kind) {
-                @let label = event.kind === 'sunrise' ? 'Ανατολή' : 'Δύση';
-                <span class="solar-event" [title]="label + ' (εκτίμηση)'">
+                @let label = event.kind === 'sunrise' ? labels.sunrise : labels.sunset;
+                <span class="solar-event" [title]="estimatedSolarEvent(label)">
                   <mat-icon>{{ event.kind === 'sunrise' ? 'wb_sunny' : 'brightness_3' }}</mat-icon>
                   <time
                     [attr.datetime]="event.time.toISOString()"
-                    [attr.aria-label]="label + ' περίπου στις ' + format.time.format(event.time)"
+                    [attr.aria-label]="solarEventTime(label, format.time.format(event.time))"
                     >{{ format.time.format(event.time) }}</time
                   >
                 </span>
@@ -217,7 +217,7 @@
               @for (temperature of hour.temperatures; track $index) {
                 <span
                   class="solar-event"
-                  [title]="temperature.kind === 'max' ? 'Μέγιστη (TX)' : 'Ελάχιστη (TN)'"
+                  [title]="temperature.kind === 'max' ? labels.maximumTemperature : labels.minimumTemperature"
                 >
                   {{ temperature.kind === 'max' ? 'TX' : 'TN' }} {{ temperature.degrees }}°C
                 </span>
@@ -231,8 +231,8 @@
 </div>
 
 <details class="category-key">
-  <summary>Κατηγορίες καιρού</summary>
-  <p>
+  <summary i18n>Κατηγορίες καιρού</summary>
+  <p i18n>
     Οι ενδείξεις VFR, MVFR, IFR και LIFR υπολογίζονται από την ορατότητα και την οροφή (ft AGL) της
     κύριας πρόγνωσης.
     <a [href]="awcUrl" target="_blank" rel="noopener noreferrer" (click)="openAwc($event)"
@@ -242,7 +242,7 @@
 </details>
 
 @if (selected?.period; as period) {
-  <section class="period-details" aria-label="Λεπτομέρειες επιλεγμένης περιόδου">
+  <section class="period-details" i18n-aria-label aria-label="Λεπτομέρειες επιλεγμένης περιόδου">
     <header class="detail-heading" aria-live="polite">
       <h5>
         @if (period.indicator) {
@@ -258,9 +258,9 @@
       </span>
     </header>
     @if (period.kind === 'change') {
-      <p class="forecast-time">Η μεταβολή αναμένεται μέσα στο συγκεκριμένο διάστημα.</p>
+      <p class="forecast-time" i18n>Η μεταβολή αναμένεται μέσα στο συγκεκριμένο διάστημα.</p>
     } @else if (period.kind === 'temporary' || period.kind === 'probability') {
-      <p class="forecast-time">Εμφανίζονται μόνο τα στοιχεία που αναφέρονται στην ομάδα.</p>
+      <p class="forecast-time" i18n>Εμφανίζονται μόνο τα στοιχεία που αναφέρονται στην ομάδα.</p>
     }
     <app-aviation-conditions [conditions]="period.conditions" />
   </section>

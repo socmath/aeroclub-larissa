@@ -1,10 +1,11 @@
+import { SITE_LOCALE } from '../../core/site-locale';
 import { DatePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { interval, map } from 'rxjs';
 import { AviationConditionsView } from './aviation-conditions';
-import { cloudCeiling, MetarObservation } from './aviation-report';
+import { AviationWind, cloudCeiling, MetarObservation } from './aviation-report';
 import { flightCategory, solarDays, weatherAt } from './aviation-weather';
 import { densityAltitudeFt } from './density-altitude';
 import { MetarPressure } from './metar-pressure';
@@ -13,7 +14,7 @@ import type { WeatherLocation } from './weather-locations';
 import { AIRFIELD_CATALOG, greatCircleDistanceKm } from './weather-map/airfield-catalog';
 
 const MINUTE_MS = 60_000;
-const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
+const LOCAL_TIME = new Intl.DateTimeFormat(SITE_LOCALE, {
   timeZone: 'Europe/Athens',
   hour: '2-digit',
   minute: '2-digit',
@@ -21,17 +22,17 @@ const LOCAL_TIME = new Intl.DateTimeFormat('el-GR', {
 });
 
 const WEATHER_INDICATORS = [
-  { icon: 'thunderstorm', label: 'Καταιγίδα', codes: ['TS'] },
-  { icon: 'rainy', label: 'Βροχή / ψιχάλα', codes: ['RA', 'DZ'] },
-  { icon: 'foggy', label: 'Ομίχλη / αχλύς', codes: ['FG', 'BR'] },
+  { icon: 'thunderstorm', label: $localize`Καταιγίδα`, codes: ['TS'] },
+  { icon: 'rainy', label: $localize`Βροχή / ψιχάλα`, codes: ['RA', 'DZ'] },
+  { icon: 'foggy', label: $localize`Ομίχλη / αχλύς`, codes: ['FG', 'BR'] },
   {
     icon: 'blur_on',
-    label: 'Καπνός / σκόνη / θόλωση',
+    label: $localize`Καπνός / σκόνη / θόλωση`,
     codes: ['FU', 'DU', 'SA', 'DS', 'SS', 'HZ'],
   },
-  { icon: 'terrain', label: 'Ηφαιστειακή τέφρα', codes: ['VA'] },
-  { icon: 'ac_unit', label: 'Χιόνι / χαλάζι', codes: ['SN', 'SG', 'IC', 'PL', 'GR', 'GS'] },
-  { icon: 'water_drop', label: 'Παγωμένη βροχή / ομίχλη', codes: ['FZ'] },
+  { icon: 'terrain', label: $localize`Ηφαιστειακή τέφρα`, codes: ['VA'] },
+  { icon: 'ac_unit', label: $localize`Χιόνι / χαλάζι`, codes: ['SN', 'SG', 'IC', 'PL', 'GR', 'GS'] },
+  { icon: 'water_drop', label: $localize`Παγωμένη βροχή / ομίχλη`, codes: ['FZ'] },
 ];
 
 interface Indicator {
@@ -48,6 +49,23 @@ interface Indicator {
   styleUrl: './metar-observation.scss',
 })
 export class MetarObservationView {
+  private trendWind(wind: AviationWind, direction: string): string {
+    const speed = `${wind.speed} ${wind.unit}`;
+    const summary = direction
+      ? $localize`Άνεμος ${direction}:direction: · ${speed}:speed:`
+      : $localize`Άνεμος ${speed}:speed:`;
+    return wind.gust === null
+      ? summary
+      : $localize`${summary}:wind: · ριπές ${wind.gust}:gust: ${wind.unit}:unit:`;
+  }
+
+  protected readonly labels = {
+    unreported: $localize`Δεν αναφέρεται`,
+    expired: $localize`Έληξε`,
+    validUntil: $localize`Ισχύς έως`,
+    gradualChange: $localize`Σταδιακή μεταβολή`,
+    temporaryChange: $localize`Προσωρινή μεταβολή`,
+  };
   readonly observation = input.required<MetarObservation>();
   readonly location = input.required<WeatherLocation | null>();
   readonly referenceAirfieldId = input<string | null>(null);
@@ -79,8 +97,8 @@ export class MetarObservationView {
   );
   protected readonly densityAltitudeTitle = computed(() =>
     this.observation().dewPoint === null
-      ? 'Εκτίμηση για τον σταθμό METAR με παραδοχή ξηρού αέρα'
-      : 'Εκτίμηση για τον σταθμό METAR με βάση και το σημείο δρόσου',
+      ? $localize`Εκτίμηση για τον σταθμό METAR με παραδοχή ξηρού αέρα`
+      : $localize`Εκτίμηση για τον σταθμό METAR με βάση και το σημείο δρόσου`,
   );
   protected readonly category = computed(() => flightCategory(this.conditions(), this.ceiling()));
   protected readonly trendEndsAt = computed(() => {
@@ -101,14 +119,13 @@ export class MetarObservationView {
       return {
         ...group,
         details: [
-          wind &&
-            `Άνεμος ${direction ? `${direction} · ` : ''}${wind.speed} ${wind.unit}${wind.gust !== null ? ` · ριπές ${wind.gust} ${wind.unit}` : ''}`,
-          visibility && `Ορατότητα ${visibility}`,
+          wind && this.trendWind(wind, direction),
+          visibility && $localize`Ορατότητα ${visibility}:visibility:`,
           weather?.label,
           sky?.summary,
           ...(sky?.layers.map(
             ({ code, height, type }) =>
-              `${code}${type ? ` ${type}` : ''} · ${height === null ? 'Άγνωστο ύψος' : `${height} ft AGL`}`,
+              `${code}${type ? ` ${type}` : ''} · ${height === null ? $localize`Άγνωστο ύψος` : `${height} ft AGL`}`,
           ) ?? []),
         ].filter(Boolean),
       };
@@ -133,8 +150,8 @@ export class MetarObservationView {
     const days = this.daylight()?.filter(({ polar }) => !polar) ?? [];
     const next = days
       .flatMap(({ sunrise, sunset }) => [
-        { time: sunrise, label: 'Ανατολή', icon: 'wb_sunny' },
-        { time: sunset, label: 'Δύση', icon: 'brightness_3' },
+        { time: sunrise, label: $localize`Ανατολή`, icon: 'wb_sunny' },
+        { time: sunset, label: $localize`Δύση`, icon: 'brightness_3' },
       ])
       .find((event) => event.time > +time);
     return next && { ...next, text: LOCAL_TIME.format(next.time) };
@@ -157,7 +174,9 @@ export class MetarObservationView {
     const minutes = Math.floor((this.now() - +time) / MINUTE_MS);
     if (minutes < 0) return null;
     const hours = Math.floor(minutes / 60);
-    return hours ? `${hours} ω ${minutes % 60} λ` : `${minutes} λ`;
+    return hours
+      ? $localize`${hours}:hours: ω ${minutes % 60}:minutes: λ`
+      : $localize`${minutes}:minutes: λ`;
   });
 
   protected readonly indicators = computed<readonly Indicator[]>(() => {
@@ -176,30 +195,30 @@ export class MetarObservationView {
       items.push({ icon: 'cloud', label: 'CB / TCU', state: 'observed' });
     }
     if (wind?.gust != null) {
-      items.push({ icon: 'air', label: 'Ριπές', state: 'observed' });
+      items.push({ icon: 'air', label: $localize`Ριπές`, state: 'observed' });
     }
     if (wind?.variable || wind?.range) {
-      items.push({ icon: 'swap_horiz', label: 'Μεταβλητή διεύθυνση', state: 'observed' });
+      items.push({ icon: 'swap_horiz', label: $localize`Μεταβλητή διεύθυνση`, state: 'observed' });
     }
     if (report.windShear.length) {
       items.push({
         icon: 'air',
-        label: 'Διάτμηση ανέμου (WS)',
+        label: $localize`Διάτμηση ανέμου (WS)`,
         state: 'observed',
         detail: report.windShear.join(', '),
       });
     }
     if (report.snowClosure) {
-      items.push({ icon: 'block', label: 'Κλείσιμο λόγω χιονιού (SNOCLO)', state: 'observed' });
+      items.push({ icon: 'block', label: $localize`Κλείσιμο λόγω χιονιού (SNOCLO)`, state: 'observed' });
     }
     if (verticalVisibility) {
       items.push({
         icon: 'vertical_align_bottom',
-        label: 'Κατακόρυφη ορατότητα (VV)',
+        label: $localize`Κατακόρυφη ορατότητα (VV)`,
         state: 'observed',
         detail:
           verticalVisibility.height === null
-            ? 'Άγνωστο ύψος'
+            ? $localize`Άγνωστο ύψος`
             : `${verticalVisibility.height} ft AGL`,
       });
     }
@@ -208,7 +227,7 @@ export class MetarObservationView {
         icon: 'visibility',
         label: 'CAVOK',
         state: 'observed',
-        detail: 'Ορατότητα ≥ 10 km · χωρίς σημαντικά νέφη ή φαινόμενα',
+        detail: $localize`Ορατότητα ≥ 10 km · χωρίς σημαντικά νέφη ή φαινόμενα`,
       });
     }
     return items;

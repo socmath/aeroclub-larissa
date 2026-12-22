@@ -47,8 +47,15 @@
     }
   }
 
+  .weather-map-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    color: var(--app-navy);
+  }
+
   .weather-map-disclaimer-button {
-    justify-self: end;
     padding-inline: 0.65rem;
     font-size: 0.8125rem;
     white-space: nowrap;

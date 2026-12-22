@@ -21,8 +21,8 @@ const STORAGE_KEY = 'bannerCollapsed';
           class="banner-handle"
           role="button"
           tabindex="0"
-          aria-label="Εμφάνιση banner"
-          title="Εμφάνιση banner"
+          i18n-aria-label aria-label="Εμφάνιση banner"
+          i18n-title title="Εμφάνιση banner"
           (click)="expand($event)"
           (keydown.enter)="expand($event)"
           (keydown.space)="expand($event)"
@@ -35,15 +35,15 @@ const STORAGE_KEY = 'bannerCollapsed';
             mat-icon-button
             type="button"
             class="btn-close"
-            aria-label="Απόκρυψη banner"
-            title="Απόκρυψη banner"
+            i18n-aria-label aria-label="Απόκρυψη banner"
+            i18n-title title="Απόκρυψη banner"
             (click)="collapse($event)"
           >
             <mat-icon>close</mat-icon>
           </button>
-          <div class="hero-title">ΠΕΤΑΞΤΕ ΜΑΖΙ ΜΑΣ</div>
+          <div class="hero-title" i18n>ΠΕΤΑΞΤΕ ΜΑΖΙ ΜΑΣ</div>
           <img src="assets/savannah.svg" alt="Savannah Aircraft" class="hero-aircraft-icon" height="96">
-          <div class="hero-subtitle">Κάντε το όνειρό σας πραγματικότητα με την Αερολέσχη Λάρισας</div>
+          <div class="hero-subtitle" i18n>Κάντε το όνειρό σας πραγματικότητα με την Αερολέσχη Λάρισας</div>
         </div>
       </div>
     </div>

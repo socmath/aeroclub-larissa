@@ -54,6 +54,20 @@ type SwipeSettlement = { animation: Animation; index: number | null };
   styleUrl: './hero.scss',
 })
 export class Hero {
+  protected slideLabel(type: HeroSlide['type'], number: number): string {
+    return type === 'video' ? $localize`Βίντεο ${number}:number:` : $localize`Φωτογραφία ${number}:number:`;
+  }
+
+  protected readonly labels = {
+    loadingForecast: $localize`Φόρτωση πρόγνωσης…`,
+    forecastUnavailable: $localize`Πρόγνωση προσωρινά μη διαθέσιμη`,
+    loadingMetar: $localize`Φόρτωση METAR…`,
+    metarUnavailable: $localize`METAR προσωρινά μη διαθέσιμο`,
+    unmute: $localize`Ενεργοποίηση ήχου`,
+    mute: $localize`Σίγαση ήχου`,
+    playSlideshow: $localize`Έναρξη προβολής`,
+    pauseSlideshow: $localize`Παύση προβολής`,
+  };
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly background = viewChild.required<ElementRef<HTMLElement>>('heroBackground');

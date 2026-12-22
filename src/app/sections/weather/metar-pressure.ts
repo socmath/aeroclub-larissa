@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
     <dl>
       <dt>
         <mat-icon>speed</mat-icon>
-        {{ pressure().endsWith('hPa') ? 'QNH' : 'Ρύθμιση υψομέτρου' }}
+        {{ pressure().endsWith('hPa') ? 'QNH' : labels.altimeterSetting }}
       </dt>
       <dd>{{ pressure() }}</dd>
     </dl>
@@ -19,7 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
       @let distanceLabel = distance === null ? '' : distance + ' km';
       @let details = code && distanceLabel ? code + ' - ' + distanceLabel : code || distanceLabel;
       <p class="nearby-station">
-        <span>Κοντινός σταθμός METAR</span>
+        <span i18n>Κοντινός σταθμός METAR</span>
         @if (details) {
           <small>{{ details }}</small>
         }
@@ -79,6 +79,9 @@ import { MatIconModule } from '@angular/material/icon';
   `,
 })
 export class MetarPressure {
+  protected readonly labels = {
+    altimeterSetting: $localize`Ρύθμιση υψομέτρου`,
+  };
   readonly pressure = input.required<string>();
   readonly nearby = input<{ code: string | null; distanceKm: number | null } | null>(null);
 

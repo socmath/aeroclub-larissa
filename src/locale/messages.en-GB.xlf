@@ -1,0 +1,1559 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="el" datatype="plaintext" original="ng2.template" target-language="en-GB">
+    <body>
+      <trans-unit id="1136084492225582012" datatype="html">
+        <source>Σύνδεση · Αερολέσχη Λάρισας</source>
+        <target>Sign in · Larissa Aeroclub</target>
+      </trans-unit>
+      <trans-unit id="811298042475249235" datatype="html">
+        <source>Ελέγξτε το email και τον κωδικό σας ή δοκιμάστε σύνδεση με Magic Link.</source>
+        <target>Check your email and password or sign in with a magic link.</target>
+      </trans-unit>
+      <trans-unit id="1087665617977343438" datatype="html">
+        <source>Ο σύνδεσμος έχει λήξει ή δεν είναι έγκυρος. Ζητήστε νέο σύνδεσμο από τη φόρμα σύνδεσης. Αν πρόκειται για την πρώτη σας πρόσκληση, επικοινωνήστε με την Αερολέσχη.</source>
+        <target>This link has expired or is invalid. Request a new link from the sign-in form. If this is your first invitation, contact the aeroclub.</target>
+      </trans-unit>
+      <trans-unit id="3848744440507089585" datatype="html">
+        <source>Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.</source>
+        <target>Sign-in is temporarily unavailable. Try again shortly.</target>
+      </trans-unit>
+      <trans-unit id="4690270924710936253" datatype="html">
+        <source>Έγιναν πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.</source>
+        <target>Too many attempts. Wait a moment and try again.</target>
+      </trans-unit>
+      <trans-unit id="1810642792581113924" datatype="html">
+        <source>Η αποστολή του συνδέσμου απέτυχε. Δοκιμάστε ξανά σε λίγο.</source>
+        <target>The link could not be sent. Try again shortly.</target>
+      </trans-unit>
+      <trans-unit id="3188201104585593637" datatype="html">
+        <source>Μόνο οι διαχειριστές μπορούν να στείλουν προσκλήσεις.</source>
+        <target>Only administrators can send invitations.</target>
+      </trans-unit>
+      <trans-unit id="7568460540293686705" datatype="html">
+        <source>Ελέγξτε το email, το όνομα και το επώνυμο.</source>
+        <target>Check the email, first name and last name.</target>
+      </trans-unit>
+      <trans-unit id="4036538325104777455" datatype="html">
+        <source>Συνδεθείτε ξανά για να στείλετε πρόσκληση.</source>
+        <target>Sign in again to send an invitation.</target>
+      </trans-unit>
+      <trans-unit id="1168344431954327613" datatype="html">
+        <source>Υπάρχει ήδη λογαριασμός με αυτό το email.</source>
+        <target>An account with this email already exists.</target>
+      </trans-unit>
+      <trans-unit id="8776274646472432762" datatype="html">
+        <source>Περιμένετε λίγο πριν στείλετε νέα πρόσκληση.</source>
+        <target>Wait a moment before sending another invitation.</target>
+      </trans-unit>
+      <trans-unit id="8046642554012803282" datatype="html">
+        <source>Η αποστολή της πρόσκλησης απέτυχε. Δοκιμάστε ξανά σε λίγο.</source>
+        <target>The invitation could not be sent. Try again shortly.</target>
+      </trans-unit>
+      <trans-unit id="4437647233164149347" datatype="html">
+        <source>Συνδεθείτε ξανά για να ορίσετε κωδικό.</source>
+        <target>Sign in again to set a password.</target>
+      </trans-unit>
+      <trans-unit id="8646993608608868570" datatype="html">
+        <source>Επιλέξτε διαφορετικό κωδικό.</source>
+        <target>Choose a different password.</target>
+      </trans-unit>
+      <trans-unit id="5023012275915125294" datatype="html">
+        <source>Επιλέξτε έναν ισχυρότερο κωδικό.</source>
+        <target>Choose a stronger password.</target>
+      </trans-unit>
+      <trans-unit id="5837380534590403086" datatype="html">
+        <source>Ο κωδικός δεν αποθηκεύτηκε. Δοκιμάστε να συνδεθείτε ξανά με Magic Link.</source>
+        <target>Your password could not be saved. Try signing in again with a magic link.</target>
+      </trans-unit>
+      <trans-unit id="1894748251622068712" datatype="html">
+        <source>Η αποσύνδεση απέτυχε. Δοκιμάστε ξανά.</source>
+        <target>Could not sign out. Try again.</target>
+      </trans-unit>
+      <trans-unit id="2665805392201622865" datatype="html">
+        <source>Κλείσιμο παραθύρου</source>
+        <target>Close dialog</target>
+      </trans-unit>
+      <trans-unit id="4014761075425439398" datatype="html">
+        <source> Πίσω στον λογαριασμό </source>
+        <target> Back to account </target>
+      </trans-unit>
+      <trans-unit id="6024687321553345244" datatype="html">
+        <source>Email μέλους</source>
+        <target>Member email</target>
+      </trans-unit>
+      <trans-unit id="388394843895828374" datatype="html">
+        <source>Όνομα</source>
+        <target>First name</target>
+      </trans-unit>
+      <trans-unit id="9002784166399970915" datatype="html">
+        <source>Επώνυμο</source>
+        <target>Last name</target>
+      </trans-unit>
+      <trans-unit id="4796421414601145740" datatype="html">
+        <source>Ρόλος · <x id="INTERPOLATION" equiv-text="{{ roleLabels[user.role] }}" /></source>
+        <target>Role · <x id="INTERPOLATION" equiv-text="{{ roleLabels[user.role] }}" /></target>
+      </trans-unit>
+      <trans-unit id="9034585752368626551" datatype="html">
+        <source> Πρόσκληση μέλους </source>
+        <target> Invite a member </target>
+      </trans-unit>
+      <trans-unit id="2121345784435592841" datatype="html">
+        <source>Η σύνδεση μελών δεν είναι διαθέσιμη αυτή τη στιγμή.</source>
+        <target>Member sign-in is temporarily unavailable.</target>
+      </trans-unit>
+      <trans-unit id="6214779059391787903" datatype="html">
+        <source>Η σύνδεση είναι διαθέσιμη σε μέλη που έχουν λάβει πρόσκληση.</source>
+        <target>Sign-in is available to members who have received an invitation.</target>
+      </trans-unit>
+      <trans-unit id="7607588471959586377" datatype="html">
+        <source>Κωδικός πρόσβασης</source>
+        <target>Password</target>
+      </trans-unit>
+      <trans-unit id="9152039349598086730" datatype="html">
+        <source> Σύνδεση με Magic Link </source>
+        <target> Sign in with a magic link </target>
+      </trans-unit>
+      <trans-unit id="2496471076275721391" datatype="html">
+        <source> Ξεχάσατε τον κωδικό σας; </source>
+        <target> Forgot your password? </target>
+      </trans-unit>
+      <trans-unit id="4711888309523835196" datatype="html">
+        <source> Σύνδεση με κωδικό </source>
+        <target> Sign in with a password </target>
+      </trans-unit>
+      <trans-unit id="4548229979880875772" datatype="html">
+        <source>Αποστολή…</source>
+        <target>Sending…</target>
+      </trans-unit>
+      <trans-unit id="461733213866575653" datatype="html">
+        <source>Αποστολή πρόσκλησης</source>
+        <target>Send invitation</target>
+      </trans-unit>
+      <trans-unit id="7768040251321072484" datatype="html">
+        <source>Αποσύνδεση…</source>
+        <target>Signing out…</target>
+      </trans-unit>
+      <trans-unit id="7774888053938728891" datatype="html">
+        <source>Αποσύνδεση</source>
+        <target>Sign out</target>
+      </trans-unit>
+      <trans-unit id="8119470208295946937" datatype="html">
+        <source>Σύνδεση…</source>
+        <target>Signing in…</target>
+      </trans-unit>
+      <trans-unit id="9142351235021062877" datatype="html">
+        <source>Σύνδεση</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="5673382644880149747" datatype="html">
+        <source>Αποστολή συνδέσμου</source>
+        <target>Send link</target>
+      </trans-unit>
+      <trans-unit id="2931193125697419816" datatype="html">
+        <source>Διαχειριστής</source>
+        <target>Administrator</target>
+      </trans-unit>
+      <trans-unit id="8926291170479950685" datatype="html">
+        <source>Συντάκτης</source>
+        <target>Editor</target>
+      </trans-unit>
+      <trans-unit id="2892993268917699813" datatype="html">
+        <source>Αναγνώστης</source>
+        <target>Viewer</target>
+      </trans-unit>
+      <trans-unit id="7081272177313996214" datatype="html">
+        <source>Αλλαγή κωδικού</source>
+        <target>Change password</target>
+      </trans-unit>
+      <trans-unit id="4461580604223719995" datatype="html">
+        <source>Ορισμός κωδικού</source>
+        <target>Set password</target>
+      </trans-unit>
+      <trans-unit id="8942834715943679979" datatype="html">
+        <source>Διαχείριση κωδικού</source>
+        <target>Manage password</target>
+      </trans-unit>
+      <trans-unit id="567078738982217961" datatype="html">
+        <source>Πρόσκληση μέλους</source>
+        <target>Invite a member</target>
+      </trans-unit>
+      <trans-unit id="1218424444449494000" datatype="html">
+        <source>Ο λογαριασμός μου</source>
+        <target>My account</target>
+      </trans-unit>
+      <trans-unit id="2591083305124056506" datatype="html">
+        <source>Σύνδεση με Magic Link</source>
+        <target>Sign in with a magic link</target>
+      </trans-unit>
+      <trans-unit id="27306408491014114" datatype="html">
+        <source>Επαναφορά κωδικού</source>
+        <target>Reset password</target>
+      </trans-unit>
+      <trans-unit id="6123958098115627839" datatype="html">
+        <source>Ο κωδικός σας αποθηκεύτηκε.</source>
+        <target>Your password was saved.</target>
+      </trans-unit>
+      <trans-unit id="525832263106369972" datatype="html">
+        <source>Η πρόσκληση στάλθηκε.</source>
+        <target>Invitation sent.</target>
+      </trans-unit>
+      <trans-unit id="2043846911348556155" datatype="html">
+        <source>Αν η διεύθυνση αντιστοιχεί σε λογαριασμό, θα λάβετε email με τον σύνδεσμο.</source>
+        <target>If the address belongs to an account, you’ll receive an email with the link.</target>
+      </trans-unit>
+      <trans-unit id="1747456525107307839" datatype="html">
+        <source>Νέος κωδικός</source>
+        <target>New password</target>
+      </trans-unit>
+      <trans-unit id="329358449987950912" datatype="html">
+        <source>Τουλάχιστον 8 χαρακτήρες</source>
+        <target>At least 8 characters</target>
+      </trans-unit>
+      <trans-unit id="4849619076769835939" datatype="html">
+        <source>Επιβεβαίωση κωδικού</source>
+        <target>Confirm password</target>
+      </trans-unit>
+      <trans-unit id="12536676929198735" datatype="html">
+        <source>Αποθήκευση…</source>
+        <target>Saving…</target>
+      </trans-unit>
+      <trans-unit id="8896989407871019625" datatype="html">
+        <source>Αποθήκευση κωδικού</source>
+        <target>Save password</target>
+      </trans-unit>
+      <trans-unit id="8858068419821410357" datatype="html">
+        <source>Οι δύο κωδικοί πρέπει να είναι ίδιοι.</source>
+        <target>The passwords must match.</target>
+      </trans-unit>
+      <trans-unit id="3375706306633845263" datatype="html">
+        <source> Χρησιμοποιούμε cookies του Google Analytics για να μετράμε την επισκεψιμότητα και να βελτιώνουμε τον ιστότοπο. Θα ενεργοποιηθούν μόνο αν συμφωνήσετε. Μπορείτε να αλλάξετε την επιλογή σας οποιαδήποτε στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας. </source>
+        <target> We use Google Analytics cookies to measure traffic and improve the website. They are enabled only with your consent. You can change your choice at any time using “Cookie settings” at the bottom of the page. </target>
+      </trans-unit>
+      <trans-unit id="6973904325311965718" datatype="html">
+        <source> Απόρριψη </source>
+        <target> Reject </target>
+      </trans-unit>
+      <trans-unit id="5418527526629496044" datatype="html">
+        <source>Αποδοχή</source>
+        <target>Accept</target>
+      </trans-unit>
+      <trans-unit id="3039299504481089815" datatype="html">
+        <source> Ρυθμίσεις cookies </source>
+        <target> Cookie settings </target>
+      </trans-unit>
+      <trans-unit id="5051412777059294681" datatype="html">
+        <source>Αερολέσχη Λάρισας - Πτήσεις ΥΠΑΜ και αερομοντελισμός</source>
+        <target>Larissa Aeroclub – Ultralight flying and aeromodelling</target>
+      </trans-unit>
+      <trans-unit id="7665841136661550898" datatype="html">
+        <source>Γνωρίστε την Αερολέσχη Λάρισας, τις πτήσεις ΥΠΑΜ και τον αερομοντελισμό στο πεδίο Τερψιθέας. Δείτε τον τοπικό καιρό και τον χάρτη αεροδρομίων της Ελλάδας.</source>
+        <target>Meet Larissa Aeroclub and discover ultralight flying and aeromodelling at Terpsithea Airfield. Check the local weather and explore the map of airports in Greece.</target>
+      </trans-unit>
+      <trans-unit id="3306896483622169241" datatype="html">
+        <source>Χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα</source>
+        <target>Map of airports and landing fields in Greece</target>
+      </trans-unit>
+      <trans-unit id="2974242430744165761" datatype="html">
+        <source>Διαδραστικός χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα, με κωδικούς ICAO, στοιχεία διαδρόμων και δελτία METAR/TAF όπου διατίθενται.</source>
+        <target>Interactive map of airports and landing fields in Greece, with ICAO codes, runway details and METAR/TAF reports where available.</target>
+      </trans-unit>
+      <trans-unit id="3052390788080459616" datatype="html">
+        <source>Αερολέσχη Λάρισας</source>
+        <target>Larissa Aeroclub</target>
+      </trans-unit>
+      <trans-unit id="4901574967849813435" datatype="html">
+        <source>Αρχική</source>
+        <target>Home</target>
+      </trans-unit>
+      <trans-unit id="5637282412071365030" datatype="html">
+        <source>Σχετικά</source>
+        <target>About</target>
+      </trans-unit>
+      <trans-unit id="8688632225611780521" datatype="html">
+        <source>Καιρός</source>
+        <target>Weather</target>
+      </trans-unit>
+      <trans-unit id="7849197932254396896" datatype="html">
+        <source>Σύνδεσμοι</source>
+        <target>Links</target>
+      </trans-unit>
+      <trans-unit id="8824845544763636720" datatype="html">
+        <source>Επικοινωνία</source>
+        <target>Contact</target>
+      </trans-unit>
+      <trans-unit id="3105731215215362952" datatype="html">
+        <source>Ακολουθήστε μας</source>
+        <target>Follow us</target>
+      </trans-unit>
+      <trans-unit id="3301970427417869455" datatype="html">
+        <source>© <x id="INTERPOLATION" equiv-text="{{ year }}" /> Αερολέσχη Λάρισας. Με την επιφύλαξη παντός δικαιώματος.</source>
+        <target>© <x id="INTERPOLATION" equiv-text="{{ year }}" /> Larissa Aeroclub. All rights reserved.</target>
+      </trans-unit>
+      <trans-unit id="296465360995158145" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon aria-hidden=&quot;true&quot;&gt;" />code<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Κατασκευή: Σωκράτης Αριστοβουλίδης </source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon aria-hidden=&quot;true&quot;&gt;" />code<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Built by Sokratis Aristovoulidis </target>
+      </trans-unit>
+      <trans-unit id="4142891199853741397" datatype="html">
+        <source>Αερολέσχη Λάρισας - Αρχική</source>
+        <target>Larissa Aeroclub – Home</target>
+      </trans-unit>
+      <trans-unit id="1549162638527156909" datatype="html">
+        <source>ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</source>
+        <target>LARISSA AEROCLUB</target>
+      </trans-unit>
+      <trans-unit id="8010027954766649536" datatype="html">
+        <source>Κύρια πλοήγηση</source>
+        <target>Main navigation</target>
+      </trans-unit>
+      <trans-unit id="8220263154926707269" datatype="html">
+        <source> Αεροδρόμια / Πεδία </source>
+        <target> Airports / Airfields </target>
+      </trans-unit>
+      <trans-unit id="3992229929787129951" datatype="html">
+        <source>Μενού πλοήγησης</source>
+        <target>Navigation menu</target>
+      </trans-unit>
+      <trans-unit id="6012096298246194012" datatype="html">
+        <source>Λογαριασμός</source>
+        <target>Account</target>
+      </trans-unit>
+      <trans-unit id="3578623983047886976" datatype="html">
+        <source>Επιστροφή στην αρχική</source>
+        <target>Back to home</target>
+      </trans-unit>
+      <trans-unit id="352566075942455877" datatype="html">
+        <source>Ορίστε τον κωδικό σας</source>
+        <target>Set your password</target>
+      </trans-unit>
+      <trans-unit id="3503631512568067848" datatype="html">
+        <source>Συνέχεια στην αρχική</source>
+        <target>Continue to home</target>
+      </trans-unit>
+      <trans-unit id="1373882895559306157" datatype="html">
+        <source>Η συνεδρία έληξε</source>
+        <target>Your session expired</target>
+      </trans-unit>
+      <trans-unit id="516597216646444927" datatype="html">
+        <source>Γίνεται επαλήθευση του συνδέσμου σας…</source>
+        <target>Verifying your link…</target>
+      </trans-unit>
+      <trans-unit id="6768106985624345139" datatype="html">
+        <source>Σχετικά με την Αερολέσχη</source>
+        <target>About the aeroclub</target>
+      </trans-unit>
+      <trans-unit id="2347225757970164061" datatype="html">
+        <source> Η Αερολέσχη Λάρισας ιδρύθηκε το 1975 και αποτελεί έναν από τους παλαιότερους αεραθλητικούς συλλόγους της χώρας. Είναι μέλος της Ελληνικής Αεραθλητικής Ομοσπονδίας (ΕΛΑΟ) και έχει τιμηθεί το 1990 και το 2012 από την Παγκόσμια Αεραθλητική Ομοσπονδία (FAI) με το <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;" />"THE FAI GROUP DIPLOMA OF HONOUR (FOR AERONAUTICS)"<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong           &gt;" />, μία από τις σημαντικότερες διεθνείς διακρίσεις στον χώρο του αεραθλητισμού. </source>
+        <target> Larissa Aeroclub was founded in 1975 and is one of Greece’s oldest air sports clubs. It is a member of the Hellenic Air Sports Federation (ELAO). In 1990 and 2012, the Fédération Aéronautique Internationale (FAI) awarded the club the <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;" />FAI Group Diploma of Honour (for Aeronautics)<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong           &gt;" />, one of the highest international honours in air sports. </target>
+      </trans-unit>
+      <trans-unit id="5938841237066909075" datatype="html">
+        <source> Η αερολέσχη δραστηριοποιείται στα τμήματα Υπερελαφρών Πτητικών Αεραθλητικών Μηχανών (ΥΠΑΜ) και Αερομοντελισμού, προσφέροντας εκπαίδευση, δράσεις και συμμετοχή σε αεραθλητικές διοργανώσεις. Οι φίλοι της αεροπορίας έχουν τη δυνατότητα να γνωρίσουν τη μαγεία της πτήσης συμμετέχοντας σε πτήσεις εθισμού, απολαμβάνοντας τη μοναδική εμπειρία να αντικρίσουν τη Θεσσαλική γη από ψηλά. </source>
+        <target> The club’s ultralight flying and aeromodelling sections offer training, organise activities and take part in air sports events. Aviation enthusiasts can take an introductory flight and see Thessaly from the air. </target>
+      </trans-unit>
+      <trans-unit id="2742793725886865241" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />touch_app<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Πατήστε τις φωτογραφίες για μεγέθυνση</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />touch_app<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Select a photo to enlarge it</target>
+      </trans-unit>
+      <trans-unit id="8141249308733696957" datatype="html">
+        <source>Μεγέθυνση: <x id="caption" equiv-text="caption" /></source>
+        <target>Enlarge: <x id="caption" equiv-text="caption" /></target>
+      </trans-unit>
+      <trans-unit id="3351291488303000892" datatype="html">
+        <source>Συλλογή φωτογραφιών</source>
+        <target>Photo gallery</target>
+      </trans-unit>
+      <trans-unit id="6568039234164933863" datatype="html">
+        <source>Πτήση πάνω από τον Όλυμπο</source>
+        <target>Flying over Mount Olympus</target>
+      </trans-unit>
+      <trans-unit id="7608354562318181007" datatype="html">
+        <source>Λίμνη Πλαστήρα</source>
+        <target>Lake Plastiras</target>
+      </trans-unit>
+      <trans-unit id="6036978147817764077" datatype="html">
+        <source>Αγώνες αερομοντελισμού</source>
+        <target>Aeromodelling competitions</target>
+      </trans-unit>
+      <trans-unit id="7032791278191716468" datatype="html">
+        <source>Πεδίο Τερψιθέας: επίσκεψη αυτόγυρων</source>
+        <target>Terpsithea Airfield: visiting gyroplanes</target>
+      </trans-unit>
+      <trans-unit id="1405044997689459712" datatype="html">
+        <source>Πανοραμική όψη πεδίου Τερψιθέας</source>
+        <target>Panoramic view of Terpsithea Airfield</target>
+      </trans-unit>
+      <trans-unit id="6065730110427625264" datatype="html">
+        <source>Άποψη της κοιλάδας των Τεμπών</source>
+        <target>View of the Tempe Valley</target>
+      </trans-unit>
+      <trans-unit id="6798942178048448143" datatype="html">
+        <source>Αγιόκαμπος</source>
+        <target>Agiokampos</target>
+      </trans-unit>
+      <trans-unit id="1432652105338242409" datatype="html">
+        <source>Πήλιο - λίμνη Κάρλα</source>
+        <target>Pelion – Lake Karla</target>
+      </trans-unit>
+      <trans-unit id="7986204598998413024" datatype="html">
+        <source>Πτήση πάνω από τη Φαρκαδώνα</source>
+        <target>Flying over Farkadona</target>
+      </trans-unit>
+      <trans-unit id="5772710092068513379" datatype="html">
+        <source>RF-5A - Εγκαταστάσεις Αερολέσχης</source>
+        <target>RF-5A – Aeroclub facilities</target>
+      </trans-unit>
+      <trans-unit id="3050626022662410086" datatype="html">
+        <source>Πτήση πάνω από τη Λάρισα</source>
+        <target>Flying over Larissa</target>
+      </trans-unit>
+      <trans-unit id="2022271576100534120" datatype="html">
+        <source>Προσέγγιση στο αεροδρόμιο της Σκιάθου</source>
+        <target>Approach to Skiathos Airport</target>
+      </trans-unit>
+      <trans-unit id="4910350410621091492" datatype="html">
+        <source>Επίσκεψη αυτόγυρων στο πεδίο της Τερψιθέας</source>
+        <target>Gyroplanes visiting Terpsithea Airfield</target>
+      </trans-unit>
+      <trans-unit id="5971721326399408461" datatype="html">
+        <source>Κλείσιμο</source>
+        <target>Close</target>
+      </trans-unit>
+      <trans-unit id="3854532133641912076" datatype="html">
+        <source>Προηγούμενη φωτογραφία</source>
+        <target>Previous photo</target>
+      </trans-unit>
+      <trans-unit id="3650618921063240453" datatype="html">
+        <source>Επόμενη φωτογραφία</source>
+        <target>Next photo</target>
+      </trans-unit>
+      <trans-unit id="6879832167839248198" datatype="html">
+        <source>Τοποθεσία</source>
+        <target>Location</target>
+      </trans-unit>
+      <trans-unit id="489919363168757903" datatype="html">
+        <source>Πεδίο Τερψιθέας<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br /&gt;" />41500 Λάρισα</source>
+        <target>Terpsithea Airfield<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br /&gt;" />41500 Larissa</target>
+      </trans-unit>
+      <trans-unit id="1144383368031421314" datatype="html">
+        <source>Τηλέφωνο</source>
+        <target>Phone</target>
+      </trans-unit>
+      <trans-unit id="264498055991946453" datatype="html">
+        <source>Αντιγραφή τηλεφώνου</source>
+        <target>Copy phone number</target>
+      </trans-unit>
+      <trans-unit id="8008968644989306868" datatype="html">
+        <source>Αντιγραφή email</source>
+        <target>Copy email address</target>
+      </trans-unit>
+      <trans-unit id="5501928840084028524" datatype="html">
+        <source>Χάρτης του πεδίου Τερψιθέας</source>
+        <target>Map of Terpsithea Airfield</target>
+      </trans-unit>
+      <trans-unit id="4072483884816982483" datatype="html">
+        <source>Ο αριθμός τηλεφώνου αντιγράφηκε στο πρόχειρο.</source>
+        <target>Phone number copied to the clipboard.</target>
+      </trans-unit>
+      <trans-unit id="8353897100937011073" datatype="html">
+        <source>Η διεύθυνση email αντιγράφηκε στο πρόχειρο.</source>
+        <target>Email address copied to the clipboard.</target>
+      </trans-unit>
+      <trans-unit id="9109320190288148531" datatype="html">
+        <source>Δεν ήταν δυνατή η αντιγραφή. Αντιγράψτε χειροκίνητα.</source>
+        <target>Could not copy. Please copy the text manually.</target>
+      </trans-unit>
+      <trans-unit id="688637139799507586" datatype="html">
+        <source>Εμφάνιση banner</source>
+        <target>Show banner</target>
+      </trans-unit>
+      <trans-unit id="1044666360483538952" datatype="html">
+        <source>Απόκρυψη banner</source>
+        <target>Hide banner</target>
+      </trans-unit>
+      <trans-unit id="5372396580257662058" datatype="html">
+        <source>ΠΕΤΑΞΤΕ ΜΑΖΙ ΜΑΣ</source>
+        <target>FLY WITH US</target>
+      </trans-unit>
+      <trans-unit id="663102831517475759" datatype="html">
+        <source>Κάντε το όνειρό σας πραγματικότητα με την Αερολέσχη Λάρισας</source>
+        <target>Make your dream a reality with Larissa Aeroclub</target>
+      </trans-unit>
+      <trans-unit id="6620375772454702188" datatype="html">
+        <source>Πτήσεις ΥΠΑΜ - Αερομοντελισμός</source>
+        <target>Ultralight flying and aeromodelling</target>
+      </trans-unit>
+      <trans-unit id="5093857639474154296" datatype="html">
+        <source>Τοπική πρόγνωση · Open-Meteo</source>
+        <target>Local forecast · Open-Meteo</target>
+      </trans-unit>
+      <trans-unit id="3595617595374321456" datatype="html">
+        <source>Κοντινός σταθμός · <x id="INTERPOLATION" equiv-text="{{ airport.name }}" /> · ΕΜΥ</source>
+        <target>Nearby station · <x id="INTERPOLATION" equiv-text="{{ airport.name }}" /> · HNMS</target>
+      </trans-unit>
+      <trans-unit id="7586286514876521593" datatype="html">
+        <source>Επιλογή φωτογραφίας ή βίντεο</source>
+        <target>Choose a photo or video</target>
+      </trans-unit>
+      <trans-unit id="8058901809674212598" datatype="html">
+        <source>Βίντεο <x id="number" equiv-text="number" /></source>
+        <target>Video <x id="number" equiv-text="number" /></target>
+      </trans-unit>
+      <trans-unit id="2269568896315971767" datatype="html">
+        <source>Φωτογραφία <x id="number" equiv-text="number" /></source>
+        <target>Photo <x id="number" equiv-text="number" /></target>
+      </trans-unit>
+      <trans-unit id="979731378271185837" datatype="html">
+        <source>Φόρτωση πρόγνωσης…</source>
+        <target>Loading forecast…</target>
+      </trans-unit>
+      <trans-unit id="4854696544609375533" datatype="html">
+        <source>Πρόγνωση προσωρινά μη διαθέσιμη</source>
+        <target>Forecast temporarily unavailable</target>
+      </trans-unit>
+      <trans-unit id="5721940292580281358" datatype="html">
+        <source>Φόρτωση METAR…</source>
+        <target>Loading METAR…</target>
+      </trans-unit>
+      <trans-unit id="3072245958269394111" datatype="html">
+        <source>METAR προσωρινά μη διαθέσιμο</source>
+        <target>METAR temporarily unavailable</target>
+      </trans-unit>
+      <trans-unit id="1072324636003039109" datatype="html">
+        <source>Ενεργοποίηση ήχου</source>
+        <target>Unmute</target>
+      </trans-unit>
+      <trans-unit id="2391295786805092666" datatype="html">
+        <source>Σίγαση ήχου</source>
+        <target>Mute</target>
+      </trans-unit>
+      <trans-unit id="1753738117645614998" datatype="html">
+        <source>Έναρξη προβολής</source>
+        <target>Play slideshow</target>
+      </trans-unit>
+      <trans-unit id="6959223669866183740" datatype="html">
+        <source>Παύση προβολής</source>
+        <target>Pause slideshow</target>
+      </trans-unit>
+      <trans-unit id="3476563153003915215" datatype="html">
+        <source>Χρήσιμοι Σύνδεσμοι</source>
+        <target>Useful links</target>
+      </trans-unit>
+      <trans-unit id="3077300456656665089" datatype="html">
+        <source>Επίσημοι Οργανισμοί</source>
+        <target>Official organisations</target>
+      </trans-unit>
+      <trans-unit id="2376926411280058334" datatype="html">
+        <source>Ευρωπαϊκός Οργανισμός Ασφάλειας Πολιτικής Αεροπορίας</source>
+        <target>European Union Aviation Safety Agency</target>
+      </trans-unit>
+      <trans-unit id="4702926428814942627" datatype="html">
+        <source>ΥΠΑ</source>
+        <target>HASP</target>
+      </trans-unit>
+      <trans-unit id="4746820423970663259" datatype="html">
+        <source>Υπηρεσία Πολιτικής Αεροπορίας</source>
+        <target>Hellenic Aviation Service Provider</target>
+      </trans-unit>
+      <trans-unit id="6823185298844001583" datatype="html">
+        <source>ΑΠΑ</source>
+        <target>HCAA</target>
+      </trans-unit>
+      <trans-unit id="634469618738132003" datatype="html">
+        <source>Αρχή Πολιτικής Αεροπορίας</source>
+        <target>Hellenic Civil Aviation Authority</target>
+      </trans-unit>
+      <trans-unit id="237203957705530315" datatype="html">
+        <source>Παγκόσμια Αεραθλητική Ομοσπονδία</source>
+        <target>World Air Sports Federation</target>
+      </trans-unit>
+      <trans-unit id="7253555172979831494" datatype="html">
+        <source>ΕΛΑΟ</source>
+        <target>ELAO</target>
+      </trans-unit>
+      <trans-unit id="2358110049958721954" datatype="html">
+        <source>Ελληνική Αεραθλητική Ομοσπονδία</source>
+        <target>Hellenic Air Sports Federation</target>
+      </trans-unit>
+      <trans-unit id="7811673441847297122" datatype="html">
+        <source>AOPA Ελλάδας</source>
+        <target>AOPA Greece</target>
+      </trans-unit>
+      <trans-unit id="1180239935382507521" datatype="html">
+        <source>Σύλλογος Ιδιοκτητών Αεροσκαφών - ελληνικό παράρτημα</source>
+        <target>Aircraft Owners and Pilots Association – Greek chapter</target>
+      </trans-unit>
+      <trans-unit id="7379042477721374270" datatype="html">
+        <source>Εκπαιδευτικό Υλικό</source>
+        <target>Training resources</target>
+      </trans-unit>
+      <trans-unit id="3027492140101710260" datatype="html">
+        <source>Διαδικτυακή Αεροπορική Βιβλιοθήκη</source>
+        <target>Online aviation library</target>
+      </trans-unit>
+      <trans-unit id="4021677391651385582" datatype="html">
+        <source>Εκπαιδευτικό Υλικό της αμερικανικής Υπηρεσίας Πολιτικής Αεροπορίας</source>
+        <target>Training resources from the US Federal Aviation Administration</target>
+      </trans-unit>
+      <trans-unit id="7706884960352726689" datatype="html">
+        <source>Αεροπλοΐα &amp; Χάρτες</source>
+        <target>Navigation and charts</target>
+      </trans-unit>
+      <trans-unit id="4239234865079406642" datatype="html">
+        <source>Διαδικτυακή Πλατφόρμα Παρακολούθησης Πτήσεων</source>
+        <target>Online flight tracking platform</target>
+      </trans-unit>
+      <trans-unit id="1187941715348731807" datatype="html">
+        <source>Φόρτωση δελτίων ΕΜΥ…</source>
+        <target>Loading HNMS reports…</target>
+      </trans-unit>
+      <trans-unit id="1141570714970444655" datatype="html">
+        <source>Η υπηρεσία δελτίων της ΕΜΥ είναι προσωρινά μη διαθέσιμη.</source>
+        <target>The HNMS reporting service is temporarily unavailable.</target>
+      </trans-unit>
+      <trans-unit id="2730240621560765602" datatype="html">
+        <source>Παρατήρηση METAR</source>
+        <target>METAR observation</target>
+      </trans-unit>
+      <trans-unit id="6629484787328292532" datatype="html">
+        <source>METAR μη διαθέσιμο</source>
+        <target>METAR unavailable</target>
+      </trans-unit>
+      <trans-unit id="4513055356343423623" datatype="html">
+        <source>Πρόγνωση TAF</source>
+        <target>TAF forecast</target>
+      </trans-unit>
+      <trans-unit id="5052928765673627891" datatype="html">
+        <source>Η πρόγνωση έχει ακυρωθεί.</source>
+        <target>The forecast has been cancelled.</target>
+      </trans-unit>
+      <trans-unit id="5020114752011216950" datatype="html">
+        <source>Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</source>
+        <target>The TAF validity period could not be parsed.</target>
+      </trans-unit>
+      <trans-unit id="4799217069577437073" datatype="html">
+        <source>TAF μη διαθέσιμο</source>
+        <target>TAF unavailable</target>
+      </trans-unit>
+      <trans-unit id="1035044574001825071" datatype="html">
+        <source>ΕΜΥ</source>
+        <target>HNMS</target>
+      </trans-unit>
+      <trans-unit id="4975246524813638369" datatype="html">
+        <source> · Ενημέρωση <x id="INTERPOLATION" equiv-text="{{ publishedAt | date: 'dd/MM/yyyy HH:mm' : 'UTC' }}" /> UTC</source>
+        <target> · Updated <x id="INTERPOLATION" equiv-text="{{ publishedAt | date: 'dd/MM/yyyy HH:mm' : 'UTC' }}" /> UTC</target>
+      </trans-unit>
+      <trans-unit id="2475233345485722555" datatype="html">
+        <source>Άνεμος</source>
+        <target>Wind</target>
+      </trans-unit>
+      <trans-unit id="8010254332788548086" datatype="html">
+        <source>Ριπές <x id="INTERPOLATION" equiv-text="{{ wind.gust }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></source>
+        <target>Gusts <x id="INTERPOLATION" equiv-text="{{ wind.gust }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></target>
+      </trans-unit>
+      <trans-unit id="2069747753434594716" datatype="html">
+        <source>Διάδρομος</source>
+        <target>Runway</target>
+      </trans-unit>
+      <trans-unit id="8493071202483727704" datatype="html">
+        <source>Άπνοια</source>
+        <target>Calm</target>
+      </trans-unit>
+      <trans-unit id="129808932725265279" datatype="html">
+        <source>Μεταβλητός</source>
+        <target>Variable</target>
+      </trans-unit>
+      <trans-unit id="7219331904065519047" datatype="html">
+        <source>Άγνωστη διεύθυνση</source>
+        <target>Unknown direction</target>
+      </trans-unit>
+      <trans-unit id="39125868213594971" datatype="html">
+        <source>Από <x id="INTERPOLATION" equiv-text="{{ direction }}" />° αληθείς</source>
+        <target>From <x id="INTERPOLATION" equiv-text="{{ direction }}" />° true</target>
+      </trans-unit>
+      <trans-unit id="3929415789389031951" datatype="html">
+        <source>Μεταβολή <x id="INTERPOLATION" equiv-text="{{ wind.range }}" /></source>
+        <target>Range <x id="INTERPOLATION" equiv-text="{{ wind.range }}" /></target>
+      </trans-unit>
+      <trans-unit id="599006220989374528" datatype="html">
+        <source>Σχηματικά (≈ <x id="INTERPOLATION" equiv-text="{{ runway.magneticBearings.join('° / ') }}" />° μαγνητικές)</source>
+        <target>Approximate (≈ <x id="INTERPOLATION" equiv-text="{{ runway.magneticBearings.join('° / ') }}" />° magnetic)</target>
+      </trans-unit>
+      <trans-unit id="2894079342403342789" datatype="html">
+        <source>Αζιμούθιο μη διαθέσιμο</source>
+        <target>Bearing unavailable</target>
+      </trans-unit>
+      <trans-unit id="4237223682463999853" datatype="html">
+        <source>Άνεμος κοντινού σταθμού</source>
+        <target>Wind at nearby station</target>
+      </trans-unit>
+      <trans-unit id="1508640893502838806" datatype="html">
+        <source>Συνιστώσες μέσου ανέμου METAR</source>
+        <target>Mean wind components from METAR</target>
+      </trans-unit>
+      <trans-unit id="8548224542918847638" datatype="html">
+        <source>Ούριος <x id="INTERPOLATION" equiv-text="{{ -end.longitudinal }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></source>
+        <target>Tailwind <x id="INTERPOLATION" equiv-text="{{ -end.longitudinal }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></target>
+      </trans-unit>
+      <trans-unit id="4362900467071205799" datatype="html">
+        <source>Μετωπικός <x id="INTERPOLATION" equiv-text="{{ end.longitudinal }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></source>
+        <target>Headwind <x id="INTERPOLATION" equiv-text="{{ end.longitudinal }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></target>
+      </trans-unit>
+      <trans-unit id="1807730427535902309" datatype="html">
+        <source>· Πλάγιος <x id="INTERPOLATION" equiv-text="{{ end.crosswind &lt; 0 ? -end.crosswind : end.crosswind }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></source>
+        <target>· Crosswind <x id="INTERPOLATION" equiv-text="{{ end.crosswind &lt; 0 ? -end.crosswind : end.crosswind }}" /> <x id="INTERPOLATION_1" equiv-text="{{ wind.unit }}" /></target>
+      </trans-unit>
+      <trans-unit id="5124544943224906943" datatype="html">
+        <source>Δεν αναφέρεται.</source>
+        <target>Not reported.</target>
+      </trans-unit>
+      <trans-unit id="4647443669270046480" datatype="html">
+        <source>Νέφωση</source>
+        <target>Cloud cover</target>
+      </trans-unit>
+      <trans-unit id="398162455781143147" datatype="html">
+        <source>Ορατότητα</source>
+        <target>Visibility</target>
+      </trans-unit>
+      <trans-unit id="1202846245707612312" datatype="html">
+        <source>Οροφή νεφών</source>
+        <target>Cloud ceiling</target>
+      </trans-unit>
+      <trans-unit id="4485209534454285964" datatype="html">
+        <source>Δεν υπάρχουν διαθέσιμα στοιχεία.</source>
+        <target>No data available.</target>
+      </trans-unit>
+      <trans-unit id="4685600766303262087" datatype="html">
+        <source>Β</source>
+        <target>N</target>
+      </trans-unit>
+      <trans-unit id="3212817934133474800" datatype="html">
+        <source>Α</source>
+        <target>E</target>
+      </trans-unit>
+      <trans-unit id="6598830448854822667" datatype="html">
+        <source>Ν</source>
+        <target>S</target>
+      </trans-unit>
+      <trans-unit id="8797081354270912273" datatype="html">
+        <source>Δ</source>
+        <target>W</target>
+      </trans-unit>
+      <trans-unit id="7584213531387815139" datatype="html">
+        <source>Πυξίδα ανέμου</source>
+        <target>Wind compass</target>
+      </trans-unit>
+      <trans-unit id="3386519825817718202" datatype="html">
+        <source>Άνεμος από <x id="direction" equiv-text="direction" />° αληθείς</source>
+        <target>Wind from <x id="direction" equiv-text="direction" />° true</target>
+      </trans-unit>
+      <trans-unit id="1217172530015964813" datatype="html">
+        <source><x id="wind" equiv-text="wind" /> · Σχηματικός διάδρομος <x id="runway" equiv-text="runway" /></source>
+        <target><x id="wind" equiv-text="wind" /> · Schematic runway <x id="runway" equiv-text="runway" /></target>
+      </trans-unit>
+      <trans-unit id="8488553807518886552" datatype="html">
+        <source><x id="wind" equiv-text="wind" /> · Διάδρομος <x id="runway" equiv-text="runway" /></source>
+        <target><x id="wind" equiv-text="wind" /> · Runway <x id="runway" equiv-text="runway" /></target>
+      </trans-unit>
+      <trans-unit id="1221603277608251093" datatype="html">
+        <source>από δεξιά</source>
+        <target>from the right</target>
+      </trans-unit>
+      <trans-unit id="7498196542873590870" datatype="html">
+        <source>από αριστερά</source>
+        <target>from the left</target>
+      </trans-unit>
+      <trans-unit id="5997541249740783144" datatype="html">
+        <source>Κατακόρυφη ορατότητα</source>
+        <target>Vertical visibility</target>
+      </trans-unit>
+      <trans-unit id="5331122470570168273" datatype="html">
+        <source>Άγνωστο ύψος</source>
+        <target>Unknown height</target>
+      </trans-unit>
+      <trans-unit id="6315859123402185169" datatype="html">
+        <source>Όλοι οι διάδρομοι</source>
+        <target>All runways</target>
+      </trans-unit>
+      <trans-unit id="556279733235583133" datatype="html">
+        <source>Από</source>
+        <target>From</target>
+      </trans-unit>
+      <trans-unit id="5759320984041877487" datatype="html">
+        <source>Έως</source>
+        <target>Until</target>
+      </trans-unit>
+      <trans-unit id="303987383056853932" datatype="html">
+        <source>Στις</source>
+        <target>At</target>
+      </trans-unit>
+      <trans-unit id="2702382953872114506" datatype="html">
+        <source>Χωρίς σημαντικά φαινόμενα</source>
+        <target>No significant weather</target>
+      </trans-unit>
+      <trans-unit id="3112498087380208659" datatype="html">
+        <source>Χωρίς σημαντική νέφωση</source>
+        <target>No significant cloud</target>
+      </trans-unit>
+      <trans-unit id="8734965301358475502" datatype="html">
+        <source>Δεν αναφέρονται νέφη</source>
+        <target>No cloud reported</target>
+      </trans-unit>
+      <trans-unit id="3042157677693704906" datatype="html">
+        <source>Θερμοκρασία ημέρας</source>
+        <target>Daily temperature</target>
+      </trans-unit>
+      <trans-unit id="5088965482563324611" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ weather.todayMin }}" />° έως <x id="INTERPOLATION_1" equiv-text="{{ weather.todayMax }}" />°</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ weather.todayMin }}" />° to <x id="INTERPOLATION_1" equiv-text="{{ weather.todayMax }}" />°</target>
+      </trans-unit>
+      <trans-unit id="79845737136992957" datatype="html">
+        <source>Βροχόπτωση ημέρας</source>
+        <target>Daily precipitation</target>
+      </trans-unit>
+      <trans-unit id="5854569186790394358" datatype="html">
+        <source>Ανατολή</source>
+        <target>Sunrise</target>
+      </trans-unit>
+      <trans-unit id="9022846221778379188" datatype="html">
+        <source>Δύση</source>
+        <target>Sunset</target>
+      </trans-unit>
+      <trans-unit id="5554502163293722246" datatype="html">
+        <source> Open-Meteo · Ενημέρωση <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;weather.updatedAt.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{       timestamp(weather.updatedAt)     }}" /><x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /> (ώρα Ελλάδας) </source>
+        <target> Open-Meteo · Updated <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;weather.updatedAt.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{       timestamp(weather.updatedAt)     }}" /><x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /> (Greece time) </target>
+      </trans-unit>
+      <trans-unit id="8461002360849710648" datatype="html">
+        <source>Φόρτωση τοπικής πρόγνωσης…</source>
+        <target>Loading local forecast…</target>
+      </trans-unit>
+      <trans-unit id="4938286321857742747" datatype="html">
+        <source>Η τοπική πρόγνωση είναι προσωρινά μη διαθέσιμη.</source>
+        <target>The local forecast is temporarily unavailable.</target>
+      </trans-unit>
+      <trans-unit id="126920706481076893" datatype="html">
+        <source>Καταιγίδα</source>
+        <target>Thunderstorm</target>
+      </trans-unit>
+      <trans-unit id="5365704985279966297" datatype="html">
+        <source>Ισχυρά ανεμολογικά φαινόμενα</source>
+        <target>Strong wind phenomena</target>
+      </trans-unit>
+      <trans-unit id="2782633030600374600" datatype="html">
+        <source>Χαλάζι ή παγοσφαιρίδια</source>
+        <target>Hail or ice pellets</target>
+      </trans-unit>
+      <trans-unit id="654521649099661509" datatype="html">
+        <source>Χιόνι ή παγοκρύσταλλοι</source>
+        <target>Snow or ice crystals</target>
+      </trans-unit>
+      <trans-unit id="1437440725023694135" datatype="html">
+        <source>Βροχή ή όμβροι</source>
+        <target>Rain or showers</target>
+      </trans-unit>
+      <trans-unit id="2197925551288114906" datatype="html">
+        <source>Ομίχλη ή αχλύς</source>
+        <target>Fog or mist</target>
+      </trans-unit>
+      <trans-unit id="8626082496803490758" datatype="html">
+        <source>Περιορισμένη ορατότητα</source>
+        <target>Reduced visibility</target>
+      </trans-unit>
+      <trans-unit id="8204983645515351417" datatype="html">
+        <source>Υετός άγνωστου τύπου</source>
+        <target>Unknown precipitation type</target>
+      </trans-unit>
+      <trans-unit id="5156906637937370300" datatype="html">
+        <source>Ο ουρανός δεν είναι ορατός</source>
+        <target>Sky obscured</target>
+      </trans-unit>
+      <trans-unit id="8615250124269532205" datatype="html">
+        <source>Πλήρης νεφοκάλυψη</source>
+        <target>Overcast</target>
+      </trans-unit>
+      <trans-unit id="2918747453055206686" datatype="html">
+        <source>Αυξημένη νέφωση</source>
+        <target>Broken cloud</target>
+      </trans-unit>
+      <trans-unit id="2046196129802435576" datatype="html">
+        <source>Διάσπαρτα νέφη</source>
+        <target>Scattered cloud</target>
+      </trans-unit>
+      <trans-unit id="2848948427546339929" datatype="html">
+        <source>Λίγα νέφη</source>
+        <target>Few clouds</target>
+      </trans-unit>
+      <trans-unit id="8996255515242442544" datatype="html">
+        <source>Καλή ορατότητα και χωρίς σημαντικά φαινόμενα</source>
+        <target>Good visibility and no significant weather</target>
+      </trans-unit>
+      <trans-unit id="2144841582050774613" datatype="html">
+        <source><x id="condition" equiv-text="nearby.label" /> στην περιοχή</source>
+        <target><x id="condition" equiv-text="nearby.label" /> in the vicinity</target>
+      </trans-unit>
+      <trans-unit id="3587150626538419062" datatype="html">
+        <source> Παρατήρηση <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;time.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{ time | date: 'dd/MM HH:mm' : 'UTC' }}" /> UTC<x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /></source>
+        <target> Observed at <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;time.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{ time | date: 'dd/MM HH:mm' : 'UTC' }}" /> UTC<x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /></target>
+      </trans-unit>
+      <trans-unit id="5582150560144635970" datatype="html">
+        <source>Θερμοκρασία <x id="INTERPOLATION" equiv-text="{{ report.temperature }}" /> °C</source>
+        <target>Temperature <x id="INTERPOLATION" equiv-text="{{ report.temperature }}" /> °C</target>
+      </trans-unit>
+      <trans-unit id="6267339185130994480" datatype="html">
+        <source>Χωρίς αναφερόμενη οροφή</source>
+        <target>No ceiling reported</target>
+      </trans-unit>
+      <trans-unit id="9069892743472547514" datatype="html">
+        <source>Δεν αναφέρεται</source>
+        <target>Not reported</target>
+      </trans-unit>
+      <trans-unit id="2909546508803347833" datatype="html">
+        <source>Κατηγορία καιρού</source>
+        <target>Flight category</target>
+      </trans-unit>
+      <trans-unit id="6540801668371977429" datatype="html">
+        <source>Πρόσθετα στοιχεία παρατήρησης</source>
+        <target>Additional observation data</target>
+      </trans-unit>
+      <trans-unit id="7872312360836484918" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />schedule<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Ηλικία δελτίου</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />schedule<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Report age</target>
+      </trans-unit>
+      <trans-unit id="4994580933499412039" datatype="html">
+        <source>Εκτίμηση σε ώρα Ελλάδας</source>
+        <target>Estimate in Greece time</target>
+      </trans-unit>
+      <trans-unit id="1621893989113568748" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" /><x id="INTERPOLATION" equiv-text="{{ sun.icon }}" /><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> <x id="INTERPOLATION_1" equiv-text="{{ sun.label }}" /> (ώρα Ελλάδας) </source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" /><x id="INTERPOLATION" equiv-text="{{ sun.icon }}" /><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> <x id="INTERPOLATION_1" equiv-text="{{ sun.label }}" /> (Greece time) </target>
+      </trans-unit>
+      <trans-unit id="5158636539846407916" datatype="html">
+        <source>Εκτίμηση από τη θερμοκρασία και το σημείο δρόσου του METAR</source>
+        <target>Estimated from the METAR temperature and dew point</target>
+      </trans-unit>
+      <trans-unit id="7225863676715358147" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />water_drop<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Σχετική υγρασία</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />water_drop<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Relative humidity</target>
+      </trans-unit>
+      <trans-unit id="5269136604226065598" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />opacity<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Σημείο δρόσου</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />opacity<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Dew point</target>
+      </trans-unit>
+      <trans-unit id="8762103754378707495" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />height<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Ύψος πυκνότητας</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />height<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Density altitude</target>
+      </trans-unit>
+      <trans-unit id="6566315909548101078" datatype="html">
+        <source>Ενδείξεις φαινομένων METAR</source>
+        <target>METAR weather indicators</target>
+      </trans-unit>
+      <trans-unit id="736972668464435040" datatype="html">
+        <source>Αναφέρονται στο METAR</source>
+        <target>Reported in METAR</target>
+      </trans-unit>
+      <trans-unit id="7424723142114611650" datatype="html">
+        <source>Στην περιοχή</source>
+        <target>In the vicinity</target>
+      </trans-unit>
+      <trans-unit id="5391011516477899729" datatype="html">
+        <source>Τάση METAR</source>
+        <target>METAR trend</target>
+      </trans-unit>
+      <trans-unit id="7261697049198528021" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />NOSIG<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> · Δεν αναμένεται σημαντική αλλαγή.</source>
+        <target><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />NOSIG<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> · No significant change expected.</target>
+      </trans-unit>
+      <trans-unit id="5393109401878546702" datatype="html">
+        <source>Βροχή / ψιχάλα</source>
+        <target>Rain / drizzle</target>
+      </trans-unit>
+      <trans-unit id="3151584539402178928" datatype="html">
+        <source>Ομίχλη / αχλύς</source>
+        <target>Fog / mist</target>
+      </trans-unit>
+      <trans-unit id="7324428509334205525" datatype="html">
+        <source>Καπνός / σκόνη / θόλωση</source>
+        <target>Smoke / dust / haze</target>
+      </trans-unit>
+      <trans-unit id="8210321960396995329" datatype="html">
+        <source>Ηφαιστειακή τέφρα</source>
+        <target>Volcanic ash</target>
+      </trans-unit>
+      <trans-unit id="8186091666683096833" datatype="html">
+        <source>Χιόνι / χαλάζι</source>
+        <target>Snow / hail</target>
+      </trans-unit>
+      <trans-unit id="4655118330039650443" datatype="html">
+        <source>Παγωμένη βροχή / ομίχλη</source>
+        <target>Freezing rain / fog</target>
+      </trans-unit>
+      <trans-unit id="9090778323612944186" datatype="html">
+        <source>Άνεμος <x id="direction" equiv-text="direction" /> · <x id="speed" equiv-text="speed" /></source>
+        <target>Wind <x id="direction" equiv-text="direction" /> · <x id="speed" equiv-text="speed" /></target>
+      </trans-unit>
+      <trans-unit id="950747242699608175" datatype="html">
+        <source>Άνεμος <x id="speed" equiv-text="speed" /></source>
+        <target>Wind <x id="speed" equiv-text="speed" /></target>
+      </trans-unit>
+      <trans-unit id="2594622361856624779" datatype="html">
+        <source><x id="wind" equiv-text="summary" /> · ριπές <x id="gust" equiv-text="wind.gust" /> <x id="unit" equiv-text="wind.unit" /></source>
+        <target><x id="wind" equiv-text="summary" /> · gusts <x id="gust" equiv-text="wind.gust" /> <x id="unit" equiv-text="wind.unit" /></target>
+      </trans-unit>
+      <trans-unit id="8117237058043410840" datatype="html">
+        <source>Έληξε</source>
+        <target>Expired</target>
+      </trans-unit>
+      <trans-unit id="3862654879044844106" datatype="html">
+        <source>Ισχύς έως</source>
+        <target>Valid until</target>
+      </trans-unit>
+      <trans-unit id="2591436790892074512" datatype="html">
+        <source>Σταδιακή μεταβολή</source>
+        <target>Gradual change</target>
+      </trans-unit>
+      <trans-unit id="6838508111177146373" datatype="html">
+        <source>Προσωρινή μεταβολή</source>
+        <target>Temporary change</target>
+      </trans-unit>
+      <trans-unit id="240246383015014486" datatype="html">
+        <source>Εκτίμηση για τον σταθμό METAR με παραδοχή ξηρού αέρα</source>
+        <target>Estimate for the METAR station assuming dry air</target>
+      </trans-unit>
+      <trans-unit id="7842406144373533410" datatype="html">
+        <source>Εκτίμηση για τον σταθμό METAR με βάση και το σημείο δρόσου</source>
+        <target>Estimate for the METAR station accounting for the dew point</target>
+      </trans-unit>
+      <trans-unit id="7372077001581080352" datatype="html">
+        <source>Ορατότητα <x id="visibility" equiv-text="visibility" /></source>
+        <target>Visibility <x id="visibility" equiv-text="visibility" /></target>
+      </trans-unit>
+      <trans-unit id="6202183687247844699" datatype="html">
+        <source><x id="hours" equiv-text="hours" /> ω <x id="minutes" equiv-text="minutes % 60" /> λ</source>
+        <target><x id="hours" equiv-text="hours" /> h <x id="minutes" equiv-text="minutes % 60" /> min</target>
+      </trans-unit>
+      <trans-unit id="2932275772834057009" datatype="html">
+        <source><x id="minutes" equiv-text="minutes" /> λ</source>
+        <target><x id="minutes" equiv-text="minutes" /> min</target>
+      </trans-unit>
+      <trans-unit id="8585531498354081334" datatype="html">
+        <source>Ριπές</source>
+        <target>Gusts</target>
+      </trans-unit>
+      <trans-unit id="4793962979520689166" datatype="html">
+        <source>Μεταβλητή διεύθυνση</source>
+        <target>Variable direction</target>
+      </trans-unit>
+      <trans-unit id="3190002147227484532" datatype="html">
+        <source>Διάτμηση ανέμου (WS)</source>
+        <target>Wind shear (WS)</target>
+      </trans-unit>
+      <trans-unit id="74703181187813886" datatype="html">
+        <source>Κλείσιμο λόγω χιονιού (SNOCLO)</source>
+        <target>Closed due to snow (SNOCLO)</target>
+      </trans-unit>
+      <trans-unit id="7830088522506674321" datatype="html">
+        <source>Κατακόρυφη ορατότητα (VV)</source>
+        <target>Vertical visibility (VV)</target>
+      </trans-unit>
+      <trans-unit id="1360125150882280481" datatype="html">
+        <source>Ορατότητα ≥ 10 km · χωρίς σημαντικά νέφη ή φαινόμενα</source>
+        <target>Visibility ≥ 10 km · no significant clouds or weather</target>
+      </trans-unit>
+      <trans-unit id="134700880947663385" datatype="html">
+        <source>Κοντινός σταθμός METAR</source>
+        <target>Nearby METAR station</target>
+      </trans-unit>
+      <trans-unit id="7643901252661412139" datatype="html">
+        <source>Ρύθμιση υψομέτρου</source>
+        <target>Altimeter setting</target>
+      </trans-unit>
+      <trans-unit id="6100852578187755978" datatype="html">
+        <source>Ωριαία πρόγνωση</source>
+        <target>Hourly forecast</target>
+      </trans-unit>
+      <trans-unit id="7681906210646982371" datatype="html">
+        <source> Έκδοση <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;taf.issued.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{         format.dateTime.format(taf.issued)       }}" /><x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;" />·<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" />Ισχύς <x id="START_TAG_NG_CONTAINER" ctype="x-ng_container" equiv-text="&lt;ng-container [ngTemplateOutlet]=&quot;timeRange&quot; [ngTemplateOutletContext]=&quot;{ $implicit: taf }&quot; /&gt;" /><x id="CLOSE_TAG_NG_CONTAINER" ctype="x-ng_container" equiv-text="&lt;ng-container [ngTemplateOutlet]=&quot;timeRange&quot; [ngTemplateOutletContext]=&quot;{ $implicit: taf }&quot; /&gt;" /></source>
+        <target> Issued <x id="START_TAG_TIME" ctype="x-time" equiv-text="&lt;time [attr.datetime]=&quot;taf.issued.toISOString()&quot;&gt;" /><x id="INTERPOLATION" equiv-text="{{         format.dateTime.format(taf.issued)       }}" /><x id="CLOSE_TAG_TIME" ctype="x-time" equiv-text="&lt;/time&gt;" /><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;" /> · <x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" />Valid <x id="START_TAG_NG_CONTAINER" ctype="x-ng_container" equiv-text="&lt;ng-container [ngTemplateOutlet]=&quot;timeRange&quot; [ngTemplateOutletContext]=&quot;{ $implicit: taf }&quot; /&gt;" /><x id="CLOSE_TAG_NG_CONTAINER" ctype="x-ng_container" equiv-text="&lt;ng-container [ngTemplateOutlet]=&quot;timeRange&quot; [ngTemplateOutletContext]=&quot;{ $implicit: taf }&quot; /&gt;" /></target>
+      </trans-unit>
+      <trans-unit id="5851470401667783855" datatype="html">
+        <source>Ζώνη ώρας της πρόγνωσης</source>
+        <target>Forecast time zone</target>
+      </trans-unit>
+      <trans-unit id="9062112861234133588" datatype="html">
+        <source>Ωριαίος πίνακας TAF με οριζόντια κύλιση</source>
+        <target>Horizontally scrollable hourly TAF table</target>
+      </trans-unit>
+      <trans-unit id="2984230714993013578" datatype="html">
+        <source>Επικρατούσες συνθήκες ανά ώρα</source>
+        <target>Prevailing conditions by hour</target>
+      </trans-unit>
+      <trans-unit id="1341854426976285318" datatype="html">
+        <source>Ώρα</source>
+        <target>Time</target>
+      </trans-unit>
+      <trans-unit id="8647635952679234119" datatype="html">
+        <source>Άγνωστο</source>
+        <target>Unknown</target>
+      </trans-unit>
+      <trans-unit id="8920781287829611109" datatype="html">
+        <source>Χωρίς αναφερόμενη οροφή BKN, OVC ή VV</source>
+        <target>No BKN, OVC or VV ceiling reported</target>
+      </trans-unit>
+      <trans-unit id="2242587557866010219" datatype="html">
+        <source>Μεταβολές</source>
+        <target>Changes</target>
+      </trans-unit>
+      <trans-unit id="2258969099856595645" datatype="html">
+        <source>Ήλιος / °C</source>
+        <target>Sun / °C</target>
+      </trans-unit>
+      <trans-unit id="9192608084448536658" datatype="html">
+        <source>Κατηγορίες καιρού</source>
+        <target>Flight categories</target>
+      </trans-unit>
+      <trans-unit id="8457151355268626537" datatype="html">
+        <source> Οι ενδείξεις VFR, MVFR, IFR και LIFR υπολογίζονται από την ορατότητα και την οροφή (ft AGL) της κύριας πρόγνωσης. <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;awcUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; (click)=&quot;openAwc($event)&quot;       &gt;" />Κλίμακα AWC<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a     &gt;" /></source>
+        <target> VFR, MVFR, IFR and LIFR are based on the visibility and ceiling (ft AGL) in the prevailing forecast. <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;awcUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; (click)=&quot;openAwc($event)&quot;       &gt;" />AWC flight categories<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a     &gt;" /></target>
+      </trans-unit>
+      <trans-unit id="5448249750321239100" datatype="html">
+        <source>Λεπτομέρειες επιλεγμένης περιόδου</source>
+        <target>Selected period details</target>
+      </trans-unit>
+      <trans-unit id="31893605807514420" datatype="html">
+        <source>Η μεταβολή αναμένεται μέσα στο συγκεκριμένο διάστημα.</source>
+        <target>The change is expected within this period.</target>
+      </trans-unit>
+      <trans-unit id="3873945486869004894" datatype="html">
+        <source>Εμφανίζονται μόνο τα στοιχεία που αναφέρονται στην ομάδα.</source>
+        <target>Only the conditions included in this group are shown.</target>
+      </trans-unit>
+      <trans-unit id="5341285749934363505" datatype="html">
+        <source>Κατηγορία</source>
+        <target>Category</target>
+      </trans-unit>
+      <trans-unit id="4066108971816918910" datatype="html">
+        <source>Οροφή</source>
+        <target>Ceiling</target>
+      </trans-unit>
+      <trans-unit id="971234657398238068" datatype="html">
+        <source>Διεύθυνση</source>
+        <target>Direction</target>
+      </trans-unit>
+      <trans-unit id="5786562609293043493" datatype="html">
+        <source>Ταχύτητα</source>
+        <target>Speed</target>
+      </trans-unit>
+      <trans-unit id="6229217624820952030" datatype="html">
+        <source>Ώρα Ελλάδας</source>
+        <target>Greece time</target>
+      </trans-unit>
+      <trans-unit id="8537536599484759736" datatype="html">
+        <source><x id="event" equiv-text="label" /> (εκτίμηση)</source>
+        <target><x id="event" equiv-text="label" /> (estimate)</target>
+      </trans-unit>
+      <trans-unit id="6725666465280228406" datatype="html">
+        <source><x id="event" equiv-text="label" /> περίπου στις <x id="time" equiv-text="time" /></source>
+        <target><x id="event" equiv-text="label" /> at about <x id="time" equiv-text="time" /></target>
+      </trans-unit>
+      <trans-unit id="2411296471897303899" datatype="html">
+        <source>Μέγιστη (TX)</source>
+        <target>Maximum (TX)</target>
+      </trans-unit>
+      <trans-unit id="457516031080462348" datatype="html">
+        <source>Ελάχιστη (TN)</source>
+        <target>Minimum (TN)</target>
+      </trans-unit>
+      <trans-unit id="3393672381498808737" datatype="html">
+        <source>Επικρατούσα πρόγνωση</source>
+        <target>Prevailing forecast</target>
+      </trans-unit>
+      <trans-unit id="5298166129984185801" datatype="html">
+        <source>Νέα επικρατούσα πρόγνωση</source>
+        <target>New prevailing forecast</target>
+      </trans-unit>
+      <trans-unit id="6976900317666791526" datatype="html">
+        <source>Σταδιακή αλλαγή</source>
+        <target>Gradual change</target>
+      </trans-unit>
+      <trans-unit id="398398184623224505" datatype="html">
+        <source>Μετά τη σταδιακή αλλαγή</source>
+        <target>After the gradual change</target>
+      </trans-unit>
+      <trans-unit id="406606707593248197" datatype="html">
+        <source>Προσωρινά · Πιθανότητα <x id="probability" equiv-text="type.slice(4, 6)" />%</source>
+        <target>Temporary · <x id="probability" equiv-text="type.slice(4, 6)" />% probability</target>
+      </trans-unit>
+      <trans-unit id="7260085668815757807" datatype="html">
+        <source>Πιθανότητα <x id="probability" equiv-text="type.slice(4, 6)" />%</source>
+        <target><x id="probability" equiv-text="type.slice(4, 6)" />% probability</target>
+      </trans-unit>
+      <trans-unit id="3152246216696885106" datatype="html">
+        <source>Καθαρός ουρανός</source>
+        <target>Clear skies</target>
+      </trans-unit>
+      <trans-unit id="1799364329200455090" datatype="html">
+        <source>Κυρίως καθαρός</source>
+        <target>Mostly clear</target>
+      </trans-unit>
+      <trans-unit id="6268995696777698958" datatype="html">
+        <source>Μερικώς συννεφιασμένος</source>
+        <target>Partly cloudy</target>
+      </trans-unit>
+      <trans-unit id="7584883972903869027" datatype="html">
+        <source>Συννεφιασμένος</source>
+        <target>Cloudy</target>
+      </trans-unit>
+      <trans-unit id="4945151784010033513" datatype="html">
+        <source>Ομίχλη</source>
+        <target>Fog</target>
+      </trans-unit>
+      <trans-unit id="6565167405085405841" datatype="html">
+        <source>Παγωμένη ομίχλη</source>
+        <target>Rime fog</target>
+      </trans-unit>
+      <trans-unit id="6091316617119880684" datatype="html">
+        <source>Ελαφριά ψιλή βροχή</source>
+        <target>Light drizzle</target>
+      </trans-unit>
+      <trans-unit id="2408540001384966992" datatype="html">
+        <source>Μέτρια ψιλή βροχή</source>
+        <target>Moderate drizzle</target>
+      </trans-unit>
+      <trans-unit id="5414255063148496303" datatype="html">
+        <source>Έντονη ψιλή βροχή</source>
+        <target>Heavy drizzle</target>
+      </trans-unit>
+      <trans-unit id="1083247603594884650" datatype="html">
+        <source>Ελαφριά βροχή</source>
+        <target>Light rain</target>
+      </trans-unit>
+      <trans-unit id="355940086493193451" datatype="html">
+        <source>Μέτρια βροχή</source>
+        <target>Moderate rain</target>
+      </trans-unit>
+      <trans-unit id="2901024955684387014" datatype="html">
+        <source>Έντονη βροχή</source>
+        <target>Heavy rain</target>
+      </trans-unit>
+      <trans-unit id="5683706857933032803" datatype="html">
+        <source>Ελαφριοί όμβροι</source>
+        <target>Light showers</target>
+      </trans-unit>
+      <trans-unit id="4830479636900359679" datatype="html">
+        <source>Μέτριοι όμβροι</source>
+        <target>Moderate showers</target>
+      </trans-unit>
+      <trans-unit id="7564880750092261329" datatype="html">
+        <source>Έντονοι όμβροι</source>
+        <target>Heavy showers</target>
+      </trans-unit>
+      <trans-unit id="7475869631610405081" datatype="html">
+        <source>Καταιγίδα με χαλάζι</source>
+        <target>Thunderstorm with hail</target>
+      </trans-unit>
+      <trans-unit id="2149108198847150306" datatype="html">
+        <source>Έντονη καταιγίδα με χαλάζι</source>
+        <target>Severe thunderstorm with hail</target>
+      </trans-unit>
+      <trans-unit id="4480019844669779622" datatype="html">
+        <source>Μεταβλητές συνθήκες</source>
+        <target>Variable conditions</target>
+      </trans-unit>
+      <trans-unit id="1910355579250859490" datatype="html">
+        <source>Μη Εφικτές (Νύχτα)</source>
+        <target>Not feasible (night)</target>
+      </trans-unit>
+      <trans-unit id="543525322316413056" datatype="html">
+        <source>Νυχτερινές συνθήκες - VFR δεν επιτρέπονται μετά τη δύση (<x id="PH" equiv-text="formatTime(weather.sunset)" />)</source>
+        <target>Night conditions – VFR flights are not permitted after sunset (<x id="PH" equiv-text="formatTime(weather.sunset)" />)</target>
+      </trans-unit>
+      <trans-unit id="8214308796343131898" datatype="html">
+        <source>Οριακές</source>
+        <target>Marginal</target>
+      </trans-unit>
+      <trans-unit id="5244308957326840678" datatype="html">
+        <source>Ισχυροί άνεμοι - Προσοχή για VFR πτήσεις</source>
+        <target>Strong winds – use caution on VFR flights</target>
+      </trans-unit>
+      <trans-unit id="429539298802368975" datatype="html">
+        <source>Απαιτείται Έλεγχος</source>
+        <target>Further checks required</target>
+      </trans-unit>
+      <trans-unit id="7106323834544446522" datatype="html">
+        <source>Ελέγξτε επίσημα METAR/TAF για ορατότητα και νεφοκάλυψη</source>
+        <target>Check official METAR and TAF reports for visibility and cloud cover</target>
+      </trans-unit>
+      <trans-unit id="8303869046994478117" datatype="html">
+        <source>Πεδίο Τερψιθέας</source>
+        <target>Terpsithea Airfield</target>
+      </trans-unit>
+      <trans-unit id="439359653767674016" datatype="html">
+        <source>Αεροδρόμιο Λάρισας</source>
+        <target>Larissa Airport</target>
+      </trans-unit>
+      <trans-unit id="1287082772125859502" datatype="html">
+        <source>Πολιτική χρήση</source>
+        <target>Civil use</target>
+      </trans-unit>
+      <trans-unit id="3143212411051852812" datatype="html">
+        <source>Στρατιωτικό αεροδρόμιο</source>
+        <target>Military aerodrome</target>
+      </trans-unit>
+      <trans-unit id="3643885772100560608" datatype="html">
+        <source>Ιδιωτικό πεδίο</source>
+        <target>Private airfield</target>
+      </trans-unit>
+      <trans-unit id="3444932005644307689" datatype="html">
+        <source>Πεδίο υπερελαφρών</source>
+        <target>Ultralight airfield</target>
+      </trans-unit>
+      <trans-unit id="2697556726758668877" datatype="html">
+        <source>Όλες οι κατηγορίες</source>
+        <target>All categories</target>
+      </trans-unit>
+      <trans-unit id="6681345668333508888" datatype="html">
+        <source>Αεροδρόμια</source>
+        <target>Airports</target>
+      </trans-unit>
+      <trans-unit id="384572082260849304" datatype="html">
+        <source>Πεδία ZZZZ</source>
+        <target>ZZZZ airfields</target>
+      </trans-unit>
+      <trans-unit id="8159789180307668073" datatype="html">
+        <source>Τοπική (ΕΛΑΟ)</source>
+        <target>Local (ELAO)</target>
+      </trans-unit>
+      <trans-unit id="5182662891690551124" datatype="html">
+        <source>Κατάλογος ΕΛΑΟ</source>
+        <target>ELAO directory</target>
+      </trans-unit>
+      <trans-unit id="6263138351161435429" datatype="html">
+        <source>AIP Ελλάδας 10/26 · Ομαδοποίηση I/MIL</source>
+        <target>Greece AIP 10/26 · I/MIL classification</target>
+      </trans-unit>
+      <trans-unit id="1486554363688049205" datatype="html">
+        <source>Κλειστό σύμφωνα με το ευρετήριο AIP AD 1.6.</source>
+        <target>Closed according to the AIP AD 1.6 index.</target>
+      </trans-unit>
+      <trans-unit id="8182072605540001936" datatype="html">
+        <source>Εκτός λειτουργίας σύμφωνα με τον κατάλογο της ΕΛΑΟ.</source>
+        <target>Out of operation according to the ELAO directory.</target>
+      </trans-unit>
+      <trans-unit id="576716244744269588" datatype="html">
+        <source>Καταχώριση ΕΛΑΟ χωρίς επαλήθευση.</source>
+        <target>Unverified ELAO entry.</target>
+      </trans-unit>
+      <trans-unit id="7092499365014809180" datatype="html">
+        <source>Στοιχεία από AIP 08/26.</source>
+        <target>Data from AIP 08/26.</target>
+      </trans-unit>
+      <trans-unit id="425259052889223031" datatype="html">
+        <source>Αναφορά AIP</source>
+        <target>AIP reference</target>
+      </trans-unit>
+      <trans-unit id="338880189927064321" datatype="html">
+        <source>Περιοχή</source>
+        <target>Area</target>
+      </trans-unit>
+      <trans-unit id="8021606452394346740" datatype="html">
+        <source>Συντεταγμένες</source>
+        <target>Coordinates</target>
+      </trans-unit>
+      <trans-unit id="643509989042289090" datatype="html">
+        <source>Υψόμετρο</source>
+        <target>Elevation</target>
+      </trans-unit>
+      <trans-unit id="85845165934244722" datatype="html">
+        <source>Φορέας</source>
+        <target>Operator</target>
+      </trans-unit>
+      <trans-unit id="6168840806721565333" datatype="html">
+        <source>Διάδρομοι</source>
+        <target>Runways</target>
+      </trans-unit>
+      <trans-unit id="3262310985698332057" datatype="html">
+        <source>Πλάτος <x id="INTERPOLATION" equiv-text="{{ runway.widthM }}" /> m</source>
+        <target>Width <x id="INTERPOLATION" equiv-text="{{ runway.widthM }}" /> m</target>
+      </trans-unit>
+      <trans-unit id="8147860414465796623" datatype="html">
+        <source>Συχνότητες</source>
+        <target>Frequencies</target>
+      </trans-unit>
+      <trans-unit id="1763559644096310302" datatype="html">
+        <source>Κατηγορίες</source>
+        <target>Categories</target>
+      </trans-unit>
+      <trans-unit id="4006415280255467559" datatype="html">
+        <source> · θέση προς επαλήθευση</source>
+        <target> · position to be verified</target>
+      </trans-unit>
+      <trans-unit id="9014084575373289813" datatype="html">
+        <source>αληθής προσανατολισμός</source>
+        <target>true bearing</target>
+      </trans-unit>
+      <trans-unit id="142304478257519106" datatype="html">
+        <source>κατά προσέγγιση μαγνητικός προσανατολισμός</source>
+        <target>approximate magnetic bearing</target>
+      </trans-unit>
+      <trans-unit id="4686213590137241449" datatype="html">
+        <source>Αερολέσχη Λάρισας, επιστροφή στην κύρια σελίδα</source>
+        <target>Larissa Aeroclub, back to home</target>
+      </trans-unit>
+      <trans-unit id="5972625031570752126" datatype="html">
+        <source>ΑΕΡΟΛΕΣΧΗ<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br /&gt;" />ΛΑΡΙΣΑΣ</source>
+        <target>LARISSA<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br /&gt;" />AEROCLUB</target>
+      </trans-unit>
+      <trans-unit id="3869578278104027065" datatype="html">
+        <source>Αεροδρόμια / Πεδία προσγείωσης</source>
+        <target>Airports / Landing fields</target>
+      </trans-unit>
+      <trans-unit id="2002573826297363577" datatype="html">
+        <source> Ενημερωτική χρήση </source>
+        <target> For reference </target>
+      </trans-unit>
+      <trans-unit id="3444579575624261517" datatype="html">
+        <source>Ενημερωτική χρήση</source>
+        <target>For reference</target>
+      </trans-unit>
+      <trans-unit id="2649256734146602566" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />Οι πληροφορίες του χάρτη παρέχονται αποκλειστικά για ενημερωτικούς σκοπούς.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> Έχει καταβληθεί κάθε προσπάθεια για την ακρίβεια των πληροφοριών. Για τον σχεδιασμό πτήσης, συμβουλευτείτε το ισχύον AIP Ελλάδας, τα σχετικά NOTAM και τις λοιπές επίσημες αεροναυτικές πληροφορίες της Υπηρεσίας Πολιτικής Αεροπορίας. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /> Η Αερολέσχη Λάρισας ουδεμία ευθύνη φέρει για τυχόν ζημίες ή ατυχήματα που μπορεί να προκύψουν από τη χρήση των πληροφοριών του χάρτη. </source>
+        <target><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />The map information is provided for reference only.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> Every effort has been made to ensure its accuracy. For flight planning, consult the current Greece AIP, relevant NOTAMs and other official aeronautical information from the Hellenic Aviation Service Provider. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /> Larissa Aeroclub accepts no liability for any damage or accidents resulting from the use of the map information. </target>
+      </trans-unit>
+      <trans-unit id="8121669349656827087" datatype="html">
+        <source>Διαδραστικός χάρτης αεροδρομίων και πεδίων</source>
+        <target>Interactive map of airports and airfields</target>
+      </trans-unit>
+      <trans-unit id="5721958049224670233" datatype="html">
+        <source>Φόρτωση χάρτη…</source>
+        <target>Loading map…</target>
+      </trans-unit>
+      <trans-unit id="7577684855099811895" datatype="html">
+        <source>Το υπόβαθρο του χάρτη δεν φορτώθηκε πλήρως.</source>
+        <target>The basemap did not load completely.</target>
+      </trans-unit>
+      <trans-unit id="4231186043046515706" datatype="html">
+        <source>Δεν ήταν δυνατή η φόρτωση του χάρτη.</source>
+        <target>Could not load the map.</target>
+      </trans-unit>
+      <trans-unit id="1570831779850203470" datatype="html">
+        <source>Χάρτης</source>
+        <target>Map</target>
+      </trans-unit>
+      <trans-unit id="1177343046417906323" datatype="html">
+        <source>Δορυφόρος</source>
+        <target>Satellite</target>
+      </trans-unit>
+      <trans-unit id="5310456480813611972" datatype="html">
+        <source>Χειριστήρια χάρτη</source>
+        <target>Map controls</target>
+      </trans-unit>
+      <trans-unit id="1442463708582556517" datatype="html">
+        <source>Μεγέθυνση</source>
+        <target>Zoom in</target>
+      </trans-unit>
+      <trans-unit id="5171870312529349688" datatype="html">
+        <source>Σμίκρυνση</source>
+        <target>Zoom out</target>
+      </trans-unit>
+      <trans-unit id="3294131737777972499" datatype="html">
+        <source>Προβολή σημείων της επιλεγμένης κατηγορίας</source>
+        <target>Fit all locations in the selected category</target>
+      </trans-unit>
+      <trans-unit id="787181452937165889" datatype="html">
+        <source>Κατάλογος αεροδρομίων και καιρός</source>
+        <target>Airport directory and weather</target>
+      </trans-unit>
+      <trans-unit id="4648352773478852525" datatype="html">
+        <source>Αεροδρόμιο / Πεδίο</source>
+        <target>Airport / Airfield</target>
+      </trans-unit>
+      <trans-unit id="606001754017043812" datatype="html">
+        <source>Αναζήτηση τοποθεσίας</source>
+        <target>Search locations</target>
+      </trans-unit>
+      <trans-unit id="3588254840295853673" datatype="html">
+        <source>πολιτικό</source>
+        <target>civil</target>
+      </trans-unit>
+      <trans-unit id="8400177405040776063" datatype="html">
+        <source>στρατιωτικό</source>
+        <target>military</target>
+      </trans-unit>
+      <trans-unit id="6341067218063954700" datatype="html">
+        <source>Δεν βρέθηκαν τοποθεσίες.</source>
+        <target>No locations found.</target>
+      </trans-unit>
+      <trans-unit id="6621734595771675814" datatype="html">
+        <source>Τοπική πρόγνωση</source>
+        <target>Local forecast</target>
+      </trans-unit>
+      <trans-unit id="2323410829715065001" datatype="html">
+        <source>Αναζήτηση διαθέσιμων δελτίων ΕΜΥ…</source>
+        <target>Looking for available HNMS reports…</target>
+      </trans-unit>
+      <trans-unit id="802302159388303023" datatype="html">
+        <source>Τα δελτία ΕΜΥ είναι προσωρινά μη διαθέσιμα.</source>
+        <target>HNMS reports are temporarily unavailable.</target>
+      </trans-unit>
+      <trans-unit id="4030506190739416735" datatype="html">
+        <source>Δεν βρέθηκε κοντινός σταθμός με διαθέσιμο METAR ή TAF.</source>
+        <target>No nearby station with a METAR or TAF was found.</target>
+      </trans-unit>
+      <trans-unit id="3785239181708354855" datatype="html">
+        <source>Δεν υπάρχουν εγγραφές στην επιλεγμένη κατηγορία.</source>
+        <target>There are no entries in the selected category.</target>
+      </trans-unit>
+      <trans-unit id="2625029635272511720" datatype="html">
+        <source>Map, εμφάνιση χάρτη</source>
+        <target>Show street map</target>
+      </trans-unit>
+      <trans-unit id="1246734993253868457" datatype="html">
+        <source>Satellite, δορυφορική προβολή</source>
+        <target>Show satellite imagery</target>
+      </trans-unit>
+      <trans-unit id="8847626153635907749" datatype="html">
+        <source>Διαγραφή αναζήτησης</source>
+        <target>Clear search</target>
+      </trans-unit>
+      <trans-unit id="3722983847052335623" datatype="html">
+        <source>Λίστα τοποθεσιών</source>
+        <target>Show location list</target>
+      </trans-unit>
+      <trans-unit id="8994397553744280697" datatype="html">
+        <source>Σταθμός ΕΜΥ</source>
+        <target>HNMS station</target>
+      </trans-unit>
+      <trans-unit id="5131649451901842397" datatype="html">
+        <source>Κοντινός σταθμός ΕΜΥ</source>
+        <target>Nearby HNMS station</target>
+      </trans-unit>
+      <trans-unit id="1933550322265291646" datatype="html">
+        <source>Καιρός πεδίου Τερψιθέας</source>
+        <target>Terpsithea Airfield weather</target>
+      </trans-unit>
+      <trans-unit id="5427808239677067744" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />wb_cloudy<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Τοπική πρόγνωση</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />wb_cloudy<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> Local forecast</target>
+      </trans-unit>
+      <trans-unit id="2383899893269993373" datatype="html">
+        <source><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />flight<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> METAR / TAF από κοντινό σταθμό</source>
+        <target><x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon&gt;" />flight<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /> METAR / TAF from a nearby station</target>
+      </trans-unit>
+      <trans-unit id="6373367009207388430" datatype="html">
+        <source>Αεροδρόμια / Πεδία</source>
+        <target>Airports / Airfields</target>
+      </trans-unit>
+      <trans-unit id="2042316146889315577" datatype="html">
+        <source>Δείτε στοιχεία αεροδρομίων και πεδίων, διαδρόμους και διαθέσιμα δελτία METAR/TAF.</source>
+        <target>Explore airport and airfield details, runways and available METAR/TAF reports.</target>
+      </trans-unit>
+      <trans-unit id="8287142696787025638" datatype="html">
+        <source> Άνοιγμα χάρτη <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon iconPositionEnd&gt;" />arrow_forward<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /></source>
+        <target> Open map <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon iconPositionEnd&gt;" />arrow_forward<x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;" /></target>
+      </trans-unit>
+      <trans-unit id="6032727629424613299" datatype="html">
+        <source>Μετεωρολογικές υπηρεσίες</source>
+        <target>Weather services</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

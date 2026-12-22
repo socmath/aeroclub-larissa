@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { ENGLISH_PATH, SITE_IN_ENGLISH } from './site-locale';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const SITE_URL = 'https://www.aeroclublarissas.gr';
@@ -12,19 +13,19 @@ interface PageMetadata {
   image: string;
 }
 
-export const HOME_TITLE = 'Αερολέσχη Λάρισας - Πτήσεις ΥΠΑΜ και αερομοντελισμός';
+export const HOME_TITLE = $localize`Αερολέσχη Λάρισας - Πτήσεις ΥΠΑΜ και αερομοντελισμός`;
 export const HOME_METADATA: PageMetadata = {
   path: '/',
   description:
-    'Γνωρίστε την Αερολέσχη Λάρισας, τις πτήσεις ΥΠΑΜ και τον αερομοντελισμό στο πεδίο Τερψιθέας. Δείτε τον τοπικό καιρό και τον χάρτη αεροδρομίων της Ελλάδας.',
+    $localize`Γνωρίστε την Αερολέσχη Λάρισας, τις πτήσεις ΥΠΑΜ και τον αερομοντελισμό στο πεδίο Τερψιθέας. Δείτε τον τοπικό καιρό και τον χάρτη αεροδρομίων της Ελλάδας.`,
   image: '/assets/hero/t4.jpg',
 };
 
-export const AIRPORTS_TITLE = 'Χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα';
+export const AIRPORTS_TITLE = $localize`Χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα`;
 export const AIRPORTS_METADATA: PageMetadata = {
   path: `/${AIRPORTS_ROUTE}`,
   description:
-    'Διαδραστικός χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα, με κωδικούς ICAO, στοιχεία διαδρόμων και δελτία METAR/TAF όπου διατίθενται.',
+    $localize`Διαδραστικός χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα, με κωδικούς ICAO, στοιχεία διαδρόμων και δελτία METAR/TAF όπου διατίθενται.`,
   image: '/assets/images/weather-map-preview-road.webp',
 };
 
@@ -39,7 +40,7 @@ export class PageTitleStrategy extends TitleStrategy {
     if (title) this.title.setTitle(title);
 
     const page = snapshot.root.firstChild?.data['metadata'] as PageMetadata | undefined;
-    const url = page ? SITE_URL + page.path : null;
+    const url = page ? SITE_URL + (SITE_IN_ENGLISH ? ENGLISH_PATH : '') + page.path : null;
     const canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (url) {
       const link = canonical ?? this.document.createElement('link');
@@ -50,6 +51,22 @@ export class PageTitleStrategy extends TitleStrategy {
       canonical?.remove();
     }
 
+    for (const [language, prefix] of [['el', ''], ['en', ENGLISH_PATH]]) {
+      const existing = this.document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${language}"]`);
+      if (page) {
+        const link = existing ?? this.document.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = language;
+        link.href = SITE_URL + prefix + page.path;
+        if (!existing) this.document.head.appendChild(link);
+      } else {
+        existing?.remove();
+      }
+    }
+
+    this.updateTag('property', 'og:locale', SITE_IN_ENGLISH ? 'en_GB' : 'el_GR');
+    this.updateTag('property', 'og:site_name', $localize`Αερολέσχη Λάρισας`);
+    this.updateTag('name', 'author', $localize`Αερολέσχη Λάρισας`);
     this.updateTag('name', 'description', page?.description);
     this.updateTag('property', 'og:title', page ? title : undefined);
     this.updateTag('property', 'og:description', page?.description);

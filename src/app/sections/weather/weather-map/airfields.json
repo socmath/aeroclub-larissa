@@ -822,6 +822,7 @@
       "aipSection": "AD 1.6.16",
       "aipIndexStatus": null,
       "municipality": "Λάρισα",
+      "municipalityEn": "Larissa",
       "country": "GR",
       "coordinates": {
         "latitude": 39.6550689053318,
@@ -909,6 +910,7 @@
       },
       "contact": {
         "operator": "Αερολέσχη Λάρισας",
+        "operatorEn": "Larissa Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1185,11 +1187,13 @@
       "id": "AGRI",
       "icaoCode": "ZZZZ",
       "name": "Αγρίνιο",
+      "nameEn": "Agrinio",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.2",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Αγρίνιο",
+      "municipalityEn": "Agrinio",
       "country": "GR",
       "coordinates": {
         "latitude": 38.61437034258296,
@@ -1222,6 +1226,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Αγρινίου",
+        "operatorEn": "Agrinio Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1252,11 +1257,13 @@
       "id": "ARAX",
       "icaoCode": "ZZZZ",
       "name": "Άραχθος – Σμηναγός (Ι) Αναστ. Μπαλατσούκας",
+      "nameEn": "Arachthos \u2013 Flight Lieutenant Anastasios Balatsoukas",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.41",
       "aipIndexStatus": "CLOSED",
       "municipality": "Άρτα",
+      "municipalityEn": "Arta",
       "country": "GR",
       "coordinates": {
         "latitude": 39.08722222222222,
@@ -1305,6 +1312,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Δυτικής Ελλάδας",
+        "operatorEn": "Western Greece Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1335,11 +1343,13 @@
       "id": "EPIT",
       "icaoCode": "ZZZZ",
       "name": "Επιτάλιο",
+      "nameEn": "Epitalio",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.7",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Ηλεία",
+      "municipalityEn": "Elis",
       "country": "GR",
       "coordinates": {
         "latitude": 37.61361111111111,
@@ -1372,6 +1382,7 @@
       "access": null,
       "contact": {
         "operator": "Περιφέρεια Δυτικής Ελλάδας",
+        "operatorEn": "Region of Western Greece",
         "address": null,
         "telephone": [],
         "email": null
@@ -1402,11 +1413,13 @@
       "id": "ARNI",
       "icaoCode": "ZZZZ",
       "name": "Άρνισσα (Παναγίτσα)",
+      "nameEn": "Arnissa (Panagitsa)",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.6",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Έδεσσα",
+      "municipalityEn": "Edessa",
       "country": "GR",
       "coordinates": {
         "latitude": 40.84101514670729,
@@ -1455,6 +1468,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Έδεσσας",
+        "operatorEn": "Edessa Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1485,11 +1499,13 @@
       "id": "ZALO",
       "icaoCode": "ZZZZ",
       "name": "Αεροδρόμιο Ζαλόγγου",
+      "nameEn": "Zalongo Airfield",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.42",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Πρέβεζα",
+      "municipalityEn": "Preveza",
       "country": "GR",
       "coordinates": {
         "latitude": 39.12444444444444,
@@ -1538,6 +1554,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Πρέβεζας",
+        "operatorEn": "Preveza Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1568,11 +1585,13 @@
       "id": "MARG",
       "icaoCode": "ZZZZ",
       "name": "Μαργαρίτι",
+      "nameEn": "Margariti",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.37",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Ηγουμενίτσα",
+      "municipalityEn": "Igoumenitsa",
       "country": "GR",
       "coordinates": {
         "latitude": 39.37277777777778,
@@ -1621,6 +1640,7 @@
       "access": null,
       "contact": {
         "operator": "Ιδιοκτησία Γιαννέλου Αθανασίου",
+        "operatorEn": "Owned by Athanasios Giannelos",
         "address": null,
         "telephone": [],
         "email": null
@@ -1651,11 +1671,13 @@
       "id": "KOLX",
       "icaoCode": "ZZZZ",
       "name": "Κολχικό",
+      "nameEn": "Kolchiko",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.34",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Θεσσαλονίκη",
+      "municipalityEn": "Thessaloniki",
       "country": "GR",
       "coordinates": {
         "latitude": 40.74538710890442,
@@ -1704,6 +1726,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Θεσσαλονίκης",
+        "operatorEn": "Thessaloniki Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1734,11 +1757,13 @@
       "id": "DIME",
       "icaoCode": "ZZZZ",
       "name": "Κωπαΐδα – Δήμητρα",
+      "nameEn": "Kopaida \u2013 Dimitra",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.22",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Θήβα",
+      "municipalityEn": "Thebes",
       "country": "GR",
       "coordinates": {
         "latitude": 38.45648496882427,
@@ -1787,6 +1812,7 @@
       "access": null,
       "contact": {
         "operator": "ΔΗΜΗΤΡΑ Α.Ε.",
+        "operatorEn": "Dimitra S.A.",
         "address": null,
         "telephone": [],
         "email": null
@@ -1817,11 +1843,13 @@
       "id": "IKAR",
       "icaoCode": "ZZZZ",
       "name": "Κωπαΐδα – Μοσχώνης (Ίκαρος)",
+      "nameEn": "Kopaida \u2013 Moschonis (Ikaros)",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.23",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Θήβα",
+      "municipalityEn": "Thebes",
       "country": "GR",
       "coordinates": {
         "latitude": 38.4315963723758,
@@ -1870,6 +1898,7 @@
       "access": null,
       "contact": {
         "operator": "Μοσχώνης Απόστολος",
+        "operatorEn": "Apostolos Moschonis",
         "address": null,
         "telephone": [],
         "email": null
@@ -1900,11 +1929,13 @@
       "id": "PERN",
       "icaoCode": "ZZZZ",
       "name": "Περνέρη (91ο χλμ)",
+      "nameEn": "Perneri (km 91)",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.31",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Θήβα",
+      "municipalityEn": "Thebes",
       "country": "GR",
       "coordinates": {
         "latitude": 38.37555555555556,
@@ -1948,6 +1979,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Θήβας",
+        "operatorEn": "Thebes Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -1978,11 +2010,13 @@
       "id": "LGKM",
       "icaoCode": "LGKM",
       "name": "Αμυγδαλεών – Λυδία",
+      "nameEn": "Amygdaleonas \u2013 Lydia",
       "nameLocal": null,
       "recordType": "AERODROME",
       "aipSection": "AD 1.6.12",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Καβάλα",
+      "municipalityEn": "Kavala",
       "country": "GR",
       "coordinates": {
         "latitude": 40.97277777777778,
@@ -2061,11 +2095,13 @@
       "id": "MYRI",
       "icaoCode": "ZZZZ",
       "name": "Μυρίνη",
+      "nameEn": "Myrini",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.35",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Καρδίτσα",
+      "municipalityEn": "Karditsa",
       "country": "GR",
       "coordinates": {
         "latitude": 39.4075,
@@ -2114,6 +2150,7 @@
       "access": null,
       "contact": {
         "operator": "Δήμος Καρδίτσας",
+        "operatorEn": "Municipality of Karditsa",
         "address": null,
         "telephone": [],
         "email": null
@@ -2144,11 +2181,13 @@
       "id": "NEKA",
       "icaoCode": "ZZZZ",
       "name": "Νέα Καβάλα – Πολύκαστρο",
+      "nameEn": "Nea Kavala \u2013 Polykastro",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.13",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Κιλκίς",
+      "municipalityEn": "Kilkis",
       "country": "GR",
       "coordinates": {
         "latitude": 40.986666666666665,
@@ -2197,6 +2236,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Κιλκίς",
+        "operatorEn": "Kilkis Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2227,11 +2267,13 @@
       "id": "FLAM",
       "icaoCode": "ZZZZ",
       "name": "Φλάμπουρο",
+      "nameEn": "Flampouro",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.32",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Λάρισα",
+      "municipalityEn": "Larissa",
       "country": "GR",
       "coordinates": {
         "latitude": 39.96655884252739,
@@ -2275,6 +2317,7 @@
       "access": null,
       "contact": {
         "operator": "Ντέρκος Θεόκλης",
+        "operatorEn": "Theoklis Nterkos",
         "address": null,
         "telephone": [],
         "email": null
@@ -2305,11 +2348,13 @@
       "id": "MESS",
       "icaoCode": "ZZZZ",
       "name": "Μεσολόγγι",
+      "nameEn": "Messolonghi",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.19",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Μεσολόγγι",
+      "municipalityEn": "Messolonghi",
       "country": "GR",
       "coordinates": {
         "latitude": 38.35677685583091,
@@ -2358,6 +2403,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Μεσολογγίου",
+        "operatorEn": "Messolonghi Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2388,11 +2434,13 @@
       "id": "DOUN",
       "icaoCode": "ZZZZ",
       "name": "Ντούνης",
+      "nameEn": "Dounis",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.36",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Μέγαρα",
+      "municipalityEn": "Megara",
       "country": "GR",
       "coordinates": {
         "latitude": 38.024145305853736,
@@ -2430,6 +2478,7 @@
       "access": null,
       "contact": {
         "operator": "Ιδιωτικό πεδίο",
+        "operatorEn": "Private airfield",
         "address": null,
         "telephone": [],
         "email": null
@@ -2460,11 +2509,13 @@
       "id": "XANT",
       "icaoCode": "ZZZZ",
       "name": "Νέος Ζυγός",
+      "nameEn": "Neos Zygos",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.27",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Ξάνθη",
+      "municipalityEn": "Xanthi",
       "country": "GR",
       "coordinates": {
         "latitude": 41.116415532273166,
@@ -2513,6 +2564,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Ξάνθης",
+        "operatorEn": "Xanthi Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2543,11 +2595,13 @@
       "id": "PIER",
       "icaoCode": "ZZZZ",
       "name": "Πεδίο Αερολέσχης Πιερίας",
+      "nameEn": "Pieria Aeroclub Airfield",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.40",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Πιερία",
+      "municipalityEn": "Pieria",
       "country": "GR",
       "coordinates": {
         "latitude": 40.21944444444445,
@@ -2596,6 +2650,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Πιερίας",
+        "operatorEn": "Pieria Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2626,11 +2681,13 @@
       "id": "PTOLE",
       "icaoCode": "ZZZZ",
       "name": "Πτολεμαΐδα / Ολυμπιάδα",
+      "nameEn": "Ptolemaida / Olympiada",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.30",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Πτολεμαΐδα",
+      "municipalityEn": "Ptolemaida",
       "country": "GR",
       "coordinates": {
         "latitude": 40.58721380192852,
@@ -2709,11 +2766,13 @@
       "id": "HORT",
       "icaoCode": "ZZZZ",
       "name": "Χορτερό",
+      "nameEn": "Chortero",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.33",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Σέρρες",
+      "municipalityEn": "Serres",
       "country": "GR",
       "coordinates": {
         "latitude": 41.2275,
@@ -2762,6 +2821,7 @@
       "access": null,
       "contact": {
         "operator": "Δήμος Σιντικής",
+        "operatorEn": "Municipality of Sintiki",
         "address": null,
         "telephone": [],
         "email": null
@@ -2792,11 +2852,13 @@
       "id": "EMPA",
       "icaoCode": "ZZZZ",
       "name": "Εμ. Παππάς",
+      "nameEn": "Emmanouil Pappas",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.39",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Σέρρες",
+      "municipalityEn": "Serres",
       "country": "GR",
       "coordinates": {
         "latitude": 41.08305555555556,
@@ -2845,6 +2907,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Σερρών",
+        "operatorEn": "Serres Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2875,11 +2938,13 @@
       "id": "FLOR",
       "icaoCode": "ZZZZ",
       "name": "Φλώρινα",
+      "nameEn": "Florina",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.8",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Φλώρινα",
+      "municipalityEn": "Florina",
       "country": "GR",
       "coordinates": {
         "latitude": 40.805077919222086,
@@ -2928,6 +2993,7 @@
       "access": null,
       "contact": {
         "operator": "Αερολέσχη Φλώρινας",
+        "operatorEn": "Florina Aeroclub",
         "address": null,
         "telephone": [],
         "email": null
@@ -2958,11 +3024,13 @@
       "id": "KALL",
       "icaoCode": "ZZZZ",
       "name": "Νέα Καλλικράτεια (PREL)",
+      "nameEn": "Nea Kallikrateia (PREL)",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.4",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Χαλκιδική",
+      "municipalityEn": "Chalkidiki",
       "country": "GR",
       "coordinates": {
         "latitude": 40.3675,
@@ -3011,6 +3079,7 @@
       "access": null,
       "contact": {
         "operator": "Σκυλίτσης Παναγιώτης",
+        "operatorEn": "Panagiotis Skylitsis",
         "address": null,
         "telephone": [],
         "email": null
@@ -3041,11 +3110,13 @@
       "id": "SYLL",
       "icaoCode": "ZZZZ",
       "name": "Νέα Σύλλατα",
+      "nameEn": "Nea Syllata",
       "nameLocal": null,
       "recordType": "ULM_AIRFIELD",
       "aipSection": "AD 1.6.38",
       "aipIndexStatus": "SEE_DETAIL_PAGE",
       "municipality": "Χαλκιδική",
+      "municipalityEn": "Chalkidiki",
       "country": "GR",
       "coordinates": {
         "latitude": 40.33083333333334,
@@ -3094,6 +3165,7 @@
       "access": null,
       "contact": {
         "operator": "Ευφραιμίδης Απόστολος",
+        "operatorEn": "Apostolos Evfremidis",
         "address": null,
         "telephone": [],
         "email": null

@@ -1,6 +1,7 @@
 /// <reference types="google.maps" />
 import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
 import { environment } from '../../../../environments/environment';
+import { SITE_IN_ENGLISH } from '../../../core/site-locale';
 import { TERPSITHEA } from '../weather-locations';
 import type { Airfield } from './airfield-catalog';
 import {
@@ -25,7 +26,7 @@ export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
     setOptions({
       key: environment.googleMapsApiKey,
       v: 'quarterly',
-      language: 'el',
+      language: SITE_IN_ENGLISH ? 'en' : 'el',
       region: 'GR',
     });
     loaderConfigured = true;

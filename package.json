@@ -3,7 +3,7 @@
   "version": "2.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node config/dev-server.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -19,6 +19,7 @@
     "@angular/compiler": "^22.2.0",
     "@angular/core": "^22.2.0",
     "@angular/forms": "^22.2.0",
+    "@angular/localize": "22.2.5",
     "@angular/material": "^22.2.7",
     "@angular/platform-browser": "^22.2.0",
     "@angular/platform-server": "22.2.5",

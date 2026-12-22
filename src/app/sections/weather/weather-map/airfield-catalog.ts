@@ -1,3 +1,4 @@
+import { SITE_IN_ENGLISH } from '../../../core/site-locale';
 import type { AirportWeather } from '../airport-weather.service';
 import type { RunwayOrientation } from '../runway-wind';
 import { TERPSITHEA, type WeatherLocation } from '../weather-locations';
@@ -6,7 +7,7 @@ import dataset from './airfields.json';
 type Coordinates = Pick<WeatherLocation, 'latitude' | 'longitude'>;
 
 interface AirfieldPosition extends Coordinates {
-  source: 'AIP' | 'ΕΛΑΟ' | 'Αερολέσχη Λάρισας';
+  source: string;
   reviewRequired: boolean;
 }
 
@@ -26,10 +27,10 @@ interface AirfieldSource {
 }
 
 export const AIRFIELD_CATEGORY_LABELS = {
-  AERODROME: 'Πολιτική χρήση',
-  MILITARY_AERODROME: 'Στρατιωτικό αεροδρόμιο',
-  PRIVATE_AIRFIELD: 'Ιδιωτικό πεδίο',
-  ULM_AIRFIELD: 'Πεδίο υπερελαφρών',
+  AERODROME: $localize`Πολιτική χρήση`,
+  MILITARY_AERODROME: $localize`Στρατιωτικό αεροδρόμιο`,
+  PRIVATE_AIRFIELD: $localize`Ιδιωτικό πεδίο`,
+  ULM_AIRFIELD: $localize`Πεδίο υπερελαφρών`,
 } as const;
 
 type AirfieldCategory = keyof typeof AIRFIELD_CATEGORY_LABELS;
@@ -37,6 +38,7 @@ type AirfieldCategory = keyof typeof AIRFIELD_CATEGORY_LABELS;
 export interface Airfield {
   id: string;
   name: string;
+  alternateName?: string;
   code: string | null;
   categories: readonly AirfieldCategory[];
   icaoCode: string | null;
@@ -52,9 +54,9 @@ export interface Airfield {
 }
 
 export const AIRFIELD_FILTERS = [
-  { id: 'all', label: 'Όλες οι κατηγορίες' },
-  { id: 'aerodrome', label: 'Αεροδρόμια' },
-  { id: 'zzzz', label: 'Πεδία ZZZZ' },
+  { id: 'all', label: $localize`Όλες οι κατηγορίες` },
+  { id: 'aerodrome', label: $localize`Αεροδρόμια` },
+  { id: 'zzzz', label: $localize`Πεδία ZZZZ` },
 ] as const;
 
 export type AirfieldFilter = (typeof AIRFIELD_FILTERS)[number]['id'];
@@ -72,46 +74,51 @@ export const AIRFIELD_CATALOG: readonly Airfield[] = aerodromeRecords.map((recor
     record.icaoCode !== null && civilMilitaryAirportCodes.has(record.icaoCode);
   const sources: readonly AirfieldSource[] = record.sources;
   const [primarySource] = sources;
+  const greekName = record.nameLocal ?? record.name;
+  const englishName = record.nameEn ?? record.name;
   const { latitude, longitude, datum } = record.coordinates;
 
   return {
     id: isTerpsithea ? TERPSITHEA.id : record.id,
-    name: isTerpsithea ? TERPSITHEA.name : (record.nameLocal ?? record.name),
+    name: isTerpsithea ? TERPSITHEA.name : SITE_IN_ENGLISH ? englishName : greekName,
+    alternateName: SITE_IN_ENGLISH ? greekName : englishName,
     code: isTerpsithea ? TERPSITHEA.code : record.icaoCode,
     categories: isCivilMilitary
       ? CIVIL_MILITARY_CATEGORIES
       : (record.categories?.map(airfieldCategory) ?? [airfieldCategory(record.recordType)]),
     icaoCode: record.icaoCode,
     aipReference: record.aipSection,
-    municipality: record.municipality,
+    municipality: SITE_IN_ENGLISH ? (record.municipalityEn ?? record.municipality) : record.municipality,
     position: isTerpsithea
       ? {
           latitude: TERPSITHEA.latitude,
           longitude: TERPSITHEA.longitude,
-          source: 'Αερολέσχη Λάρισας',
+          source: $localize`Αερολέσχη Λάρισας`,
           reviewRequired: false,
         }
       : {
           latitude,
           longitude,
-          source: primarySource.kind === 'AIP' ? 'AIP' : 'ΕΛΑΟ',
+          source: primarySource.kind === 'AIP' ? 'AIP' : $localize`ΕΛΑΟ`,
           reviewRequired:
             datum === 'NOT_WGS84' || (primarySource.dataQuality?.coordinateReviewRequired ?? false),
         },
     elevationFt: record.elevationFtAmsl,
     runways: record.runways,
     frequencies: record.frequencies.map(({ service, frequencyMHz, frequencyKHz }) => ({
-      service: service === 'FIELD/LOCAL (as published)' ? 'Τοπική (ΕΛΑΟ)' : service,
+      service: service === 'FIELD/LOCAL (as published)' ? $localize`Τοπική (ΕΛΑΟ)` : service,
       value: frequencyMHz != null ? `${frequencyMHz} MHz` : `${frequencyKHz} kHz`,
     })),
-    operator: record.contact.operator,
+    operator: SITE_IN_ENGLISH ? (record.contact.operatorEn ?? record.contact.operator) : record.contact.operator,
     statusNote: sourceStatusNote(record.aipIndexStatus, primarySource),
     sources: [
       ...sources.map(({ kind, document, url }) => ({
-        label: kind === 'ELAO' ? 'Κατάλογος ΕΛΑΟ' : (document ?? 'AIP'),
+        label: kind === 'ELAO' ? $localize`Κατάλογος ΕΛΑΟ` : (document ?? 'AIP'),
         url,
       })),
-      ...(isCivilMilitary ? [classificationSource] : []),
+      ...(isCivilMilitary
+        ? [{ ...classificationSource, label: $localize`AIP Ελλάδας 10/26 · Ομαδοποίηση I/MIL` }]
+        : []),
     ],
   };
 });
@@ -181,11 +188,11 @@ function sourceStatusNote(
   aipIndexStatus: string | null,
   source: AirfieldSource,
 ): string | undefined {
-  if (aipIndexStatus === 'CLOSED') return 'Κλειστό σύμφωνα με το ευρετήριο AIP AD 1.6.';
+  if (aipIndexStatus === 'CLOSED') return $localize`Κλειστό σύμφωνα με το ευρετήριο AIP AD 1.6.`;
   if (source.statusFlag === 'OUT_OF_OPERATION') {
-    return 'Εκτός λειτουργίας σύμφωνα με τον κατάλογο της ΕΛΑΟ.';
+    return $localize`Εκτός λειτουργίας σύμφωνα με τον κατάλογο της ΕΛΑΟ.`;
   }
-  if (source.kind === 'ELAO') return 'Καταχώριση ΕΛΑΟ χωρίς επαλήθευση.';
-  if (source.currentPageDiffChecked === false) return 'Στοιχεία από AIP 08/26.';
+  if (source.kind === 'ELAO') return $localize`Καταχώριση ΕΛΑΟ χωρίς επαλήθευση.`;
+  if (source.currentPageDiffChecked === false) return $localize`Στοιχεία από AIP 08/26.`;
   return undefined;
 }

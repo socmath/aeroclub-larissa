@@ -39,6 +39,12 @@ The weather map uses Google Maps when both `googleMapsApiKey` and `googleMapsMap
 2. Under **APIs & Services → Credentials**, create a browser API key or use an existing compatible key. Restrict its application to **Websites** with the site's production origins. For local development, allow `http://localhost:4200/*` on the key used locally. Restrict the key's allowed APIs to **Maps JavaScript API**. [Google Maps API key restrictions](https://developers.google.com/maps/documentation/javascript/get-api-key#restrict_key)
 3. In **Google Maps Platform → Map Management**, create a **JavaScript** map ID for the airport markers. Enter the key and map ID in the environment file for the build you use. [Map ID setup](https://developers.google.com/maps/documentation/javascript/map-ids/get-map-id)
 
+## Languages
+
+The production build and `npm start` serve Greek at `/` and English at `/en/`. Each locale has its own home page and airport map. For local development, `npm start` runs one Angular dev server per locale and proxies the English routes through port 4200. The English server listens on loopback port 4201, which you can override with `AEROCLUB_EN_DEV_PORT` when needed. Use `npm start -- --configuration en` to run only the English dev server.
+
+Mark template text with `i18n` and TypeScript messages with `$localize`. Run `ng extract-i18n` to refresh the Greek source messages and merge new or changed entries into `src/locale/messages.en-GB.xlf`. The English build reports missing translations as errors. Airport names come from the bilingual fields in `airfields.json` and the weather feed.
+
 ## Project structure
 
 ```
@@ -73,7 +79,7 @@ Apply the [password status migration](supabase/migrations/20261201120000_current
 
 1. `src/app/core/auth/auth.config.ts` holds the project's URL and publishable key from **Connect** in the Supabase Dashboard. The Angular bundle is public. Use a publishable (`sb_publishable_…`) key or the legacy `anon` key.
 2. In **Authentication → Sign In / Providers**, enable the email provider and **Confirm email**. Turn off **Allow new users to sign up** and **Allow anonymous sign-ins**. Use **Authentication → Users → Add user → Send invitation** to bootstrap the first administrator, then set that account's `public.user_roles.role` to `admin` in the SQL Editor.
-3. In **Authentication → URL Configuration**, set **Site URL** to the production site origin and allow `<site origin>/auth/callback`. For local testing, also allow `http://localhost:4200/auth/callback`. Use the Supabase email templates with `{{ .ConfirmationURL }}` for invites, Magic Links and password resets. Dashboard invites without an explicit redirect use the Site URL and the app forwards them to the callback.
+3. In **Authentication → URL Configuration**, set **Site URL** to the production site origin and allow `<site origin>/auth/callback` and `<site origin>/en/auth/callback`. Add the equivalent localhost paths for local testing. Use the Supabase email templates with `{{ .ConfirmationURL }}` for invites, Magic Links and password resets. Dashboard invites without an explicit redirect use the Site URL and the app forwards them to the callback.
 4. For production email delivery, configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp). The default Supabase mailer sends only to project team addresses and has a low rate limit.
 
 The app recognizes users with a confirmed email and a Supabase invitation. `AuthService.user()` exposes `firstName`, `lastName`, `fullName` and `role` from `public.profiles` and `public.user_roles` under the existing RLS policies. The Supabase SDK keeps the session across reloads and refreshes it independently of analytics consent. Authorization for protected data belongs in Supabase RLS.

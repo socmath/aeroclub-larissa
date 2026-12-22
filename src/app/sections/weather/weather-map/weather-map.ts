@@ -1,4 +1,4 @@
-import { DecimalPipe, Location } from '@angular/common';
+import { DecimalPipe, Location, LocationStrategy } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -24,6 +24,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { environment } from '../../../../environments/environment';
+import { SITE_LOCALE } from '../../../core/site-locale';
+import { LanguageSwitch } from '../../../shared/language-switch';
 import { AirportReports } from '../airport-reports';
 import { AirportWeatherService } from '../airport-weather.service';
 import { FieldForecast } from '../field-forecast';
@@ -45,7 +47,7 @@ import {
   WEATHER_MAP_ZOOM,
 } from './weather-map-view';
 
-const LOCATION_ORDER = new Intl.Collator('el');
+const LOCATION_ORDER = new Intl.Collator(SITE_LOCALE);
 const LOCAL_FIELDS = [TERPSITHEA.id, LARISSA_AIRPORT.id];
 function localFieldRank(id: string): number {
   const index = LOCAL_FIELDS.indexOf(id);
@@ -72,12 +74,22 @@ function normalizeSearchText(text: string): string {
     FieldForecast,
     AirfieldDetails,
     DecimalPipe,
+    LanguageSwitch,
   ],
   templateUrl: './weather-map.html',
   styleUrls: ['./weather-map.scss', './weather-map-header.scss', './weather-map-controls.scss'],
   encapsulation: ViewEncapsulation.None,
 })
 export class WeatherMap {
+  protected readonly homeHref = inject(LocationStrategy).prepareExternalUrl('/');
+  protected readonly labels = {
+    showMap: $localize`Map, εμφάνιση χάρτη`,
+    showSatellite: $localize`Satellite, δορυφορική προβολή`,
+    clearSearch: $localize`Διαγραφή αναζήτησης`,
+    showLocations: $localize`Λίστα τοποθεσιών`,
+    emyStation: $localize`Σταθμός ΕΜΥ`,
+    nearbyEmyStation: $localize`Κοντινός σταθμός ΕΜΥ`,
+  };
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
   private readonly location = inject(Location);
@@ -108,7 +120,7 @@ export class WeatherMap {
     if (!query) return airfields;
 
     return airfields.filter((airfield) =>
-      [airfield.name, this.locationCode(airfield), airfield.municipality].some(
+      [airfield.name, airfield.alternateName, this.locationCode(airfield), airfield.municipality].some(
         (text) => text && normalizeSearchText(text).includes(query),
       ),
     );

@@ -56,7 +56,7 @@ export function weatherAt(
 
   if (sky.condition?.icon === 'cloud_queue' || !sky.layers.length) {
     return {
-      label: sky.condition?.label ?? sky.summary ?? 'Χωρίς σημαντική νέφωση',
+      label: sky.condition?.label ?? sky.summary ?? $localize`Χωρίς σημαντική νέφωση`,
       icon: isDay ? 'wb_sunny' : 'brightness_3',
       color: isDay ? '#a85212' : '#50458b',
       partlyCloudy: sky.layers.length > 0,

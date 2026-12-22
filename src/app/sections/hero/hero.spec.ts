@@ -303,7 +303,7 @@ describe('Homepage weather', () => {
     expect(observed.querySelector('.runway-components')).toBeNull();
     const pressure = observed.querySelector('.wind app-metar-pressure')!;
     expect(pressure.querySelector('dd')?.textContent).toBe('1029 hPa');
-    expect(pressure.querySelector('.nearby-station small')?.textContent).toBe('LGLR - 10.6 km');
+    expect(pressure.querySelector('.nearby-station small')?.textContent).toBe('LGLR - 10,6 km');
     expect(observed.querySelector('.measurements')?.textContent).toMatch(
       /Ύψος πυκνότητας\s*≈ -1900 ft/,
     );

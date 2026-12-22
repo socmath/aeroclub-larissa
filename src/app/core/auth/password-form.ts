@@ -11,7 +11,7 @@ import { AuthService, authErrorMessage } from './auth.service';
     <form (submit)="save($event, password, confirmation)">
       <input type="email" name="email" autocomplete="username" [value]="email()" hidden />
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Νέος κωδικός</mat-label>
+        <mat-label i18n>Νέος κωδικός</mat-label>
         <input
           matInput
           #password
@@ -22,10 +22,10 @@ import { AuthService, authErrorMessage } from './auth.service';
           minlength="8"
           [readonly]="busy()"
         />
-        <mat-hint>Τουλάχιστον 8 χαρακτήρες</mat-hint>
+        <mat-hint i18n>Τουλάχιστον 8 χαρακτήρες</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Επιβεβαίωση κωδικού</mat-label>
+        <mat-label i18n>Επιβεβαίωση κωδικού</mat-label>
         <input
           matInput
           #confirmation
@@ -41,7 +41,7 @@ import { AuthService, authErrorMessage } from './auth.service';
         <p class="error" role="alert">{{ error() }}</p>
       }
       <button mat-flat-button type="submit" [disabled]="busy()">
-        {{ busy() ? 'Αποθήκευση…' : 'Αποθήκευση κωδικού' }}
+        {{ busy() ? labels.saving : labels.savePassword }}
       </button>
     </form>
   `,
@@ -60,6 +60,10 @@ import { AuthService, authErrorMessage } from './auth.service';
   `,
 })
 export class PasswordForm {
+  protected readonly labels = {
+    saving: $localize`Αποθήκευση…`,
+    savePassword: $localize`Αποθήκευση κωδικού`,
+  };
   private readonly auth = inject(AuthService);
   readonly email = input.required<string>();
   readonly saved = output<void>();
@@ -74,7 +78,7 @@ export class PasswordForm {
     event.preventDefault();
     if (this.busy()) return;
     if (password.value !== confirmation.value) {
-      this.error.set('Οι δύο κωδικοί πρέπει να είναι ίδιοι.');
+      this.error.set($localize`Οι δύο κωδικοί πρέπει να είναι ίδιοι.`);
       confirmation.focus();
       return;
     }

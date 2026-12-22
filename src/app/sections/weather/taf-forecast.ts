@@ -1,3 +1,4 @@
+import { SITE_LOCALE } from '../../core/site-locale';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,17 +8,17 @@ import { tafHours } from './taf-hours';
 import type { TafPeriod, TafTimeline } from './taf-timeline';
 
 const METRICS = [
-  { id: 'category', label: 'Κατηγορία' },
-  { id: 'weather', label: 'Καιρός' },
-  { id: 'visibility', label: 'Ορατότητα' },
-  { id: 'ceiling', label: 'Οροφή' },
-  { id: 'direction', label: 'Διεύθυνση' },
-  { id: 'speed', label: 'Ταχύτητα' },
-  { id: 'gusts', label: 'Ριπές' },
+  { id: 'category', label: $localize`Κατηγορία` },
+  { id: 'weather', label: $localize`Καιρός` },
+  { id: 'visibility', label: $localize`Ορατότητα` },
+  { id: 'ceiling', label: $localize`Οροφή` },
+  { id: 'direction', label: $localize`Διεύθυνση` },
+  { id: 'speed', label: $localize`Ταχύτητα` },
+  { id: 'gusts', label: $localize`Ριπές` },
 ] as const;
 
 const TIME_ZONES = [
-  { id: 'Europe/Athens', label: 'Ώρα Ελλάδας' },
+  { id: 'Europe/Athens', label: $localize`Ώρα Ελλάδας` },
   { id: 'UTC', label: 'UTC' },
 ] as const;
 
@@ -33,6 +34,20 @@ interface PeriodSelection {
   styleUrl: './taf-forecast.scss',
 })
 export class TafForecastView {
+  protected estimatedSolarEvent(label: string): string {
+    return $localize`${label}:event: (εκτίμηση)`;
+  }
+
+  protected solarEventTime(label: string, time: string): string {
+    return $localize`${label}:event: περίπου στις ${time}:time:`;
+  }
+
+  protected readonly labels = {
+    sunrise: $localize`Ανατολή`,
+    sunset: $localize`Δύση`,
+    maximumTemperature: $localize`Μέγιστη (TX)`,
+    minimumTemperature: $localize`Ελάχιστη (TN)`,
+  };
   readonly forecast = input.required<TafTimeline>();
   readonly airportId = input.required<string>();
   readonly location = input.required<AviationLocation | null>();
@@ -44,14 +59,14 @@ export class TafForecastView {
     const timeZone = this.zone();
     const time = { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } as const;
     return {
-      time: new Intl.DateTimeFormat('el-GR', time),
-      day: new Intl.DateTimeFormat('el-GR', {
+      time: new Intl.DateTimeFormat(SITE_LOCALE, time),
+      day: new Intl.DateTimeFormat(SITE_LOCALE, {
         timeZone,
         weekday: 'short',
         day: '2-digit',
         month: '2-digit',
       }),
-      dateTime: new Intl.DateTimeFormat('el-GR', { ...time, day: '2-digit', month: '2-digit' }),
+      dateTime: new Intl.DateTimeFormat(SITE_LOCALE, { ...time, day: '2-digit', month: '2-digit' }),
     };
   });
 

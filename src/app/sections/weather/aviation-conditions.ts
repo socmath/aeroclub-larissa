@@ -9,10 +9,10 @@ const DIAL_RADIUS = 96;
 const RUNWAY_WIDTH = 36;
 const RADIANS = Math.PI / 180;
 const CARDINAL_POINTS = [
-  { label: 'Β', x: 0, y: -DIAL_RADIUS },
-  { label: 'Α', x: DIAL_RADIUS, y: 0 },
-  { label: 'Ν', x: 0, y: DIAL_RADIUS },
-  { label: 'Δ', x: -DIAL_RADIUS, y: 0 },
+  { label: $localize`Β`, x: 0, y: -DIAL_RADIUS },
+  { label: $localize`Α`, x: DIAL_RADIUS, y: 0 },
+  { label: $localize`Ν`, x: 0, y: DIAL_RADIUS },
+  { label: $localize`Δ`, x: -DIAL_RADIUS, y: 0 },
 ];
 
 @Component({
@@ -23,6 +23,21 @@ const CARDINAL_POINTS = [
   host: { '[class.instruments-only]': 'instrumentsOnly()' },
 })
 export class AviationConditionsView {
+  protected compassLabel(direction: number | null, runway: string | undefined, schematic: boolean): string {
+    const wind = direction === null ? $localize`Πυξίδα ανέμου` : $localize`Άνεμος από ${direction}:direction:° αληθείς`;
+    if (!runway) return wind;
+
+    return schematic
+      ? $localize`${wind}:wind: · Σχηματικός διάδρομος ${runway}:runway:`
+      : $localize`${wind}:wind: · Διάδρομος ${runway}:runway:`;
+  }
+
+  protected readonly labels = {
+    fromRight: $localize`από δεξιά`,
+    fromLeft: $localize`από αριστερά`,
+    verticalVisibility: $localize`Κατακόρυφη ορατότητα`,
+    unknownHeight: $localize`Άγνωστο ύψος`,
+  };
   readonly conditions = input.required<AviationConditions>();
   readonly instrumentsOnly = input(false, { transform: booleanAttribute });
   readonly runwayWind = input<RunwayWindContext | null>(null);

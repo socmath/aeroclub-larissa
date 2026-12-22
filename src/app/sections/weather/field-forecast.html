@@ -14,34 +14,34 @@
 
   <dl class="forecast-details">
     <div>
-      <dt>Άνεμος</dt>
+      <dt i18n>Άνεμος</dt>
       <dd>{{ weather.windDirection }}° · {{ weather.windKnots }} kt ({{ weather.windMs }} m/s)</dd>
     </div>
     @if (weather.visibilityKm !== null) {
       <div>
-        <dt>Ορατότητα</dt>
+        <dt i18n>Ορατότητα</dt>
         <dd>{{ weather.visibilityKm >= 10 ? '10+' : weather.visibilityKm.toFixed(1) }} km</dd>
       </div>
     }
     <div>
-      <dt>Θερμοκρασία ημέρας</dt>
-      <dd>{{ weather.todayMin }}° έως {{ weather.todayMax }}°</dd>
+      <dt i18n>Θερμοκρασία ημέρας</dt>
+      <dd i18n>{{ weather.todayMin }}° έως {{ weather.todayMax }}°</dd>
     </div>
     <div>
-      <dt>Βροχόπτωση ημέρας</dt>
+      <dt i18n>Βροχόπτωση ημέρας</dt>
       <dd>{{ weather.precipitationMm }} mm</dd>
     </div>
     <div>
-      <dt>Ανατολή</dt>
+      <dt i18n>Ανατολή</dt>
       <dd>{{ time(weather.sunrise) }}</dd>
     </div>
     <div>
-      <dt>Δύση</dt>
+      <dt i18n>Δύση</dt>
       <dd>{{ time(weather.sunset) }}</dd>
     </div>
   </dl>
 
-  <p class="forecast-source">
+  <p class="forecast-source" i18n>
     Open-Meteo · Ενημέρωση
     <time [attr.datetime]="weather.updatedAt.toISOString()">{{
       timestamp(weather.updatedAt)
@@ -62,10 +62,10 @@
   <div class="forecast-status" role="status">
     @if (forecast.status === 'loading') {
       <mat-spinner diameter="22" aria-hidden="true" />
-      <span>Φόρτωση τοπικής πρόγνωσης…</span>
+      <span i18n>Φόρτωση τοπικής πρόγνωσης…</span>
     } @else {
       <mat-icon>cloud_off</mat-icon>
-      <span>Η τοπική πρόγνωση είναι προσωρινά μη διαθέσιμη.</span>
+      <span i18n>Η τοπική πρόγνωση είναι προσωρινά μη διαθέσιμη.</span>
     }
   </div>
 }

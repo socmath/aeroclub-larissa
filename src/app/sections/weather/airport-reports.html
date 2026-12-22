@@ -2,15 +2,15 @@
 
 @switch (snapshot.status) {
   @case ('loading') {
-    <p class="status" role="status">Φόρτωση δελτίων ΕΜΥ…</p>
+    <p class="status" i18n role="status">Φόρτωση δελτίων ΕΜΥ…</p>
   }
   @case ('error') {
-    <p class="status" role="status">Η υπηρεσία δελτίων της ΕΜΥ είναι προσωρινά μη διαθέσιμη.</p>
+    <p class="status" i18n role="status">Η υπηρεσία δελτίων της ΕΜΥ είναι προσωρινά μη διαθέσιμη.</p>
   }
   @case ('ok') {
     @let reports = airport();
     @if (!availableOnly() || reports?.metar) {
-      <section class="report-panel" aria-label="Παρατήρηση METAR">
+      <section class="report-panel" i18n-aria-label aria-label="Παρατήρηση METAR">
         <h4>METAR{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
         @if (metar(); as observed) {
           <div class="report-panel">
@@ -25,7 +25,7 @@
             }
           </div>
         } @else {
-          <p class="status">METAR μη διαθέσιμο</p>
+          <p class="status" i18n>METAR μη διαθέσιμο</p>
         }
       </section>
     }
@@ -34,7 +34,7 @@
       <section
         class="report-panel"
         [class.forecast-panel]="!availableOnly() || reports?.metar"
-        aria-label="Πρόγνωση TAF"
+        i18n-aria-label aria-label="Πρόγνωση TAF"
       >
         <h4>TAF{{ reports?.code ? ' · ' + reports?.code : '' }}</h4>
         @if (reports?.taf; as rawTaf) {
@@ -42,7 +42,7 @@
             <code class="report-code">{{ rawTaf }}</code>
             @if (taf(); as forecast) {
               @if (forecast.cancelled) {
-                <p class="status">Η πρόγνωση έχει ακυρωθεί.</p>
+                <p class="status" i18n>Η πρόγνωση έχει ακυρωθεί.</p>
               } @else {
                 <app-taf-forecast
                   [forecast]="forecast"
@@ -51,18 +51,18 @@
                 />
               }
             } @else {
-              <p class="status">Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</p>
+              <p class="status" i18n>Η περίοδος ισχύος του TAF δεν αναγνωρίστηκε.</p>
             }
           </div>
         } @else {
-          <p class="status">TAF μη διαθέσιμο</p>
+          <p class="status" i18n>TAF μη διαθέσιμο</p>
         }
       </section>
     }
     <p class="source">
-      ΕΜΥ
+      <ng-container i18n>ΕΜΥ</ng-container>
       @if (snapshot.publishedAt; as publishedAt) {
-        · Ενημέρωση {{ publishedAt | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC
+        <ng-container i18n> · Ενημέρωση {{ publishedAt | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC</ng-container>
       }
     </p>
   }

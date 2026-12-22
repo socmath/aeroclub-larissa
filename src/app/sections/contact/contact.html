@@ -1,29 +1,29 @@
 <section id="contact" class="contact" aria-labelledby="contact-title">
   <div class="container-text">
-    <h2 id="contact-title">Επικοινωνία</h2>
+    <h2 id="contact-title" i18n>Επικοινωνία</h2>
 
     <div class="contact-content">
       <div class="contact-info">
         <div class="contact-item" appReveal>
           <div class="contact-icon"><mat-icon>place</mat-icon></div>
           <div class="contact-details">
-            <h3>Τοποθεσία</h3>
-            <p>Πεδίο Τερψιθέας<br />41500 Λάρισα</p>
+            <h3 i18n>Τοποθεσία</h3>
+            <p i18n>Πεδίο Τερψιθέας<br />41500 Λάρισα</p>
           </div>
         </div>
 
         <div class="contact-item" appReveal>
           <div class="contact-icon"><mat-icon>phone</mat-icon></div>
           <div class="contact-details">
-            <h3>Τηλέφωνο</h3>
+            <h3 i18n>Τηλέφωνο</h3>
             <p class="contact-line">
               <a class="contact-value" [href]="'tel:' + phone.replaceAll(' ', '')">{{ phone }}</a>
               <button
                 mat-icon-button
                 type="button"
                 class="copy-btn"
-                aria-label="Αντιγραφή τηλεφώνου"
-                title="Αντιγραφή τηλεφώνου"
+                i18n-aria-label aria-label="Αντιγραφή τηλεφώνου"
+                i18n-title title="Αντιγραφή τηλεφώνου"
                 (click)="copy('phone', phone)"
               >
                 <mat-icon>{{ copied() === 'phone' ? 'check' : 'content_copy' }}</mat-icon>
@@ -42,8 +42,8 @@
                 mat-icon-button
                 type="button"
                 class="copy-btn"
-                aria-label="Αντιγραφή email"
-                title="Αντιγραφή email"
+                i18n-aria-label aria-label="Αντιγραφή email"
+                i18n-title title="Αντιγραφή email"
                 (click)="copy('email', email)"
               >
                 <mat-icon>{{ copied() === 'email' ? 'check' : 'content_copy' }}</mat-icon>
@@ -56,7 +56,7 @@
       <div class="map-container">
         <iframe
           [src]="mapUrl"
-          title="Χάρτης του πεδίου Τερψιθέας"
+          i18n-title title="Χάρτης του πεδίου Τερψιθέας"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen

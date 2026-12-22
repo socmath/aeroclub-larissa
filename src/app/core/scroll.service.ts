@@ -4,11 +4,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent, throttleTime } from 'rxjs';
 
 export const SECTIONS = [
-  { id: 'home', label: 'Αρχική' },
-  { id: 'about', label: 'Σχετικά' },
-  { id: 'weather', label: 'Καιρός' },
-  { id: 'links', label: 'Σύνδεσμοι' },
-  { id: 'contact', label: 'Επικοινωνία' },
+  { id: 'home', label: $localize`Αρχική` },
+  { id: 'about', label: $localize`Σχετικά` },
+  { id: 'weather', label: $localize`Καιρός` },
+  { id: 'links', label: $localize`Σύνδεσμοι` },
+  { id: 'contact', label: $localize`Επικοινωνία` },
 ] as const;
 
 /** Tracks scroll position (scrolled header + active section) and scrolls to sections. */

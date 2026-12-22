@@ -24,12 +24,21 @@ type AccountPanel = 'account' | 'password' | 'invite';
   styleUrl: './login-dialog.scss',
 })
 export class LoginDialog {
+  protected readonly labels = {
+    sending: $localize`Αποστολή…`,
+    sendInvitation: $localize`Αποστολή πρόσκλησης`,
+    signingOut: $localize`Αποσύνδεση…`,
+    signOut: $localize`Αποσύνδεση`,
+    signingIn: $localize`Σύνδεση…`,
+    signIn: $localize`Σύνδεση`,
+    sendLink: $localize`Αποστολή συνδέσμου`,
+  };
   private readonly dialog = inject(MatDialogRef<LoginDialog>);
   protected readonly auth = inject(AuthService);
   protected readonly roleLabels: Record<MemberRole, string> = {
-    admin: 'Διαχειριστής',
-    editor: 'Συντάκτης',
-    viewer: 'Αναγνώστης',
+    admin: $localize`Διαχειριστής`,
+    editor: $localize`Συντάκτης`,
+    viewer: $localize`Αναγνώστης`,
   };
   protected readonly method = signal<LoginMethod>('password');
   protected readonly accountPanel = signal<AccountPanel>('account');
@@ -40,27 +49,27 @@ export class LoginDialog {
   protected readonly passwordAction = computed(() => {
     switch (this.auth.user()?.hasPassword) {
       case true:
-        return 'Αλλαγή κωδικού';
+        return $localize`Αλλαγή κωδικού`;
       case false:
-        return 'Ορισμός κωδικού';
+        return $localize`Ορισμός κωδικού`;
       default:
-        return 'Διαχείριση κωδικού';
+        return $localize`Διαχείριση κωδικού`;
     }
   });
   protected readonly title = computed(() => {
     const user = this.auth.user();
     if (user) {
       if (this.accountPanel() === 'password') return this.passwordAction();
-      if (this.accountPanel() === 'invite' && user.role === 'admin') return 'Πρόσκληση μέλους';
-      return 'Ο λογαριασμός μου';
+      if (this.accountPanel() === 'invite' && user.role === 'admin') return $localize`Πρόσκληση μέλους`;
+      return $localize`Ο λογαριασμός μου`;
     }
     switch (this.method()) {
       case 'magiclink':
-        return 'Σύνδεση με Magic Link';
+        return $localize`Σύνδεση με Magic Link`;
       case 'recovery':
-        return 'Επαναφορά κωδικού';
+        return $localize`Επαναφορά κωδικού`;
       default:
-        return 'Σύνδεση';
+        return $localize`Σύνδεση`;
     }
   });
 
@@ -76,7 +85,7 @@ export class LoginDialog {
 
   protected passwordSaved(): void {
     this.showAccountPanel('account');
-    this.message.set('Ο κωδικός σας αποθηκεύτηκε.');
+    this.message.set($localize`Ο κωδικός σας αποθηκεύτηκε.`);
   }
 
   protected async invite(event: Event, form: HTMLFormElement): Promise<void> {
@@ -92,7 +101,7 @@ export class LoginDialog {
         String(fields.get('last_name') ?? ''),
       );
       form.reset();
-      this.message.set('Η πρόσκληση στάλθηκε.');
+      this.message.set($localize`Η πρόσκληση στάλθηκε.`);
     } catch (error) {
       this.error.set(authErrorMessage(error));
     } finally {
@@ -115,7 +124,7 @@ export class LoginDialog {
       } else {
         await this.auth.sendEmailLink(email, method);
         this.message.set(
-          'Αν η διεύθυνση αντιστοιχεί σε λογαριασμό, θα λάβετε email με τον σύνδεσμο.',
+          $localize`Αν η διεύθυνση αντιστοιχεί σε λογαριασμό, θα λάβετε email με τον σύνδεσμο.`,
         );
       }
     } catch (error) {

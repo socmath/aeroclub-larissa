@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Header } from '../../layout/header/header';
@@ -89,7 +90,10 @@ function setup(
 }
 
 describe('member authentication', () => {
+  const authEnabled = environment.authEnabled;
+
   beforeEach(() => {
+    environment.authEnabled = true;
     const project = `aeroclub-test-${++projectIndex}`;
     projectUrl = `https://${project}.supabase.co`;
     storageKey = `sb-${project}-auth-token`;
@@ -98,6 +102,7 @@ describe('member authentication', () => {
   });
 
   afterEach(() => {
+    environment.authEnabled = authEnabled;
     TestBed.resetTestingModule();
     vi.unstubAllGlobals();
     localStorage.clear();

@@ -11,6 +11,13 @@ import { AIRFIELD_CATEGORY_LABELS, Airfield } from './airfield-catalog';
   styleUrl: './airfield-details.scss',
 })
 export class AirfieldDetails {
+  protected readonly labels = {
+    categories: $localize`Κατηγορίες`,
+    category: $localize`Κατηγορία`,
+    positionReview: $localize` · θέση προς επαλήθευση`,
+    trueBearing: $localize`αληθής προσανατολισμός`,
+    approximateMagneticBearing: $localize`κατά προσέγγιση μαγνητικός προσανατολισμός`,
+  };
   readonly airfield = input.required<Airfield>();
 
   protected readonly categoryLabels = computed(() =>

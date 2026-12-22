@@ -5,7 +5,7 @@
     mat-dialog-close
     type="button"
     class="dialog-close"
-    aria-label="Κλείσιμο παραθύρου"
+    i18n-aria-label aria-label="Κλείσιμο παραθύρου"
   >
     <mat-icon>close</mat-icon>
   </button>
@@ -14,13 +14,13 @@
   @if (auth.user(); as user) {
     @if (accountPanel() === 'password') {
       <app-password-form [email]="user.email" (saved)="passwordSaved()" />
-      <button mat-button type="button" class="back-link" (click)="showAccountPanel('account')">
+      <button mat-button type="button" class="back-link" (click)="showAccountPanel('account')" i18n>
         Πίσω στον λογαριασμό
       </button>
     } @else if (accountPanel() === 'invite' && user.role === 'admin') {
       <form #inviteForm (submit)="invite($event, inviteForm)">
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Email μέλους</mat-label>
+          <mat-label i18n>Email μέλους</mat-label>
           <input
             matInput
             type="email"
@@ -33,7 +33,7 @@
         </mat-form-field>
         <div class="name-fields">
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
-            <mat-label>Όνομα</mat-label>
+            <mat-label i18n>Όνομα</mat-label>
             <input
               matInput
               name="first_name"
@@ -44,7 +44,7 @@
             />
           </mat-form-field>
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
-            <mat-label>Επώνυμο</mat-label>
+            <mat-label i18n>Επώνυμο</mat-label>
             <input
               matInput
               name="last_name"
@@ -62,7 +62,7 @@
           <p class="error" role="alert">{{ error() }}</p>
         }
         <button mat-flat-button type="submit" [disabled]="busy()">
-          {{ busy() ? 'Αποστολή…' : 'Αποστολή πρόσκλησης' }}
+          {{ busy() ? labels.sending : labels.sendInvitation }}
         </button>
       </form>
       <button
@@ -71,6 +71,7 @@
         class="back-link"
         (click)="showAccountPanel('account')"
         [disabled]="busy()"
+        i18n
       >
         Πίσω στον λογαριασμό
       </button>
@@ -81,7 +82,7 @@
         }
         <p>{{ user.email }}</p>
         @if (user.role) {
-          <p class="member-role">Ρόλος · {{ roleLabels[user.role] }}</p>
+          <p class="member-role" i18n>Ρόλος · {{ roleLabels[user.role] }}</p>
         }
       </div>
       @if (message()) {
@@ -105,20 +106,21 @@
             type="button"
             (click)="showAccountPanel('invite')"
             [disabled]="busy()"
+            i18n
           >
             Πρόσκληση μέλους
           </button>
         }
         <button mat-button type="button" (click)="signOut()" [disabled]="busy()">
-          {{ busy() ? 'Αποσύνδεση…' : 'Αποσύνδεση' }}
+          {{ busy() ? labels.signingOut : labels.signOut }}
         </button>
       </div>
     }
   } @else if (!auth.configured) {
-    <p>Η σύνδεση μελών δεν είναι διαθέσιμη αυτή τη στιγμή.</p>
+    <p i18n>Η σύνδεση μελών δεν είναι διαθέσιμη αυτή τη στιγμή.</p>
   } @else {
     @if (method() === 'password') {
-      <p class="invitation-note">Η σύνδεση είναι διαθέσιμη σε μέλη που έχουν λάβει πρόσκληση.</p>
+      <p class="invitation-note" i18n>Η σύνδεση είναι διαθέσιμη σε μέλη που έχουν λάβει πρόσκληση.</p>
     }
     <form #loginForm (submit)="submit($event, loginForm)">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -138,7 +140,7 @@
       </mat-form-field>
       @if (method() === 'password') {
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Κωδικός πρόσβασης</mat-label>
+          <mat-label i18n>Κωδικός πρόσβασης</mat-label>
           <input
             matInput
             type="password"
@@ -159,23 +161,23 @@
 
       <button mat-flat-button type="submit" [disabled]="busy()">
         @if (method() === 'password') {
-          {{ busy() ? 'Σύνδεση…' : 'Σύνδεση' }}
+          {{ busy() ? labels.signingIn : labels.signIn }}
         } @else {
-          {{ busy() ? 'Αποστολή…' : 'Αποστολή συνδέσμου' }}
+          {{ busy() ? labels.sending : labels.sendLink }}
         }
       </button>
     </form>
 
     <div class="login-options">
       @if (method() === 'password') {
-        <button mat-button type="button" (click)="selectMethod('magiclink')" [disabled]="busy()">
+        <button mat-button type="button" (click)="selectMethod('magiclink')" [disabled]="busy()" i18n>
           Σύνδεση με Magic Link
         </button>
-        <button mat-button type="button" (click)="selectMethod('recovery')" [disabled]="busy()">
+        <button mat-button type="button" (click)="selectMethod('recovery')" [disabled]="busy()" i18n>
           Ξεχάσατε τον κωδικό σας;
         </button>
       } @else {
-        <button mat-button type="button" (click)="selectMethod('password')" [disabled]="busy()">
+        <button mat-button type="button" (click)="selectMethod('password')" [disabled]="busy()" i18n>
           Σύνδεση με κωδικό
         </button>
       }

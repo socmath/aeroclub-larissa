@@ -211,7 +211,7 @@ describe('WeatherMap', () => {
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(view.querySelector('.wind app-metar-pressure small')?.textContent).toBe(
-        'LGLR - 10.6 km',
+        'LGLR - 10,6 km',
       );
     });
     state.update((snapshot) => ({ ...snapshot, airports: stations }));
@@ -459,15 +459,15 @@ describe('WeatherMap', () => {
         `assets/images/weather-map-preview-${preview}`,
       );
     };
-    expectPreview('Satellite', 'satellite.webp');
+    expectPreview('Δορυφόρος', 'satellite.webp');
     layerToggle.click();
     fixture.detectChanges();
     expect(setMapTypeId).toHaveBeenLastCalledWith('satellite');
-    expectPreview('Map', 'road.webp?v=2');
+    expectPreview('Χάρτης', 'road.webp?v=2');
     layerToggle.click();
     fixture.detectChanges();
     expect(setMapTypeId).toHaveBeenLastCalledWith('roadmap');
-    expectPreview('Satellite', 'satellite.webp');
+    expectPreview('Δορυφόρος', 'satellite.webp');
     expect(fitBounds).toHaveBeenCalledTimes(1);
 
     desktop.matches = true;

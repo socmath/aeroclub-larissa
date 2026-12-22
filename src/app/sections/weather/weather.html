@@ -1,18 +1,18 @@
 <section id="weather" class="weather" aria-labelledby="weather-title">
   <div class="container-text">
     <header class="weather-heading">
-      <h2 id="weather-title">Καιρός πεδίου Τερψιθέας</h2>
+      <h2 id="weather-title" i18n>Καιρός πεδίου Τερψιθέας</h2>
       <span class="field-name"><mat-icon>place</mat-icon> {{ field.id }}</span>
     </header>
 
     <div class="local-weather">
       <section class="weather-card" aria-labelledby="forecast-title">
-        <h3 id="forecast-title"><mat-icon>wb_cloudy</mat-icon> Τοπική πρόγνωση</h3>
+        <h3 id="forecast-title" i18n><mat-icon>wb_cloudy</mat-icon> Τοπική πρόγνωση</h3>
         <app-field-forecast [state]="state()" />
       </section>
 
       <section id="metar" class="weather-card" aria-labelledby="reports-title">
-        <h3 id="reports-title"><mat-icon>flight</mat-icon> METAR / TAF από κοντινό σταθμό</h3>
+        <h3 id="reports-title" i18n><mat-icon>flight</mat-icon> METAR / TAF από κοντινό σταθμό</h3>
         <p class="station-name">{{ airport.name }} ({{ airport.code }})</p>
         <app-airport-reports [airportId]="airport.id" [referenceAirfieldId]="field.id" />
       </section>
@@ -22,18 +22,18 @@
       <div class="map-description">
         <span class="map-icon"><mat-icon>map</mat-icon></span>
         <div>
-          <h3>Αεροδρόμια / Πεδία</h3>
-          <p>Δείτε στοιχεία αεροδρομίων και πεδίων, διαδρόμους και διαθέσιμα δελτία METAR/TAF.</p>
+          <h3 i18n>Αεροδρόμια / Πεδία</h3>
+          <p i18n>Δείτε στοιχεία αεροδρομίων και πεδίων, διαδρόμους και διαθέσιμα δελτία METAR/TAF.</p>
         </div>
       </div>
-      <a mat-flat-button routerLink="/airports" [state]="{ fromHome: true }">
+      <a mat-flat-button routerLink="/airports" [state]="{ fromHome: true }" i18n>
         Άνοιγμα χάρτη
         <mat-icon iconPositionEnd>arrow_forward</mat-icon>
       </a>
     </div>
 
-    <nav class="meteo-services" aria-label="Μετεωρολογικές υπηρεσίες">
-      <span>Μετεωρολογικές υπηρεσίες</span>
+    <nav class="meteo-services" i18n-aria-label aria-label="Μετεωρολογικές υπηρεσίες">
+      <span i18n>Μετεωρολογικές υπηρεσίες</span>
       <ul>
         @for (link of meteoLinks; track link.url) {
           <li>

@@ -12,6 +12,10 @@ import { LightboxDialog } from './lightbox-dialog';
   styleUrl: './about.scss',
 })
 export class About {
+  protected enlargePhotoLabel(caption: string): string {
+    return $localize`Μεγέθυνση: ${caption}:caption:`;
+  }
+
   private readonly dialog = inject(MatDialog);
 
   protected readonly photos = GALLERY_PHOTOS;
@@ -28,7 +32,7 @@ export class About {
       width: '100vw',
       height: '100dvh',
       autoFocus: 'dialog',
-      ariaLabel: 'Συλλογή φωτογραφιών',
+      ariaLabel: $localize`Συλλογή φωτογραφιών`,
     });
   }
 }

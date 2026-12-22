@@ -10,24 +10,24 @@ import { PasswordForm } from '../../core/auth/password-form';
   template: `
     <section class="auth-card" aria-labelledby="auth-title">
       @if (error()) {
-        <h1 id="auth-title">Σύνδεση</h1>
+        <h1 id="auth-title" i18n>Σύνδεση</h1>
         <p role="alert">{{ error() }}</p>
-        <a mat-stroked-button routerLink="/" [replaceUrl]="true">Επιστροφή στην αρχική</a>
+        <a mat-stroked-button routerLink="/" [replaceUrl]="true" i18n>Επιστροφή στην αρχική</a>
       } @else if (settingPassword()) {
         @if (auth.user(); as user) {
-          <h1 id="auth-title">Ορίστε τον κωδικό σας</h1>
+          <h1 id="auth-title" i18n>Ορίστε τον κωδικό σας</h1>
           <p class="member-email">{{ user.email }}</p>
           <app-password-form [email]="user.email" (saved)="goHome()" />
           <a mat-button class="continue-link" routerLink="/" [replaceUrl]="true"
-            >Συνέχεια στην αρχική</a
+              i18n>Συνέχεια στην αρχική</a
           >
         } @else {
-          <h1 id="auth-title">Η συνεδρία έληξε</h1>
-          <a mat-stroked-button routerLink="/" [replaceUrl]="true">Επιστροφή στην αρχική</a>
+          <h1 id="auth-title" i18n>Η συνεδρία έληξε</h1>
+          <a mat-stroked-button routerLink="/" [replaceUrl]="true" i18n>Επιστροφή στην αρχική</a>
         }
       } @else {
-        <h1 id="auth-title">Σύνδεση</h1>
-        <p role="status">Γίνεται επαλήθευση του συνδέσμου σας…</p>
+        <h1 id="auth-title" i18n>Σύνδεση</h1>
+        <p role="status" i18n>Γίνεται επαλήθευση του συνδέσμου σας…</p>
       }
     </section>
   `,

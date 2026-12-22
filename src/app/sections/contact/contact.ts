@@ -9,8 +9,8 @@ import { Reveal } from '../../shared/reveal';
 type CopyKind = 'phone' | 'email';
 
 const COPIED_MESSAGES: Record<CopyKind, string> = {
-  phone: 'Ο αριθμός τηλεφώνου αντιγράφηκε στο πρόχειρο.',
-  email: 'Η διεύθυνση email αντιγράφηκε στο πρόχειρο.',
+  phone: $localize`Ο αριθμός τηλεφώνου αντιγράφηκε στο πρόχειρο.`,
+  email: $localize`Η διεύθυνση email αντιγράφηκε στο πρόχειρο.`,
 };
 
 @Component({
@@ -35,7 +35,7 @@ export class ContactSection {
 
   protected copy(kind: CopyKind, value: string): void {
     if (!this.clipboard.copy(value)) {
-      this.snackBar.open('Δεν ήταν δυνατή η αντιγραφή. Αντιγράψτε χειροκίνητα.', 'OK', { duration: 5000 });
+      this.snackBar.open($localize`Δεν ήταν δυνατή η αντιγραφή. Αντιγράψτε χειροκίνητα.`, 'OK', { duration: 5000 });
       return;
     }
 
