@@ -486,6 +486,10 @@
         <source>Τοπική πρόγνωση · Open-Meteo</source>
         <target>Local forecast · Open-Meteo</target>
       </trans-unit>
+      <trans-unit id="heroWeatherDisclosure" datatype="html">
+        <source>Καιρός και METAR</source>
+        <target>Weather and METAR</target>
+      </trans-unit>
       <trans-unit id="3595617595374321456" datatype="html">
         <source>Κοντινός σταθμός · <x id="INTERPOLATION" equiv-text="{{ airport.name }}" /> · ΕΜΥ</source>
         <target>Nearby station · <x id="INTERPOLATION" equiv-text="{{ airport.name }}" /> · HNMS</target>

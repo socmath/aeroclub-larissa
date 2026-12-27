@@ -137,110 +137,6 @@ h1 {
   line-height: 1.35;
 }
 
-.weather-card {
-  --weather-surface: #f8fbff;
-
-  width: clamp(14.5rem, 26vw, 18rem);
-  max-width: 100%;
-  padding: clamp(1.25rem, 2.6vw, 2rem);
-  padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid #cbd7e3;
-  border-radius: 0.875rem;
-  background: var(--weather-surface);
-  color: var(--app-navy);
-  box-shadow: 0 6px 24px #081e3d30;
-  line-height: 1.4;
-
-  :where(p) {
-    margin: 0;
-    color: inherit;
-  }
-
-  h2,
-  h3 {
-    margin: 0 0 0.2rem;
-    font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
-    font-weight: 800;
-    line-height: 1.2;
-  }
-
-  .weather-source {
-    color: #4a6684;
-    font-size: 0.8125rem;
-  }
-}
-
-.weather-summary {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-block-start: 0.85rem;
-}
-
-mat-icon.weather-icon {
-  flex: 0 0 auto;
-  width: 1em;
-  height: 1em;
-  font-size: 3.25rem;
-}
-
-.weather-reading {
-  display: grid;
-  gap: 0.28rem;
-  font-size: 0.875rem;
-}
-
-.weather-temperature {
-  font-size: clamp(2.4rem, 4vw, 3.15rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-}
-
-.weather-metar {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #cbd7e3;
-
-  code {
-    display: block;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-    font-family: monospace;
-    font-variant-numeric: tabular-nums;
-  }
-
-  code,
-  [role='status'] {
-    margin-top: 0.4rem;
-    font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
-    line-height: 1.55;
-  }
-}
-
-.weather-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.65rem;
-  color: #123e70;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  mat-icon {
-    width: 1em;
-    height: 1em;
-    color: #4a6684;
-    font-size: 1.1rem;
-  }
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-  }
-}
-
 .hero-slide-navigation {
   position: absolute;
   bottom: calc(var(--hero-curve) + 0.4rem);
@@ -356,10 +252,6 @@ mat-icon.weather-icon {
   .hero-content {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
-  }
-
-  .weather-card {
-    justify-self: start;
   }
 
   .hero-playback-controls {

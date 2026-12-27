@@ -47,6 +47,30 @@ describe('Hero controls', () => {
     vi.unstubAllGlobals();
   });
 
+  it('lets the compact weather card reveal and hide the full forecast and METAR', () => {
+    const fixture = TestBed.createComponent(Hero);
+    const view: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+
+    const toggle = view.querySelector<HTMLButtonElement>('.weather-toggle')!;
+    const details = view.querySelector(`#${toggle.getAttribute('aria-controls')}`)!;
+    expect(toggle.textContent).toContain('Καιρός και METAR');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(details.classList.contains('is-expanded')).toBe(false);
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(details.classList.contains('is-expanded')).toBe(true);
+    expect(details.textContent).toContain('Τοπική πρόγνωση');
+    expect(details.textContent).toContain('METAR LGLR');
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(details.classList.contains('is-expanded')).toBe(false);
+  });
+
   it('lets the visitor toggle sound and mutes each video when switching slides', () => {
     environment.showHeroVideoSoundToggle = true;
     const fixture = TestBed.createComponent(Hero);
@@ -310,6 +334,7 @@ describe('Homepage weather', () => {
 
     vi.advanceTimersByTime(0);
     flushForecast(18.2, 3);
+    expect(page.querySelector('.weather-toggle-reading strong')?.textContent).toBe('18°C');
     expect(page.querySelector('.weather-temperature')?.textContent).toBe('18°C');
     expect(page.querySelector('.forecast-summary strong')?.textContent).toBe('18°C');
     expect(page.querySelector('.weather-reading')?.textContent).toContain('Συννεφιασμένος');

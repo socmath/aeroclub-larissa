@@ -88,44 +88,71 @@
       <p class="hero-subtitle" i18n>Πτήσεις ΥΠΑΜ - Αερομοντελισμός</p>
     </div>
 
-    <aside class="weather-card" aria-labelledby="hero-weather-title">
-      <h2 id="hero-weather-title">{{ field.name }}</h2>
-      <p class="weather-source" i18n>Τοπική πρόγνωση · Open-Meteo</p>
+    <aside class="weather-card" [attr.aria-label]="field.name">
       @let local = forecast();
-      @if (local.status === 'ok') {
-        @let condition = describeCondition(local.weather.weatherCode);
-        <div class="weather-summary">
-          <mat-icon class="weather-icon" [style.color]="condition.color">{{
-            condition.icon
-          }}</mat-icon>
-          <div class="weather-reading">
-            <p class="weather-temperature">{{ local.weather.temperature }}°C</p>
-            <p>{{ condition.label }}</p>
-          </div>
-        </div>
-      } @else {
-        <p class="weather-summary" role="status">
-          {{
-            local.status === 'loading' ? labels.loadingForecast : labels.forecastUnavailable
-          }}
-        </p>
-      }
+      @let condition = local.status === 'ok' ? describeCondition(local.weather.weatherCode) : null;
+      <button
+        class="weather-toggle"
+        type="button"
+        aria-controls="hero-weather-details"
+        [attr.aria-expanded]="weatherExpanded()"
+        (click)="weatherExpanded.set(!weatherExpanded())"
+      >
+        <span class="weather-toggle-place">
+          <strong>{{ field.name }}</strong>
+          <span i18n="@@heroWeatherDisclosure">Καιρός και METAR</span>
+        </span>
+        @if (local.status === 'ok' && condition) {
+          <span class="weather-toggle-reading">
+            <mat-icon
+              role="img"
+              aria-hidden="false"
+              [attr.aria-label]="condition.label"
+              [style.color]="condition.color"
+            >{{ condition.icon }}</mat-icon>
+            <strong>{{ local.weather.temperature }}°C</strong>
+          </span>
+        }
+        <mat-icon class="weather-toggle-chevron">expand_more</mat-icon>
+      </button>
 
-      <!--
-      <a class="weather-link" href="/#weather" (click)="showWeather($event)">
-        Αναλυτική πρόγνωση <mat-icon>arrow_forward</mat-icon>
-      </a>
-      -->
-      <div class="weather-metar">
-        <h3>METAR {{ airport.id }}</h3>
-        <p class="weather-source" i18n>Κοντινός σταθμός · {{ airport.name }} · ΕΜΥ</p>
-        @if (metar(); as report) {
-          <code>{{ report }}</code>
+      <div id="hero-weather-details" class="weather-details" [class.is-expanded]="weatherExpanded()">
+        <h2>{{ field.name }}</h2>
+        <p class="weather-source" i18n>Τοπική πρόγνωση · Open-Meteo</p>
+        @if (local.status === 'ok' && condition) {
+          <div class="weather-summary">
+            <mat-icon class="weather-icon" [style.color]="condition.color">{{
+              condition.icon
+            }}</mat-icon>
+            <div class="weather-reading">
+              <p class="weather-temperature">{{ local.weather.temperature }}°C</p>
+              <p>{{ condition.label }}</p>
+            </div>
+          </div>
         } @else {
-          <p role="status">
-            {{ metarStatus() === 'loading' ? labels.loadingMetar : labels.metarUnavailable }}
+          <p class="weather-summary" role="status">
+            {{
+              local.status === 'loading' ? labels.loadingForecast : labels.forecastUnavailable
+            }}
           </p>
         }
+
+        <!--
+        <a class="weather-link" href="/#weather" (click)="showWeather($event)">
+          Αναλυτική πρόγνωση <mat-icon>arrow_forward</mat-icon>
+        </a>
+        -->
+        <div class="weather-metar">
+          <h3>METAR {{ airport.id }}</h3>
+          <p class="weather-source" i18n>Κοντινός σταθμός · {{ airport.name }} · ΕΜΥ</p>
+          @if (metar(); as report) {
+            <code>{{ report }}</code>
+          } @else {
+            <p role="status">
+              {{ metarStatus() === 'loading' ? labels.loadingMetar : labels.metarUnavailable }}
+            </p>
+          }
+        </div>
       </div>
     </aside>
   </div>

@@ -51,7 +51,7 @@ type SwipeSettlement = { animation: Animation; index: number | null };
   selector: 'app-hero',
   imports: [MatIconModule],
   templateUrl: './hero.html',
-  styleUrl: './hero.scss',
+  styleUrls: ['./hero.scss', './hero-weather.scss'],
 })
 export class Hero {
   protected slideLabel(type: HeroSlide['type'], number: number): string {
@@ -109,6 +109,7 @@ export class Hero {
   protected readonly airport = LARISSA_AIRPORT;
   protected readonly forecast = inject(WeatherService).state;
   protected readonly describeCondition = describeCondition;
+  protected readonly weatherExpanded = signal(false);
   protected readonly metarStatus = computed(() => this.airportWeather.state().status);
   protected readonly metar = computed(() => this.airportWeather.larissa()?.metar ?? null);
 
