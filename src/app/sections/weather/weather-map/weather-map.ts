@@ -179,7 +179,26 @@ export class WeatherMap {
       onCleanup(() => resize.disconnect());
     });
 
-    afterNextRender(() => void this.initializeMap());
+    afterNextRender(() => {
+      const document = this.mapElement().nativeElement.ownerDocument;
+      const pinchEvents = new AbortController();
+      const options = { passive: false, signal: pinchEvents.signal };
+      const preventPageZoom = (event: Event) => event.preventDefault();
+
+      // Trackpad pinch can arrive as Ctrl+wheel or as Safari gesture events.
+      document.addEventListener(
+        'wheel',
+        (event) => {
+          if (event.ctrlKey) preventPageZoom(event);
+        },
+        options,
+      );
+      document.addEventListener('gesturestart', preventPageZoom, options);
+      document.addEventListener('gesturechange', preventPageZoom, options);
+      this.destroyRef.onDestroy(() => pinchEvents.abort());
+
+      void this.initializeMap();
+    });
     this.destroyRef.onDestroy(() => {
       for (const pin of this.markers.values()) pin.remove();
       this.map()?.destroy();

@@ -339,6 +339,36 @@ describe('WeatherMap', () => {
     map.close();
   });
 
+  it('blocks browser pinch zoom while the airport map page is open', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AirportWeatherService,
+          useValue: { state: signal({ status: 'loading', airports: [] }) },
+        },
+        { provide: WeatherService, useValue: { state: signal({ status: 'loading' }) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(WeatherMap);
+    fixture.detectChanges();
+
+    const canvas = fixture.nativeElement.querySelector('.weather-map-canvas') as HTMLElement;
+    const options = { bubbles: true, cancelable: true };
+    const mapWheel = vi.fn();
+    canvas.addEventListener('wheel', mapWheel);
+
+    expect(canvas.dispatchEvent(new WheelEvent('wheel', options))).toBe(true);
+    expect(canvas.dispatchEvent(new WheelEvent('wheel', { ...options, ctrlKey: true }))).toBe(false);
+    expect(mapWheel).toHaveBeenCalledTimes(2);
+    expect(canvas.dispatchEvent(new Event('gesturestart', options))).toBe(false);
+    expect(canvas.dispatchEvent(new Event('gesturechange', options))).toBe(false);
+
+    fixture.destroy();
+    expect(document.dispatchEvent(new WheelEvent('wheel', { ...options, ctrlKey: true }))).toBe(true);
+    expect(document.dispatchEvent(new Event('gesturestart', options))).toBe(true);
+    expect(document.dispatchEvent(new Event('gesturechange', options))).toBe(true);
+  });
+
   it('uses the configured Google map and keeps its markers in sync with the filters and selection', async () => {
     environment.googleMapsApiKey = 'test-browser-key';
     environment.googleMapsMapId = 'test-map-id';
