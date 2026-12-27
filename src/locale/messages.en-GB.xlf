@@ -1442,9 +1442,17 @@
         <source>Δορυφόρος</source>
         <target>Satellite</target>
       </trans-unit>
+      <trans-unit id="weatherMapSatelliteShort" datatype="html">
+        <source>Δορυφ.</source>
+        <target>Sat.</target>
+      </trans-unit>
       <trans-unit id="5310456480813611972" datatype="html">
         <source>Χειριστήρια χάρτη</source>
         <target>Map controls</target>
+      </trans-unit>
+      <trans-unit id="weatherMapResetOrientation" datatype="html">
+        <source>Επαναφορά προσανατολισμού στον βορρά</source>
+        <target>Reset map orientation to north</target>
       </trans-unit>
       <trans-unit id="1442463708582556517" datatype="html">
         <source>Μεγέθυνση</source>

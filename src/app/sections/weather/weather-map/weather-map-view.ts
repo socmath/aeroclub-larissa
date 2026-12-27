@@ -7,6 +7,7 @@ export interface WeatherMapView {
   fit(airfields: readonly Airfield[]): void;
   focus(airfield: Airfield): void;
   zoomBy(step: -1 | 1): void;
+  resetOrientation?(): void;
   setSatellite?(enabled: boolean): void;
   addMarker(airfield: Airfield, select: () => void): WeatherMapMarker;
   destroy(): void;
@@ -21,6 +22,7 @@ export type CreateWeatherMapView = (
   element: HTMLElement,
   reportStatus: (status: MapStatus) => void,
   reportZoom: (zoom: number) => void,
+  reportHeading: (heading: number | null) => void,
 ) => WeatherMapView;
 
 export function bindMarkerPresentation(

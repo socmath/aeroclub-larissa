@@ -24,11 +24,62 @@ app-weather-map {
     position: relative;
     min-height: 0;
     isolation: isolate;
+    container-type: size;
   }
 
   .weather-map-canvas {
     height: 100%;
     background: #dae8ed;
+  }
+
+  .weather-map-navigation {
+    position: absolute;
+    z-index: 500;
+    display: grid;
+    // Keep the map provider's attribution and links visible below the controls.
+    inset-block-end: 1.75rem;
+    inset-inline-end: 0.75rem;
+    gap: 0.5rem;
+
+    :is(.weather-map-controls, .map-reset-orientation) {
+      display: grid;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #fff;
+      box-shadow: 0 2px 6px #0f244466;
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border: 0;
+      background: #fff;
+      color: inherit;
+      cursor: pointer;
+
+      + button {
+        border-block-start: 1px solid #d5e0ec;
+      }
+
+      &:hover:enabled {
+        background: #f1f5fa;
+      }
+
+      &:focus-visible {
+        z-index: 1;
+        outline: 2px solid var(--app-primary);
+        outline-offset: -3px;
+      }
+
+      &:disabled {
+        color: #64748b;
+        background: #f1f5fa;
+        cursor: default;
+      }
+    }
   }
 
   .map-status {
@@ -47,8 +98,14 @@ app-weather-map {
   }
 
   .weather-map-marker {
+    --marker-size: max(
+      9px,
+      calc(clamp(13px, 9px + 1.6cqmin, 18px) * var(--weather-map-marker-scale))
+    );
     display: grid;
     place-items: center;
+    width: var(--marker-size);
+    height: var(--marker-size);
     border: 2px solid #fff;
     border-radius: 50%;
     background: #285d9f;
@@ -56,8 +113,8 @@ app-weather-map {
 
     &::before {
       content: '';
-      width: 0.35rem;
-      height: 0.35rem;
+      width: max(2px, 40%);
+      aspect-ratio: 1;
       border-radius: 50%;
       background: #fff;
     }
@@ -103,8 +160,10 @@ app-weather-map {
 
   .weather-map-marker-google {
     position: relative;
-    width: 18px;
-    height: 18px;
+  }
+
+  .weather-map-marker.leaflet-marker-icon {
+    translate: -50% -50%;
   }
 
   .weather-map-sidebar {

@@ -38,7 +38,7 @@ export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
     importLibrary('core'),
   ]);
 
-  return (element, reportStatus, reportZoom) => {
+  return (element, reportStatus, reportZoom, reportHeading) => {
     const browser = element.ownerDocument.defaultView as Window & { gm_authFailure?: () => void };
     // Keep the width threshold aligned with the two-column layout in weather-map.scss.
     const desktop = browser.matchMedia('(width > 760px) and (hover: hover) and (pointer: fine)');
@@ -63,6 +63,8 @@ export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
         minZoom: WEATHER_MAP_ZOOM.min,
         maxZoom: WEATHER_MAP_ZOOM.max,
         gestureHandling: gestureHandling(),
+        renderingType: 'VECTOR',
+        headingInteractionEnabled: true,
         disableDefaultUI: true,
         clickableIcons: false,
       });
@@ -80,6 +82,15 @@ export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
     };
     map.addListener('zoom_changed', notifyZoom);
     notifyZoom();
+
+    const notifyHeading = () => {
+      const heading = map.getHeading() ?? 0;
+      const degreesFromNorth = Math.min(heading, 360 - heading);
+      reportHeading(map.getRenderingType() === 'VECTOR' && degreesFromNorth >= 1 ? heading : null);
+    };
+    map.addListener('renderingtype_changed', notifyHeading);
+    map.addListener('heading_changed', notifyHeading);
+    notifyHeading();
 
     let fitListener: google.maps.MapsEventListener | undefined;
     let focusFrame: number | undefined;
@@ -170,8 +181,11 @@ export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
         fitListener?.remove();
         map.setZoom(Math.min(WEATHER_MAP_ZOOM.max, Math.max(WEATHER_MAP_ZOOM.min, zoom + step)));
       },
+      resetOrientation() {
+        map.moveCamera({ heading: 0, tilt: 0 });
+      },
       setSatellite(enabled) {
-        map.setMapTypeId(enabled ? 'satellite' : 'roadmap');
+        map.setMapTypeId(enabled ? 'hybrid' : 'roadmap');
       },
       addMarker(airfield, select) {
         let position = coordinates(airfield);

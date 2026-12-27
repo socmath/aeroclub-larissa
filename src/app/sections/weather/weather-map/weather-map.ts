@@ -6,6 +6,7 @@ import {
   type TemplateRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   computed,
   effect,
   inject,
@@ -95,6 +96,7 @@ export class WeatherMap {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   private readonly mapElement = viewChild.required<ElementRef<HTMLElement>>('map');
+  private readonly satelliteLabel = viewChild<ElementRef<HTMLElement>>('satelliteLabel');
   private readonly markers = new Map<string, WeatherMapMarker>();
   private readonly map = signal<WeatherMapView | null>(null);
   private focusOnLoad = false;
@@ -139,8 +141,14 @@ export class WeatherMap {
   protected readonly mapStatus = signal<MapStatus>('loading');
   protected readonly zoomLimits = WEATHER_MAP_ZOOM;
   protected readonly zoom = signal<number>(WEATHER_MAP_ZOOM.min);
+  protected readonly markerZoomScale = computed(() => {
+    const progress = (this.zoom() - WEATHER_MAP_ZOOM.min) / (9 - WEATHER_MAP_ZOOM.min);
+    return 0.65 + 0.35 * Math.min(1, Math.max(0, progress));
+  });
+  protected readonly heading = signal<number | null>(null);
   protected readonly satelliteAvailable = computed(() => !!this.map()?.setSatellite);
   protected readonly satelliteEnabled = signal(false);
+  protected readonly abbreviateSatellite = signal(false);
   protected readonly mapControlsDisabled = computed(() => {
     const status = this.mapStatus();
     return status === 'loading' || status === 'unavailable';
@@ -152,6 +160,23 @@ export class WeatherMap {
       if (!map) return;
 
       this.syncMarkers(map, this.airfields(), this.selected()?.id);
+    });
+
+    afterRenderEffect((onCleanup) => {
+      const label = this.satelliteLabel()?.nativeElement;
+      const availableSpace = label?.parentElement;
+      if (!label || !availableSpace) return;
+
+      const updateLabel = () => {
+        this.abbreviateSatellite.set(
+          label.getBoundingClientRect().width > availableSpace.getBoundingClientRect().width,
+        );
+      };
+      const resize = new ResizeObserver(updateLabel);
+      resize.observe(label);
+      resize.observe(availableSpace);
+      updateLabel();
+      onCleanup(() => resize.disconnect());
     });
 
     afterNextRender(() => void this.initializeMap());
@@ -242,6 +267,10 @@ export class WeatherMap {
     this.map()?.zoomBy(step);
   }
 
+  protected resetOrientation(): void {
+    this.map()?.resetOrientation?.();
+  }
+
   protected toggleSatellite(): void {
     const map = this.map();
     if (!map?.setSatellite) return;
@@ -269,6 +298,7 @@ export class WeatherMap {
         element,
         (status) => this.mapStatus.set(status),
         (zoom) => this.zoom.set(zoom),
+        (heading) => this.heading.set(heading),
       );
       this.map.set(map);
       const selected = this.selected();

@@ -89,8 +89,8 @@ const createLeafletWeatherMap: CreateWeatherMapView = (element, reportStatus, re
         icon: divIcon({
           className: 'weather-map-marker',
           html: label,
-          iconSize: [18, 18],
-          iconAnchor: [9, 9],
+          // CSS sizes and centers the icon at all zoom levels.
+          iconSize: undefined,
         }),
       }).addTo(leaflet);
 

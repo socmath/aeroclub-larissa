@@ -42,7 +42,7 @@
 </ng-template>
 
 <div class="weather-map-layout">
-  <div class="weather-map-stage">
+  <div class="weather-map-stage" [style.--weather-map-marker-scale]="markerZoomScale()">
     <div
       #map
       class="weather-map-canvas"
@@ -81,49 +81,61 @@
           "
           alt=""
         />
-        <span>
+        <span aria-hidden="true">
           @if (satellite) {
             <ng-container i18n>Χάρτης</ng-container>
           } @else {
-            <ng-container i18n>Δορυφόρος</ng-container>
+            <span #satelliteLabel [style.visibility]="abbreviateSatellite() ? 'hidden' : null" i18n>Δορυφόρος</span>
+            @if (abbreviateSatellite()) {
+              <span i18n="@@weatherMapSatelliteShort">Δορυφ.</span>
+            }
           }
         </span>
       </button>
     }
-    <div class="weather-map-controls" role="group" i18n-aria-label aria-label="Χειριστήρια χάρτη">
-      <button
-        style="border-bottom-right-radius: 0; border-bottom-left-radius: 0"
-        type="button"
-        mat-mini-fab
-        i18n-aria-label aria-label="Μεγέθυνση"
-        i18n-title title="Μεγέθυνση"
-        [disabled]="mapControlsDisabled() || zoom() >= zoomLimits.max"
-        (click)="zoomBy(1)"
-      >
-        <mat-icon>add</mat-icon>
-      </button>
-      <button
-        style="border-radius: 0"
-        type="button"
-        mat-mini-fab
-        i18n-aria-label aria-label="Σμίκρυνση"
-        i18n-title title="Σμίκρυνση"
-        [disabled]="mapControlsDisabled() || zoom() <= zoomLimits.min"
-        (click)="zoomBy(-1)"
-      >
-        <mat-icon>remove</mat-icon>
-      </button>
-      <button
-        type="button"
-        style="border-top-right-radius: 0; border-top-left-radius: 0"
-        mat-mini-fab
-        i18n-aria-label aria-label="Προβολή σημείων της επιλεγμένης κατηγορίας"
-        i18n-title title="Προβολή σημείων της επιλεγμένης κατηγορίας"
-        [disabled]="mapControlsDisabled() || !airfields().length"
-        (click)="fitLocations()"
-      >
-        <mat-icon>filter_center_focus</mat-icon>
-      </button>
+    <div class="weather-map-navigation" role="group" i18n-aria-label aria-label="Χειριστήρια χάρτη">
+      @let mapHeading = heading();
+      @if (mapHeading !== null) {
+        <button
+          type="button"
+          class="map-reset-orientation"
+          i18n-aria-label="@@weatherMapResetOrientation" aria-label="Επαναφορά προσανατολισμού στον βορρά"
+          i18n-title="@@weatherMapResetOrientation" title="Επαναφορά προσανατολισμού στον βορρά"
+          [disabled]="mapControlsDisabled()"
+          (click)="resetOrientation()"
+        >
+          <mat-icon [style.rotate.deg]="-mapHeading">navigation</mat-icon>
+        </button>
+      }
+      <div class="weather-map-controls">
+        <button
+          type="button"
+          i18n-aria-label aria-label="Μεγέθυνση"
+          i18n-title title="Μεγέθυνση"
+          [disabled]="mapControlsDisabled() || zoom() >= zoomLimits.max"
+          (click)="zoomBy(1)"
+        >
+          <mat-icon>add</mat-icon>
+        </button>
+        <button
+          type="button"
+          i18n-aria-label aria-label="Προβολή σημείων της επιλεγμένης κατηγορίας"
+          i18n-title title="Προβολή σημείων της επιλεγμένης κατηγορίας"
+          [disabled]="mapControlsDisabled() || !airfields().length"
+          (click)="fitLocations()"
+        >
+          <mat-icon>filter_center_focus</mat-icon>
+        </button>
+        <button
+          type="button"
+          i18n-aria-label aria-label="Σμίκρυνση"
+          i18n-title title="Σμίκρυνση"
+          [disabled]="mapControlsDisabled() || zoom() <= zoomLimits.min"
+          (click)="zoomBy(-1)"
+        >
+          <mat-icon>remove</mat-icon>
+        </button>
+      </div>
     </div>
   </div>
 

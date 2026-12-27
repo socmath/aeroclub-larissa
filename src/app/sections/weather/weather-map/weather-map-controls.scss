@@ -1,18 +1,4 @@
 app-weather-map {
-  :is(.weather-map-controls, .map-type-toggle) {
-    position: absolute;
-    z-index: 500;
-    display: grid;
-  }
-
-  .weather-map-controls {
-    // Keep the map provider's attribution and links visible below the controls.
-    inset-block-end: 1.75rem;
-    inset-inline-end: 0.75rem;
-    --mat-fab-small-container-color: #fff;
-    --mat-fab-small-foreground-color: var(--app-navy);
-  }
-
   .weather-map-field {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -96,6 +82,10 @@ app-weather-map {
   }
 
   .map-type-toggle {
+    position: absolute;
+    z-index: 500;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     inset-block-end: 2.5rem;
     inset-inline-start: 0.75rem;
     width: 80px;
@@ -118,15 +108,22 @@ app-weather-map {
       object-fit: cover;
     }
 
-    span {
+    > span {
       position: relative;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: end;
       padding-block-end: 0.5rem;
       background: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
       font-size: 0.75rem;
       font-weight: 700;
       line-height: 1;
+
+      span {
+        grid-area: 1 / 1;
+        justify-self: center;
+        width: max-content;
+      }
     }
 
     &:hover:enabled {
@@ -142,6 +139,13 @@ app-weather-map {
       cursor: default;
       opacity: 0.6;
     }
+  }
+}
+
+@media (max-width: 760px) {
+  app-weather-map .map-type-toggle {
+    width: 68px;
+    height: 68px;
   }
 }
 

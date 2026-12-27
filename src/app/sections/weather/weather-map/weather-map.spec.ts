@@ -356,18 +356,36 @@ describe('WeatherMap', () => {
     vi.stubGlobal('matchMedia', (query: string) =>
       query === '(prefers-reduced-motion: reduce)' ? reducedMotion : desktop,
     );
+    let resizeLabel: () => void;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(update: () => void) {
+          resizeLabel = update;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
     let zoom = 6;
+    let heading = 0;
+    let renderingType = 'VECTOR';
     const startCenter = { lat: 39.5, lng: 22.5 };
     let center = startCenter;
     let notifyZoom: () => void;
+    let notifyHeading: () => void;
+    let notifyRenderingType: () => void;
     const setZoom = vi.fn((value: number) => {
       zoom = value;
       notifyZoom();
     });
-    const moveCamera = vi.fn((camera: { center: google.maps.LatLngLiteral; zoom: number }) => {
-      center = camera.center;
-      zoom = camera.zoom;
-      notifyZoom();
+    const moveCamera = vi.fn((camera: google.maps.CameraOptions) => {
+      if (camera.center) center = camera.center as google.maps.LatLngLiteral;
+      if (camera.zoom !== undefined) setZoom(camera.zoom);
+      if (camera.heading !== undefined) {
+        heading = camera.heading;
+        notifyHeading();
+      }
     });
 
     class MockMap {
@@ -382,6 +400,8 @@ describe('WeatherMap', () => {
       moveCamera = moveCamera;
       setZoom = setZoom;
       getZoom = () => zoom;
+      getHeading = () => heading;
+      getRenderingType = () => renderingType;
       getCenter = () => ({ toJSON: () => center });
       getBounds = () => ({ toSpan: () => ({ lat: () => 0.1, lng: () => 0.1 }) });
       get = () => true;
@@ -390,6 +410,8 @@ describe('WeatherMap', () => {
 
       addListener(event: string, listener: () => void) {
         if (event === 'zoom_changed') notifyZoom = listener;
+        if (event === 'heading_changed') notifyHeading = listener;
+        if (event === 'renderingtype_changed') notifyRenderingType = listener;
       }
     }
 
@@ -446,11 +468,43 @@ describe('WeatherMap', () => {
       expect.objectContaining({
         mapId: 'test-map-id',
         gestureHandling: 'cooperative',
+        renderingType: 'VECTOR',
+        headingInteractionEnabled: true,
         disableDefaultUI: true,
         maxZoom: 21,
       }),
     );
     expect(fitBounds).toHaveBeenCalledTimes(1);
+    expect(view.querySelector('.map-reset-orientation')).toBeNull();
+
+    heading = 75;
+    notifyHeading!();
+    fixture.detectChanges();
+    const resetOrientation = view.querySelector<HTMLButtonElement>('.map-reset-orientation')!;
+    const compass = resetOrientation.querySelector<HTMLElement>('mat-icon')!;
+    expect(compass.style.rotate).toBe('-75deg');
+    resetOrientation.click();
+    fixture.detectChanges();
+    expect(moveCamera).toHaveBeenCalledExactlyOnceWith({ heading: 0, tilt: 0 });
+    expect(view.querySelector('.map-reset-orientation')).toBeNull();
+    expect(center).toEqual(startCenter);
+    expect(zoom).toBe(6);
+    moveCamera.mockClear();
+
+    heading = 359.8;
+    notifyHeading!();
+    fixture.detectChanges();
+    expect(view.querySelector('.map-reset-orientation')).toBeNull();
+
+    heading = 285;
+    renderingType = 'RASTER';
+    notifyRenderingType!();
+    fixture.detectChanges();
+    expect(view.querySelector('.map-reset-orientation')).toBeNull();
+    renderingType = 'VECTOR';
+    notifyRenderingType!();
+    fixture.detectChanges();
+    expect(view.querySelector('.map-reset-orientation')).not.toBeNull();
 
     const layerToggle = view.querySelector<HTMLButtonElement>('.map-type-toggle')!;
     const expectPreview = (label: string, preview: string) => {
@@ -460,9 +514,30 @@ describe('WeatherMap', () => {
       );
     };
     expectPreview('Δορυφόρος', 'satellite.webp');
+    const fullLabel = layerToggle.querySelector<HTMLElement>('[aria-hidden] > span')!;
+    const labelWidth = vi
+      .spyOn(fullLabel, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(0, 0, 70, 12));
+    const availableWidth = vi.spyOn(fullLabel.parentElement!, 'getBoundingClientRect');
+    availableWidth.mockReturnValue(new DOMRect(0, 0, 66, 12));
+    const fullAccessibleName = layerToggle.getAttribute('aria-label');
+    resizeLabel!();
+    fixture.detectChanges();
+    expect(fullLabel.style.visibility).toBe('hidden');
+    expect(fullLabel.nextElementSibling?.textContent?.trim()).toBe('Δορυφ.');
+    expect(layerToggle.getAttribute('aria-label')).toBe(fullAccessibleName);
+
+    availableWidth.mockReturnValue(new DOMRect(0, 0, 70, 12));
+    resizeLabel!();
+    fixture.detectChanges();
+    expect(fullLabel.style.visibility).toBe('');
+    expectPreview('Δορυφόρος', 'satellite.webp');
+    labelWidth.mockRestore();
+    availableWidth.mockRestore();
+
     layerToggle.click();
     fixture.detectChanges();
-    expect(setMapTypeId).toHaveBeenLastCalledWith('satellite');
+    expect(setMapTypeId).toHaveBeenLastCalledWith('hybrid');
     expectPreview('Χάρτης', 'road.webp?v=2');
     layerToggle.click();
     fixture.detectChanges();
@@ -477,7 +552,7 @@ describe('WeatherMap', () => {
     desktop.dispatchEvent(new Event('change'));
     expect(setMapOptions).toHaveBeenLastCalledWith({ gestureHandling: 'cooperative' });
 
-    const [zoomIn, zoomOut, showLocations] = view.querySelectorAll<HTMLButtonElement>(
+    const [zoomIn, showLocations, zoomOut] = view.querySelectorAll<HTMLButtonElement>(
       '.weather-map-controls button',
     );
     zoomIn.click();
@@ -491,8 +566,11 @@ describe('WeatherMap', () => {
     expect(setZoom).toHaveBeenLastCalledWith(21);
     fixture.detectChanges();
     expect(zoomIn.disabled).toBe(true);
+    const stage = view.querySelector<HTMLElement>('.weather-map-stage')!;
+    expect(stage.style.getPropertyValue('--weather-map-marker-scale')).toBe('1');
     setZoom(4);
     fixture.detectChanges();
+    expect(stage.style.getPropertyValue('--weather-map-marker-scale')).toBe('0.65');
     expect(zoomIn.disabled).toBe(false);
     expect(zoomOut.disabled).toBe(true);
     showLocations.click();
