@@ -2,15 +2,15 @@
   <a
     class="header-brand"
     [class.brand-at-hero]="!compactBrand()"
+    [class.brand-at-start]="brandProgress() === 0"
+    [class.brand-at-end]="brandProgress() === 1"
+    [style.--brand-scroll-progress]="brandProgress()"
     [href]="homeHref + '#home'"
     i18n-aria-label aria-label="Αερολέσχη Λάρισας - Αρχική"
     (click)="go($event, 'home')"
   >
-    @if (compactBrand()) {
-      <span class="club-name" i18n>ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</span>
-    } @else {
-      <img class="club-badge" src="assets/aeroclub-logo.svg" alt="" width="96" height="96" />
-    }
+    <img class="club-badge" src="assets/aeroclub-logo.svg" alt="" width="96" height="96" />
+    <span class="club-name" i18n>ΑΕΡΟΛΕΣΧΗ ΛΑΡΙΣΑΣ</span>
   </a>
 
   <div class="nav-container">

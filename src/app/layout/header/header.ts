@@ -47,6 +47,9 @@ export class Header {
   protected readonly scroll = inject(ScrollService);
   protected readonly sections = SECTIONS;
   protected readonly compactBrand = computed(() => this.scroll.scrolled() || !this.onHome());
+  protected readonly brandProgress = computed(() =>
+    this.onHome() ? this.scroll.brandProgress() : 1,
+  );
   protected readonly activeSection = computed(() =>
     this.onHome() ? this.scroll.activeSection() : null,
   );
