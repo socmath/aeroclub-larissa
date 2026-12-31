@@ -5,7 +5,7 @@ import { App } from './app/app';
 import { appConfig } from './app/app.config';
 import { SUPABASE_CONFIG } from './app/core/auth/auth.config';
 import { GTM_CONTAINER_ID } from './app/core/consent/analytics.config';
-import { AIRPORTS_ROUTE } from './app/core/page-metadata';
+import { AIRPORTS_ROUTE, PRIVACY_ROUTE } from './app/core/page-metadata';
 import { AirportWeatherService } from './app/sections/weather/airport-weather.service';
 import { WeatherService } from './app/sections/weather/weather.service';
 
@@ -15,6 +15,7 @@ const serverConfig = mergeApplicationConfig(appConfig, {
       withRoutes([
         { path: '', renderMode: RenderMode.Prerender },
         { path: AIRPORTS_ROUTE, renderMode: RenderMode.Prerender },
+        { path: PRIVACY_ROUTE, renderMode: RenderMode.Prerender },
         { path: '**', renderMode: RenderMode.Client },
       ]),
     ),

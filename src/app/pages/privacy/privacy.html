@@ -1,0 +1,47 @@
+<article class="privacy-card" aria-labelledby="privacy-title">
+  <div class="privacy-toolbar">
+    <div class="privacy-brand">
+      <img src="assets/aeroclub-logo.svg" alt="" width="40" height="40" />
+      <span i18n>Αερολέσχη Λάρισας</span>
+    </div>
+    <button mat-stroked-button type="button" (click)="closeTab()" i18n="@@privacy.close">
+      Κλείσιμο
+    </button>
+  </div>
+  <p class="close-status" role="status">
+    @if (closeUnavailable()) {
+      <span i18n="@@privacy.closeHint">Κλείστε την καρτέλα από τον περιηγητή σας.</span>
+    }
+  </p>
+  <h1 id="privacy-title" i18n="@@privacy.heading">Πολιτική απορρήτου</h1>
+  <p i18n="@@privacy.intro">
+    Η Αερολέσχη Λάρισας είναι υπεύθυνη για την επεξεργασία των προσωπικών δεδομένων που χρησιμοποιεί
+    για τη λειτουργία αυτού του ιστότοπου.
+  </p>
+
+  <section>
+    <h2 i18n>Επικοινωνία</h2>
+    <p i18n="@@privacy.contact">
+      Όταν μας γράφετε, χρησιμοποιούμε το email σας και το περιεχόμενο του μηνύματος για να σας
+      απαντήσουμε.
+    </p>
+  </section>
+
+  <section>
+    <h2 i18n="@@privacy.cookiesHeading">Cookies και επισκεψιμότητα</h2>
+    <p i18n="@@privacy.cookies">
+      Χρησιμοποιούμε το Google Analytics για στατιστικά επισκεψιμότητας μόνο με τη συγκατάθεσή σας.
+      Το πρόγραμμα περιήγησης θυμάται την επιλογή σας για έως 12 μήνες. Μπορείτε να την αλλάξετε ανά
+      πάσα στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της αρχικής σελίδας.
+    </p>
+  </section>
+
+  <section>
+    <h2 i18n="@@privacy.providersHeading">Χάρτες και καιρός</h2>
+    <p i18n="@@privacy.providers">
+      Για τους χάρτες και τον καιρό, το πρόγραμμα περιήγησης μπορεί να συνδεθεί με υπηρεσίες όπως
+      Google Maps, OpenStreetMap και Open-Meteo. Κατά τη σύνδεση, οι υπηρεσίες αυτές λαμβάνουν
+      τεχνικά στοιχεία, όπως τη διεύθυνση IP σας.
+    </p>
+  </section>
+</article>

@@ -6,6 +6,7 @@ import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const SITE_URL = 'https://www.aeroclublarissas.gr';
 export const AIRPORTS_ROUTE = 'airports';
+export const PRIVACY_ROUTE = 'privacy';
 
 interface PageMetadata {
   path: string;
@@ -27,6 +28,14 @@ export const AIRPORTS_METADATA: PageMetadata = {
   description:
     $localize`Διαδραστικός χάρτης αεροδρομίων και πεδίων προσγείωσης στην Ελλάδα, με κωδικούς ICAO, στοιχεία διαδρόμων και δελτία METAR/TAF όπου διατίθενται.`,
   image: '/assets/images/weather-map-preview-road.webp',
+};
+
+export const PRIVACY_TITLE = $localize`:@@privacy.title:Πολιτική απορρήτου · Αερολέσχη Λάρισας`;
+export const PRIVACY_METADATA: PageMetadata = {
+  path: `/${PRIVACY_ROUTE}`,
+  description:
+    $localize`:@@privacy.description:Πώς χρησιμοποιεί η Αερολέσχη Λάρισας τα προσωπικά δεδομένα και τα cookies στον ιστότοπό της.`,
+  image: '/assets/hero/t4.jpg',
 };
 
 @Injectable()

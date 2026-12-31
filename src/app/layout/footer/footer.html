@@ -35,6 +35,18 @@
 
     <div class="footer-bottom">
       <p i18n>&copy; {{ year }} Αερολέσχη Λάρισας. Με την επιφύλαξη παντός δικαιώματος.</p>
+      <a
+        #privacyLink
+        class="footer-privacy"
+        [routerLink]="privacyPath"
+        target="aeroclub-privacy"
+        (click)="openPrivacy($event, privacyLink)"
+        i18n-aria-label="@@privacy.linkLabel"
+        aria-label="Πολιτική απορρήτου (ανοίγει σε ξεχωριστή καρτέλα)"
+        i18n="@@privacy.link"
+      >
+        Πολιτική απορρήτου
+      </a>
       <app-cookie-banner />
     </div>
 

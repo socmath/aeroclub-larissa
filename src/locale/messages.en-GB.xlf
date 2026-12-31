@@ -2,6 +2,58 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="el" datatype="plaintext" original="ng2.template" target-language="en-GB">
     <body>
+      <trans-unit id="privacy.title" datatype="html">
+        <source>Πολιτική απορρήτου · Αερολέσχη Λάρισας</source>
+        <target>Privacy policy · Larissa Aeroclub</target>
+      </trans-unit>
+      <trans-unit id="privacy.description" datatype="html">
+        <source>Πώς χρησιμοποιεί η Αερολέσχη Λάρισας τα προσωπικά δεδομένα και τα cookies στον ιστότοπό της.</source>
+        <target>How Larissa Aeroclub uses personal data and cookies on its website.</target>
+      </trans-unit>
+      <trans-unit id="privacy.link" datatype="html">
+        <source> Πολιτική απορρήτου </source>
+        <target> Privacy policy </target>
+      </trans-unit>
+      <trans-unit id="privacy.linkLabel" datatype="html">
+        <source>Πολιτική απορρήτου (ανοίγει σε ξεχωριστή καρτέλα)</source>
+        <target>Privacy policy (opens in a separate tab)</target>
+      </trans-unit>
+      <trans-unit id="privacy.heading" datatype="html">
+        <source>Πολιτική απορρήτου</source>
+        <target>Privacy policy</target>
+      </trans-unit>
+      <trans-unit id="privacy.close" datatype="html">
+        <source> Κλείσιμο </source>
+        <target> Close </target>
+      </trans-unit>
+      <trans-unit id="privacy.closeHint" datatype="html">
+        <source>Κλείστε την καρτέλα από τον περιηγητή σας.</source>
+        <target>Close this tab using your browser controls.</target>
+      </trans-unit>
+      <trans-unit id="privacy.intro" datatype="html">
+        <source> Η Αερολέσχη Λάρισας είναι υπεύθυνη για την επεξεργασία των προσωπικών δεδομένων που χρησιμοποιεί για τη λειτουργία αυτού του ιστότοπου. </source>
+        <target> Larissa Aeroclub is responsible for processing the personal data it uses to operate this website. </target>
+      </trans-unit>
+      <trans-unit id="privacy.contact" datatype="html">
+        <source> Όταν μας γράφετε, χρησιμοποιούμε το email σας και το περιεχόμενο του μηνύματος για να σας απαντήσουμε. </source>
+        <target> When you write to us, we use your email address and the contents of your message to reply. </target>
+      </trans-unit>
+      <trans-unit id="privacy.cookiesHeading" datatype="html">
+        <source>Cookies και επισκεψιμότητα</source>
+        <target>Cookies and analytics</target>
+      </trans-unit>
+      <trans-unit id="privacy.cookies" datatype="html">
+        <source> Χρησιμοποιούμε το Google Analytics για στατιστικά επισκεψιμότητας μόνο με τη συγκατάθεσή σας. Το πρόγραμμα περιήγησης θυμάται την επιλογή σας για έως 12 μήνες. Μπορείτε να την αλλάξετε ανά πάσα στιγμή από τις «Ρυθμίσεις cookies» στο κάτω μέρος της αρχικής σελίδας. </source>
+        <target> We use Google Analytics to measure website traffic only with your consent. Your browser remembers your choice for up to 12 months. You can change it at any time using “Cookie settings” at the bottom of the home page. </target>
+      </trans-unit>
+      <trans-unit id="privacy.providersHeading" datatype="html">
+        <source>Χάρτες και καιρός</source>
+        <target>Maps and weather</target>
+      </trans-unit>
+      <trans-unit id="privacy.providers" datatype="html">
+        <source> Για τους χάρτες και τον καιρό, το πρόγραμμα περιήγησης μπορεί να συνδεθεί με υπηρεσίες όπως Google Maps, OpenStreetMap και Open-Meteo. Κατά τη σύνδεση, οι υπηρεσίες αυτές λαμβάνουν τεχνικά στοιχεία, όπως τη διεύθυνση IP σας. </source>
+        <target> To display maps and weather, your browser may connect to services such as Google Maps, OpenStreetMap and Open-Meteo. These services receive technical information such as your IP address when your browser connects. </target>
+      </trans-unit>
       <trans-unit id="1136084492225582012" datatype="html">
         <source>Σύνδεση · Αερολέσχη Λάρισας</source>
         <target>Sign in · Larissa Aeroclub</target>

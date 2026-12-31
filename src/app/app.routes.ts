@@ -6,6 +6,9 @@ import {
   AIRPORTS_TITLE,
   HOME_METADATA,
   HOME_TITLE,
+  PRIVACY_METADATA,
+  PRIVACY_ROUTE,
+  PRIVACY_TITLE,
 } from './core/page-metadata';
 import { HomePage } from './pages/home/home';
 
@@ -17,6 +20,12 @@ export const routes: Routes = [
       import('./sections/weather/weather-map/weather-map').then((m) => m.WeatherMap),
     title: AIRPORTS_TITLE,
     data: { metadata: AIRPORTS_METADATA },
+  },
+  {
+    path: PRIVACY_ROUTE,
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.PrivacyPage),
+    title: PRIVACY_TITLE,
+    data: { metadata: PRIVACY_METADATA },
   },
   {
     path: AUTH_CALLBACK_ROUTE,
