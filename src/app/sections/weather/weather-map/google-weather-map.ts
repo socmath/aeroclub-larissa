@@ -1,7 +1,6 @@
 /// <reference types="google.maps" />
-import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
 import { environment } from '../../../../environments/environment';
-import { SITE_IN_ENGLISH } from '../../../core/site-locale';
+import { loadGoogleMaps, watchGoogleMapsAuthFailure } from '../../../shared/google-maps';
 import { TERPSITHEA } from '../weather-locations';
 import type { Airfield } from './airfield-catalog';
 import {
@@ -9,8 +8,6 @@ import {
   WEATHER_MAP_ZOOM,
   bindMarkerPresentation,
 } from './weather-map-view';
-
-let loaderConfigured = false;
 
 function coordinates({ position }: Airfield): google.maps.LatLngLiteral {
   return { lat: position.latitude, lng: position.longitude };
@@ -22,37 +19,17 @@ function ease(progress: number): number {
 }
 
 export async function loadGoogleWeatherMap(): Promise<CreateWeatherMapView> {
-  if (!loaderConfigured) {
-    setOptions({
-      key: environment.googleMapsApiKey,
-      v: 'quarterly',
-      language: SITE_IN_ENGLISH ? 'en' : 'el',
-      region: 'GR',
-    });
-    loaderConfigured = true;
-  }
-
-  const [{ Map }, { AdvancedMarkerElement }, { LatLngBounds, event }] = await Promise.all([
-    importLibrary('maps'),
-    importLibrary('marker'),
-    importLibrary('core'),
-  ]);
+  const [{ Map }, { AdvancedMarkerElement }, { LatLngBounds, event }] = await loadGoogleMaps();
 
   return (element, reportStatus, reportZoom, reportHeading) => {
-    const browser = element.ownerDocument.defaultView as Window & { gm_authFailure?: () => void };
+    const browser = element.ownerDocument.defaultView!;
     // Keep the width threshold aligned with the two-column layout in weather-map.scss.
     const desktop = browser.matchMedia('(width > 760px) and (hover: hover) and (pointer: fine)');
     const reducedMotion = browser.matchMedia('(prefers-reduced-motion: reduce)');
     const gestureHandling = () => (desktop.matches ? 'greedy' : 'cooperative');
-    const previousAuthFailure = browser.gm_authFailure;
-    const authFailure = () => {
+    const restoreAuthFailure = watchGoogleMapsAuthFailure(browser, () => {
       reportStatus('unavailable');
-      previousAuthFailure?.();
-    };
-    const restoreAuthFailure = () => {
-      if (browser.gm_authFailure === authFailure) browser.gm_authFailure = previousAuthFailure;
-    };
-    browser.gm_authFailure = authFailure;
+    });
 
     let map: google.maps.Map;
     try {

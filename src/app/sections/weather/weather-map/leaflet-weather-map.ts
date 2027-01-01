@@ -1,4 +1,5 @@
-import { divIcon, latLngBounds, map, marker, tileLayer } from 'leaflet';
+import { divIcon, latLngBounds, map, marker } from 'leaflet';
+import { loadLeafletStyles, openStreetMapLayer } from '../../../shared/leaflet-maps';
 import type { Airfield } from './airfield-catalog';
 import {
   type CreateWeatherMapView,
@@ -6,22 +7,8 @@ import {
   bindMarkerPresentation,
 } from './weather-map-view';
 
-let stylesheet: Promise<void> | undefined;
-
 export async function loadLeafletWeatherMap(): Promise<CreateWeatherMapView> {
-  stylesheet ??= new Promise((resolve, reject) => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = new URL('assets/leaflet/leaflet.css', document.baseURI).href;
-    link.onload = () => resolve();
-    link.onerror = () => {
-      link.remove();
-      stylesheet = undefined;
-      reject(new Error('Could not load the Leaflet stylesheet'));
-    };
-    document.head.append(link);
-  });
-  await stylesheet;
+  await loadLeafletStyles();
   return createLeafletWeatherMap;
 }
 
@@ -41,13 +28,7 @@ const createLeafletWeatherMap: CreateWeatherMapView = (element, reportStatus, re
   });
   leaflet.on('zoomend', () => reportZoom(leaflet.getZoom()));
 
-  const tiles = tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxNativeZoom: 19,
-    maxZoom: WEATHER_MAP_ZOOM.max,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-    referrerPolicy: 'strict-origin-when-cross-origin',
-  });
+  const tiles = openStreetMapLayer(WEATHER_MAP_ZOOM.max);
   tiles.on('loading', () => reportStatus('ready'));
   tiles.on('tileerror', () => reportStatus('partial'));
 

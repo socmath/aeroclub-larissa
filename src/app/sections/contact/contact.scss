@@ -80,6 +80,13 @@
   gap: 0.25rem;
 }
 
+.directions-link {
+  display: inline-block;
+  margin-block-start: 0.35rem;
+  color: var(--app-primary-deep);
+  font-size: 0.875rem;
+}
+
 .contact-value {
   color: inherit;
   overflow-wrap: anywhere;
@@ -110,12 +117,13 @@
   display: grid;
   min-height: 21rem;
   overflow: hidden;
+  background: #dae8ed;
+}
 
-  iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
+.map-placeholder {
+  place-self: center;
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 700px) {

@@ -9,6 +9,13 @@
           <div class="contact-details">
             <h3 i18n>Τοποθεσία</h3>
             <p i18n>Πεδίο Τερψιθέας<br />41500 Λάρισα</p>
+            <a
+              class="directions-link"
+              [href]="directionsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              i18n="@@contact.directions"
+            >Οδηγίες στο Google Maps</a>
           </div>
         </div>
 
@@ -53,14 +60,12 @@
         </div>
       </div>
 
-      <div class="map-container">
-        <iframe
-          [src]="mapUrl"
-          i18n-title title="Χάρτης του πεδίου Τερψιθέας"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
+      <div class="map-container" #mapContainer>
+        @defer (on viewport(mapContainer)) {
+          <app-contact-map />
+        } @placeholder {
+          <p class="map-placeholder" i18n>Φόρτωση χάρτη…</p>
+        }
       </div>
     </div>
   </div>

@@ -1,10 +1,11 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, inject, signal } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MatIconButton } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Reveal } from '../../shared/reveal';
+import { AEROCLUB_LOCATION } from './aeroclub-location';
+import { ContactMap } from './contact-map';
 
 type CopyKind = 'phone' | 'email';
 
@@ -15,7 +16,7 @@ const COPIED_MESSAGES: Record<CopyKind, string> = {
 
 @Component({
   selector: 'app-contact',
-  imports: [MatIconModule, MatIconButton, Reveal],
+  imports: [MatIconModule, MatIconButton, Reveal, ContactMap],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
@@ -25,9 +26,7 @@ export class ContactSection {
 
   protected readonly phone = '+30 698 3513 385';
   protected readonly email = 'airclublarissas@gmail.com';
-  protected readonly mapUrl: SafeResourceUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
-    'https://maps.google.com/maps?q=39.6552,22.3408&z=15&output=embed',
-  );
+  protected readonly directionsUrl = AEROCLUB_LOCATION.directionsUrl;
 
   /** Which value was just copied, to flash a check mark on its button */
   protected readonly copied = signal<CopyKind | null>(null);

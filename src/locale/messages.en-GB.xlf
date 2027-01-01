@@ -502,6 +502,42 @@
         <source>Χάρτης του πεδίου Τερψιθέας</source>
         <target>Map of Terpsithea Airfield</target>
       </trans-unit>
+      <trans-unit id="contact.directions" datatype="html">
+        <source>Οδηγίες στο Google Maps</source>
+        <target>Directions in Google Maps</target>
+      </trans-unit>
+      <trans-unit id="contact.map.fullscreen" datatype="html">
+        <source>Πλήρης οθόνη</source>
+        <target>Full screen</target>
+      </trans-unit>
+      <trans-unit id="contact.map.exitFullscreen" datatype="html">
+        <source>Έξοδος από την πλήρη οθόνη</source>
+        <target>Exit full screen</target>
+      </trans-unit>
+      <trans-unit id="contact.map.pan" datatype="html">
+        <source>Μετακίνηση χάρτη</source>
+        <target>Pan map</target>
+      </trans-unit>
+      <trans-unit id="contact.map.center" datatype="html">
+        <source>Κεντράρισμα στην αερολέσχη</source>
+        <target>Center map on the aeroclub</target>
+      </trans-unit>
+      <trans-unit id="contact.map.panUp" datatype="html">
+        <source>Μετακίνηση πάνω</source>
+        <target>Pan up</target>
+      </trans-unit>
+      <trans-unit id="contact.map.panLeft" datatype="html">
+        <source>Μετακίνηση αριστερά</source>
+        <target>Pan left</target>
+      </trans-unit>
+      <trans-unit id="contact.map.panRight" datatype="html">
+        <source>Μετακίνηση δεξιά</source>
+        <target>Pan right</target>
+      </trans-unit>
+      <trans-unit id="contact.map.panDown" datatype="html">
+        <source>Μετακίνηση κάτω</source>
+        <target>Pan down</target>
+      </trans-unit>
       <trans-unit id="4072483884816982483" datatype="html">
         <source>Ο αριθμός τηλεφώνου αντιγράφηκε στο πρόχειρο.</source>
         <target>Phone number copied to the clipboard.</target>

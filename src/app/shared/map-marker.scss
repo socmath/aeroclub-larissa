@@ -1,0 +1,68 @@
+:is(.weather-map-marker, .contact-map-marker) {
+  --marker-size: max(
+    9px,
+    calc(clamp(13px, 9px + 1.6cqmin, 18px) * var(--weather-map-marker-scale, 1))
+  );
+  display: grid;
+  place-items: center;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #285d9f;
+  box-shadow: 0 1px 5px #0f244499;
+
+  &::before {
+    content: '';
+    width: max(2px, 40%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  span {
+    position: absolute;
+    bottom: calc(100% + 0.375rem);
+    left: 50%;
+    transform: translateX(-50%);
+    visibility: hidden;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #bed3ea;
+    border-radius: 0.25rem;
+    background: #fff;
+    color: var(--app-navy);
+    box-shadow: 0 1px 5px #0f24444d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
+  &:is(.is-selected, .is-highlighted) span {
+    visibility: visible;
+  }
+
+  &.is-selected {
+    background: #0c3568;
+    box-shadow:
+      0 0 0 3px #8ec0fa,
+      0 2px 6px #0f244499;
+
+    span {
+      background: #0c3568;
+      color: #fff;
+    }
+  }
+}
+
+:is(.weather-map-marker-google, .contact-map-marker-google) {
+  position: relative;
+}
+
+:is(.weather-map-marker, .contact-map-marker).leaflet-marker-icon {
+  translate: -50% -50%;
+}

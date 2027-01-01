@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '@fontsource-variable/inter/wght.css';
 @use '@fontsource/material-icons/latin-400.css';
+@use './app/shared/map-marker';
 
 html {
   color-scheme: light;

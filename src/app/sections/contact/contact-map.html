@@ -1,0 +1,105 @@
+<div
+  #canvas
+  class="map-canvas"
+  role="region"
+  i18n-aria-label
+  aria-label="Χάρτης του πεδίου Τερψιθέας"
+></div>
+
+@if (view(); as map) {
+  <div class="map-controls" role="group" i18n-aria-label aria-label="Χειριστήρια χάρτη">
+    @if (map.setSatellite) {
+      <div class="map-types control-group">
+        <button type="button" [attr.aria-pressed]="!satellite()" (click)="setSatellite(false)">
+          {{ labels.map }}
+        </button>
+        <button type="button" [attr.aria-pressed]="satellite()" (click)="setSatellite(true)">
+          {{ labels.satellite }}
+        </button>
+      </div>
+    }
+
+    @if (fullscreenAvailable()) {
+      @let fullscreenLabel = fullscreen() ? labels.exitFullscreen : labels.fullscreen;
+      <button
+        class="map-fullscreen map-button control-group"
+        type="button"
+        [attr.aria-label]="fullscreenLabel"
+        [title]="fullscreenLabel"
+        (click)="toggleFullscreen()"
+      >
+        <mat-icon>{{ fullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+    }
+
+    <div class="map-navigation">
+      <details class="map-pan">
+        <summary
+          class="map-button control-group"
+          i18n-aria-label="@@contact.map.pan"
+          aria-label="Μετακίνηση χάρτη"
+          i18n-title="@@contact.map.pan"
+          title="Μετακίνηση χάρτη"
+        >
+          <mat-icon>control_camera</mat-icon>
+        </summary>
+        <div class="pan-buttons control-group">
+          @for (direction of directions; track direction.area) {
+            <button
+              type="button"
+              class="map-button"
+              [style.grid-area]="direction.area"
+              [attr.aria-label]="direction.label"
+              [title]="direction.label"
+              (click)="map.panBy(direction.x, direction.y)"
+            >
+              <mat-icon>{{ direction.icon }}</mat-icon>
+            </button>
+          }
+          <button
+            type="button"
+            class="map-button pan-center"
+            i18n-aria-label="@@contact.map.center"
+            aria-label="Κεντράρισμα στην αερολέσχη"
+            i18n-title="@@contact.map.center"
+            title="Κεντράρισμα στην αερολέσχη"
+            (click)="map.centerOnAeroclub()"
+          >
+            <mat-icon>filter_center_focus</mat-icon>
+          </button>
+        </div>
+      </details>
+
+      <div class="map-zoom control-group">
+        <button
+          type="button"
+          class="map-button"
+          i18n-aria-label
+          aria-label="Μεγέθυνση"
+          i18n-title
+          title="Μεγέθυνση"
+          (click)="map.zoomBy(1)"
+        >
+          <mat-icon>add</mat-icon>
+        </button>
+        <button
+          type="button"
+          class="map-button"
+          i18n-aria-label
+          aria-label="Σμίκρυνση"
+          i18n-title
+          title="Σμίκρυνση"
+          (click)="map.zoomBy(-1)"
+        >
+          <mat-icon>remove</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (status() === 'unavailable') {
+  <p class="map-status" role="status" i18n>Δεν ήταν δυνατή η φόρτωση του χάρτη.</p>
+} @else if (status() === 'partial') {
+  <p class="map-status below-controls" role="status">{{ labels.partial }}</p>
+}
