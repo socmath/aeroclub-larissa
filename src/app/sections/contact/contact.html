@@ -8,14 +8,22 @@
           <div class="contact-icon"><mat-icon>place</mat-icon></div>
           <div class="contact-details">
             <h3 i18n>Τοποθεσία</h3>
-            <p i18n>Πεδίο Τερψιθέας<br />41500 Λάρισα</p>
-            <a
-              class="directions-link"
-              [href]="directionsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              i18n="@@contact.directions"
-            >Οδηγίες στο Google Maps</a>
+            <p class="contact-line">
+              <span i18n>Πεδίο Τερψιθέας<br />41500 Λάρισα</span>
+              <a
+                mat-icon-button
+                class="contact-action"
+                [href]="directionsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                i18n-aria-label="@@contact.directions"
+                aria-label="Οδηγίες στο Google Maps"
+                i18n-title="@@contact.directions"
+                title="Οδηγίες στο Google Maps"
+              >
+                <mat-icon class="directions-icon">directions</mat-icon>
+              </a>
+            </p>
           </div>
         </div>
 
@@ -28,7 +36,7 @@
               <button
                 mat-icon-button
                 type="button"
-                class="copy-btn"
+                class="contact-action"
                 i18n-aria-label aria-label="Αντιγραφή τηλεφώνου"
                 i18n-title title="Αντιγραφή τηλεφώνου"
                 (click)="copy('phone', phone)"
@@ -48,7 +56,7 @@
               <button
                 mat-icon-button
                 type="button"
-                class="copy-btn"
+                class="contact-action"
                 i18n-aria-label aria-label="Αντιγραφή email"
                 i18n-title title="Αντιγραφή email"
                 (click)="copy('email', email)"
